@@ -5,6 +5,9 @@ pessoa que acompanha o tema e guarda a situação de cada envio.
 """
 
 import logging
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response
 
@@ -12,16 +15,12 @@ from app.config import ConfiguracaoAusente
 from app.dependencias import equipe_de_conteudo, obter_email, obter_repositorio, usuario_atual
 from app.esquemas import Atualizacao, NovaAtualizacao
 from app.historico import registrar
-from app.paralelo import executar_em_paralelo
 from app.rotas.base_conhecimento import validar_tema
 from app.segundo_plano import agendar
 from app.envio_email import montar_email_atualizacao
 
 logger = logging.getLogger("oraculo")
 rotas = APIRouter(prefix="/api", tags=["Atualizações"])
-
-# E-mails enviados ao mesmo tempo; um número baixo evita que o Gmail recuse por excesso de conexões
-ENVIOS_SIMULTANEOS = 4
 
 
 def email_opcional():
@@ -32,23 +31,43 @@ def email_opcional():
         return None
 
 
+# Paralelismo: cada e-mail é enviado por uma thread do pool. O envio por SMTP passa
+# quase todo o tempo esperando a rede (conectar, TLS, login, transmitir), então várias
+# threads esperando ao mesmo tempo terminam muito antes do que um envio após o outro.
+MAX_THREADS_EMAIL = 5
+
+
+def _enviar_um(enviador, envio, mensagem):
+    """Roda numa thread do pool: só envia o e-mail e devolve se deu certo."""
+    if not enviador:
+        raise ConfiguracaoAusente("E-mail não configurado")
+    logger.info("[%s] enviando para %s", threading.current_thread().name, envio["email"])
+    enviador.enviar(envio["email"], mensagem)
+
+
 def enviar_atualizacao(atualizacao, envios, repositorio, enviador):
     mensagem = montar_email_atualizacao(
         atualizacao["tema"], atualizacao["titulo"], atualizacao["conteudo"], atualizacao["url"]
     )
-
-    def enviar_para(envio):
-        try:
-            if not enviador:
-                raise ConfiguracaoAusente("E-mail não configurado")
-            enviador.enviar(envio["email"], mensagem)
-            repositorio.registrar_envio(atualizacao["id"], envio["inscricao_id"], "enviado")
-        except Exception:
-            logger.exception("Falha ao enviar a atualização %s", atualizacao["id"])
-            repositorio.registrar_envio(atualizacao["id"], envio["inscricao_id"], "erro")
-
-    # Paralelismo: cada inscrito recebe o seu e-mail em uma thread; uma falha não atrasa nem impede as outras
-    executar_em_paralelo([lambda envio=envio: enviar_para(envio) for envio in envios], limite=ENVIOS_SIMULTANEOS)
+    if not envios:
+        return
+    inicio = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=MAX_THREADS_EMAIL, thread_name_prefix="email") as pool:
+        # Dispara todos os envios de uma vez; cada um vira uma tarefa no pool
+        tarefas = {pool.submit(_enviar_um, enviador, envio, mensagem): envio for envio in envios}
+        # Conforme cada thread termina, a thread principal grava a situação no banco
+        for tarefa in as_completed(tarefas):
+            envio = tarefas[tarefa]
+            try:
+                tarefa.result()
+                repositorio.registrar_envio(atualizacao["id"], envio["inscricao_id"], "enviado")
+            except Exception:
+                logger.exception("Falha ao enviar a atualização %s", atualizacao["id"])
+                repositorio.registrar_envio(atualizacao["id"], envio["inscricao_id"], "erro")
+    logger.info(
+        "Atualização %s: %d e-mail(s) em %.2fs com até %d threads",
+        atualizacao["id"], len(envios), time.perf_counter() - inicio, MAX_THREADS_EMAIL,
+    )
 
 
 @rotas.get("/atualizacoes", response_model=list[Atualizacao])
