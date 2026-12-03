@@ -4,6 +4,23 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Entrega Final: documento, guia de instalação e roteiros dos vídeos
+
+**Data:** 02/12/2026 · **Branch:** `main`
+
+**Objetivo:** preparar os itens da Entrega Final da Fábrica de Software (prazo 05/12/2026).
+
+**O que foi feito:**
+- Documento da Entrega Final (`docs/entrega-final.md` e PDF em `docs/entrega/`): identificação da equipe, descrição, links do GitHub e da documentação, espaço para os links dos vídeos, como acessar e executar e observações técnicas.
+- Guia de instalação e execução do zero (`docs/guia-de-instalacao.md`).
+- Roteiros dos vídeos do YouTube (horizontal, cerca de 9 min 30 s) e do Instagram (vertical, com as marcações pedidas), em `docs/apresentacao/`.
+- `gravar_videos.py`: grava cenas reais do sistema publicado em MP4 (horizontal e vertical 9:16) para a edição, sem enviar e-mails; `gerar_entrega_final.py` gera o PDF da entrega.
+- README e índice da documentação apontam para os novos documentos.
+
+**Como agrega:** reúne num só lugar tudo o que a entrega final pede e facilita a gravação dos vídeos com demonstração real.
+
+---
+
 ## Telefones nos documentos da extensão
 
 **Data:** 25/11/2026 · **Branch:** `main`

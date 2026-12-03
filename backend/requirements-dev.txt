@@ -11,3 +11,5 @@ markdown==3.7
 pymupdf==1.26.5
 # Verificação de estilo e erros comuns do código (ruff.toml)
 ruff==0.8.4
+# Converte as gravações dos vídeos para MP4 (docs/ferramentas/gravar_videos.py)
+imageio-ffmpeg==0.6.0

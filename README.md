@@ -9,7 +9,8 @@ Projeto da turma **8NA** de Ciência da Computação, desenvolvido para as disci
 | **Versão** | 1.0.0-rc.5 (Release Candidate) |
 | **Sistema publicado** | https://oraculo-direitos-trabalhistas-8na.vercel.app |
 | **Documentação da API** | [docs/api.md](docs/api.md) e Swagger em https://oraculo-direitos-trabalhistas-8na.vercel.app/api/docs |
-| **Manuais** | [Manual do Usuário](docs/manual-do-usuario.md) e [Manual Técnico](docs/manual-tecnico.md) |
+| **Manuais** | [Manual do Usuário](docs/manual-do-usuario.md), [Manual Técnico](docs/manual-tecnico.md) e [Guia de instalação](docs/guia-de-instalacao.md) |
+| **Entrega Final** | [docs/entrega-final.md](docs/entrega-final.md) (links da documentação e dos vídeos), com o PDF em [docs/entrega/](docs/entrega/) |
 | **Documentação por Sprint** | [docs/](docs/README.md), com o relatório único em PDF em [docs/entrega/](docs/entrega/) |
 
 ## Objetivo
@@ -72,7 +73,7 @@ Fluxo da consulta: a pessoa faz a pergunta; o backend busca os trechos mais rele
    | `EMAIL_REMETENTE` e `EMAIL_SENHA_APP` | O Gmail que envia os e-mails e a senha de app dele |
    | `YOUTUBE_API_KEY` (opcional) | Google Cloud › YouTube Data API v3 › Chave de API, para o e-mail trazer os vídeos mais relevantes para a pergunta |
 
-O passo a passo de cada conta, com a solução dos problemas mais comuns, está no [guia de configuração](docs/configuracao.md).
+O passo a passo completo está no [guia de instalação](docs/guia-de-instalacao.md), e o de cada conta, com a solução dos problemas mais comuns, no [guia de configuração](docs/configuracao.md).
 
 ## Banco de dados
 

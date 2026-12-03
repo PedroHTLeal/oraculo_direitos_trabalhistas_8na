@@ -36,6 +36,9 @@ Esta pasta reúne tudo o que foi pedido e entregue em cada Sprint das disciplina
 
 | Documento | Conteúdo |
 | --- | --- |
+| [Entrega Final](entrega-final.md) | Documento da entrega final da Fábrica de Software: identificação, links do GitHub, da documentação e dos vídeos, acesso e observações técnicas (também em PDF em [entrega/](entrega/)) |
+| [Guia de instalação](guia-de-instalacao.md) | Passo a passo para instalar e executar o sistema do zero |
+| [Roteiros dos vídeos](apresentacao/) | Roteiro do vídeo do YouTube (horizontal) e do Instagram (vertical) |
 | [Guia de configuração](configuracao.md) | Como configurar o Supabase, o Google Gemini e o envio de e-mails pelo Gmail (passo a passo) |
 | [Guia de publicação](publicacao.md) | Como publicar o Oráculo na internet de graça pela Vercel (passo a passo) |
 | [Avaliação das respostas da IA](avaliacao-ia.md) | Perguntas de referência feitas à IA real e se cada resposta atendeu aos critérios (PB12) |
@@ -50,5 +53,5 @@ Esta pasta reúne tudo o que foi pedido e entregue em cada Sprint das disciplina
 | [Histórico de versões](../CHANGELOG.md) | Cada versão enviada ao GitHub: data, objetivo, o que mudou e como agrega |
 | [Scripts do banco](../supabase/) | Estrutura do banco, na ordem em que deve ser executada (001 a 008) |
 | [Evidências](evidencias/) | Prints e arquivos exportados nos testes com o sistema real |
-| [Ferramentas](ferramentas/) | Roteiro de testes das telas, avaliação da IA e geração da documentação da API e do PDF de entrega |
+| [Ferramentas](ferramentas/) | Roteiro de testes das telas, avaliação da IA, gravação das cenas dos vídeos e geração da documentação da API e dos PDFs de entrega |
 | [README do projeto](../README.md) | Visão geral, tecnologias e como executar |
