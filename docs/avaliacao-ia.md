@@ -1,6 +1,6 @@
 # Avaliação das respostas da IA
 
-**Data:** 06/11/2026 · **Modelo:** Google Gemini (plano gratuito) · **Resultado:** 15 de 15 perguntas avaliadas aprovadas em todos os critérios
+**Data:** 03/12/2026 · **Modelo:** Google Gemini (plano gratuito) · **Resultado:** 15 de 15 perguntas avaliadas aprovadas em todos os critérios
 
 Avaliação do item PB12 do backlog e do RNF08: perguntas de referência feitas ao sistema real (banco no Supabase e IA), sem gravar nada no banco. Gerada por [`docs/ferramentas/avaliar_respostas.py`](ferramentas/avaliar_respostas.py).
 
