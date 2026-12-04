@@ -1,4 +1,4 @@
-from app.ranqueamento import Corpus, expandir, raizes, reordenar
+from app.ranqueamento import Corpus, expandir, expressoes, raizes, reordenar
 
 CARTILHA = [
     {"tema": "Rescisão", "secao": "Data de saída na Carteira de Trabalho", "texto": "A carteira assinada deve ter a data de saída."},
@@ -35,3 +35,22 @@ def test_sinonimos_entram_na_pergunta():
 def test_empate_mantem_a_ordem_do_banco():
     candidatos = [{"tema": "A", "secao": "x", "texto": "nada", "relevancia": 1}, {"tema": "B", "secao": "y", "texto": "nada", "relevancia": 2}]
     assert [c["tema"] for c in reordenar("ferias", candidatos, Corpus(candidatos))] == ["B", "A"]
+
+
+def test_expressoes_guardam_a_diferenca_entre_sem_e_por():
+    assert "sem justa causa" in expressoes("Fui mandado embora sem justa causa")
+    assert "por justa causa" not in expressoes("Fui mandado embora sem justa causa")
+
+
+def test_sem_justa_causa_nao_se_confunde_com_por_justa_causa():
+    # "sem" e "por" são palavras vazias: só a expressão inteira separa os dois casos
+    cartilha = [
+        {"tema": "Rescisão", "secao": "Dispensa por justa causa", "texto": "Quem é dispensado por justa causa recebe só o saldo de salário."},
+        {"tema": "Rescisão", "secao": "Dispensa sem justa causa", "texto": "Quem é dispensado sem justa causa recebe aviso prévio e multa do FGTS."},
+        {"tema": "Jornada", "secao": "Horas extras", "texto": "As horas extras valem mais."},
+    ]
+    candidatos = [dict(t, relevancia=3 - i) for i, t in enumerate(cartilha)]
+
+    ordenados = reordenar("O patrão me mandou embora sem justa causa. O que eu recebo?", candidatos, Corpus(cartilha))
+
+    assert ordenados[0]["secao"] == "Dispensa sem justa causa"

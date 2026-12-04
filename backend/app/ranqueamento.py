@@ -7,6 +7,10 @@ cartilha. Em "Diarista tem carteira assinada?", as palavras comuns "carteira" e
 
 Aqui cada palavra vale mais quanto mais rara ela é na cartilha (IDF, a mesma ideia
 usada por buscadores), e conta em dobro quando aparece no tema ou no subtítulo.
+
+Expressões da pergunta (três palavras seguidas) também valem pontos: sem isso, "sem justa
+causa" e "por justa causa" pareciam iguais, porque "sem" e "por" são palavras vazias, e a
+pergunta "Fui mandado embora sem justa causa" recebia os trechos sobre justa causa.
 """
 
 import math
@@ -14,7 +18,8 @@ import re
 
 from app.materiais import normalizar
 
-TAMANHO_DA_RAIZ = 5  # "diarista" e "diaristas" viram "diari"; "assinada" e "assinatura", "assin"
+TAMANHO_DA_RAIZ = 5
+PESO_EXPRESSAO = 3.0  # pontos por expressão da pergunta encontrada no trecho (em dobro no título)  # "diarista" e "diaristas" viram "diari"; "assinada" e "assinatura", "assin"
 
 # Palavras que não ajudam a encontrar o assunto
 PALAVRAS_VAZIAS = {
@@ -46,6 +51,13 @@ class Corpus:
         return math.log((self.total + 1) / (self.frequencia.get(raiz, 0) + 0.5))
 
 
+def expressoes(texto):
+    """Sequências de três palavras do texto com pelo menos duas palavras relevantes ("sem justa causa")."""
+    palavras = re.findall(r"[a-z0-9]+", normalizar(texto))
+    trios = zip(palavras, palavras[1:], palavras[2:], strict=False)
+    return {" ".join(trio) for trio in trios if sum(len(p) > 2 and p not in PALAVRAS_VAZIAS for p in trio) >= 2}
+
+
 def expandir(pergunta, sinonimos):
     """Acrescenta à pergunta os termos da cartilha dos sinônimos encontrados nela."""
     texto = normalizar(pergunta)
@@ -56,11 +68,14 @@ def expandir(pergunta, sinonimos):
 def reordenar(pergunta, candidatos, corpus, sinonimos=()):
     """Ordena os candidatos pela soma dos pesos das palavras da pergunta que cada um contém."""
     procuradas = raizes(expandir(pergunta, sinonimos))
+    frases = expressoes(pergunta)
 
     def pontuacao(trecho):
         titulo = raizes(f"{trecho['tema']} {trecho['secao']}")
         conteudo = titulo | raizes(trecho["texto"])
         pontos = sum(corpus.peso(r) * (2 if r in titulo else 1) for r in procuradas if r in conteudo)
+        titulo_normal, texto_normal = normalizar(f"{trecho['tema']} {trecho['secao']}"), normalizar(trecho["texto"])
+        pontos += sum(PESO_EXPRESSAO * (2 if f in titulo_normal else 1) for f in frases if f in titulo_normal or f in texto_normal)
         # Em caso de empate, vale a ordem da busca do banco
         return pontos, trecho.get("relevancia") or 0
 

@@ -4,6 +4,21 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Busca diferencia "sem justa causa" de "por justa causa"
+
+**Data:** 03/12/2026 · **Branch:** `main`
+
+**Objetivo:** corrigir uma resposta errada encontrada ao gravar a demonstração: "O patrão me mandou embora sem justa causa. O que eu recebo?" voltava como "a cartilha não trata desse ponto".
+
+**O que foi feito:**
+- A reordenação dos trechos passou a dar pontos às expressões da pergunta (três palavras seguidas, como "sem justa causa"), em dobro quando aparecem no subtítulo. Antes, "sem" e "por" eram ignoradas como palavras vazias, e os trechos sobre justa causa ocupavam as 3 vagas do tema Rescisão.
+- Dois testes novos (113 no total): a expressão guarda a diferença entre "sem" e "por", e o trecho de dispensa sem justa causa sobe para o topo.
+- Conferido com o banco real: a pergunta agora recebe "Dispensa sem justa causa" e "Quando você é desligado sem justa causa"; as perguntas sobre justa causa, férias e diaristas continuam com os trechos certos.
+
+**Como agrega:** a dúvida mais comum de quem é demitido passa a ter resposta, com as verbas e a fonte da cartilha.
+
+---
+
 ## Entrega Final: documento, guia de instalação e roteiros dos vídeos
 
 **Data:** 02/12/2026 · **Branch:** `main`
