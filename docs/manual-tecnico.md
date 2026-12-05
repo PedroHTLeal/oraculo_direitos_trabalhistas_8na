@@ -60,7 +60,7 @@ As versões do backend estão em [`requirements.txt`](../requirements.txt) (prod
 | `documentacao_api.py`, `sugestoes.py` | Textos da documentação da API; perguntas sugeridas |
 | `rotas/` | Uma rota por área: `consulta`, `autenticacao`, `usuarios`, `base_conhecimento`, `conteudo_complementar`, `inscricoes`, `atualizacoes`, `relatorios` |
 
-Também em `backend/`: `tests/` (111 testes), `scripts/` (carregar a cartilha, criar o administrador, contas de demonstração e imagens do e-mail) e `dados/cartilha.json` (cartilha extraída).
+Também em `backend/`: `tests/` (113 testes), `scripts/` (carregar a cartilha, criar o administrador, contas de demonstração e imagens do e-mail) e `dados/cartilha.json` (cartilha extraída).
 
 ### Frontend (`frontend/src/`)
 
@@ -162,7 +162,7 @@ O Oráculo usa **RAG (Retrieval-Augmented Generation)**: a IA só escreve com ba
 
 ## 12. Testes e qualidade
 
-- **111 testes automatizados** (pytest), com banco, IA, e-mail e YouTube simulados, para não gastar cota nem enviar e-mails.
+- **113 testes automatizados** (pytest), com banco, IA, e-mail e YouTube simulados, para não gastar cota nem enviar e-mails.
 - **Roteiro de testes no navegador** com o banco real ([`capturar_evidencias.py`](ferramentas/capturar_evidencias.py)): fluxos principais, validações, permissões, persistência e celular.
 - **GitHub Actions:** a cada envio, roda o ruff e os testes do backend, e o lint e a compilação do frontend.
 

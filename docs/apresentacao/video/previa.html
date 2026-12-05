@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oráculo · Vídeo horizontal (prévia)</title>
+<!--
+  Prévia do vídeo horizontal, sincronizada com a narração de teste (edicao-previa.js).
+  Renderizada por docs/ferramentas/renderizar_video.py; as telas são capturas reais do sistema.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+  /* Cena 1: celular com a mensagem */
+  #c1 { background: #05060a; }
+  #cel-maria { left: 784px; top: 170px; }
+  #cel-maria .visor { background: linear-gradient(160deg, #1b2340 0%, #0b0f1e 70%); color: #fff; }
+  .hora { position: absolute; top: 120px; left: 0; right: 0; text-align: center; font-size: 76px; font-weight: 600; letter-spacing: -.02em; }
+  .data { position: absolute; top: 210px; left: 0; right: 0; text-align: center; font-size: 17px; opacity: .8; }
+  .notificacao { position: absolute; left: 14px; right: 14px; top: 300px; padding: 14px 16px; border-radius: 22px; background: rgba(255,255,255,.16);
+    backdrop-filter: blur(10px); color: #fff; font-size: 15px; line-height: 1.35; }
+  .notificacao .app { display: flex; justify-content: space-between; font-size: 12px; opacity: .75; margin-bottom: 6px; }
+  .notificacao b { display: block; font-size: 15px; margin-bottom: 2px; }
+  #orbe { position: absolute; left: 960px; top: 520px; width: 720px; height: 720px; margin: -360px 0 0 -360px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle at 50% 50%, #0b1d63 0%, #06134a 30%, rgba(3,12,44,.92) 48%, rgba(20,40,120,.35) 62%, rgba(40,60,150,0) 71%); }
+  .frase-orbe { position: absolute; left: 0; right: 0; top: 520px; transform: translateY(-50%); text-align: center; color: #fff; font-size: 46px; font-weight: 600; letter-spacing: -.02em; line-height: 1.18; opacity: 0; }
+  #c2 { background: radial-gradient(circle at 70% 80%, #1a2f86 0%, #061243 45%, #030c2c 80%); }
+  .lema { position: absolute; left: 0; right: 0; top: 660px; text-align: center; color: rgba(255,255,255,.85); font-size: 30px; font-style: italic; font-weight: 500; opacity: 0; }
+
+  /* Cena 3: equipe */
+  .pessoa { position: absolute; top: 330px; width: 520px; height: 380px; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  .avatar { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(140deg, #0b1d63, #030c2c); color: var(--ouro); font-size: 54px; font-weight: 800;
+    display: grid; place-items: center; box-shadow: 0 0 0 8px rgba(232,178,15,.22); margin-bottom: 26px; }
+  .pessoa b { font-size: 30px; letter-spacing: -.02em; }
+  .pessoa small { font-size: 18px; color: var(--suave); margin-top: 8px; }
+  .marcador-video { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--ouro-texto); border: 1.5px dashed var(--ouro); border-radius: 999px; padding: 4px 10px; }
+  #estudio { top: 180px; opacity: 0; }
+  #projeto { left: 360px; top: 760px; width: 1200px; padding: 28px 36px; display: flex; align-items: center; gap: 30px; opacity: 0; }
+  #projeto .selo { padding: 10px 18px; border-radius: 12px; background: var(--marinho); color: var(--ouro); font-weight: 800; font-size: 18px; white-space: nowrap; }
+  #projeto div b { display: block; font-size: 26px; }
+  #projeto div small { display: block; font-size: 18px; color: var(--suave); margin-top: 4px; }
+
+  /* Cena 4: problema */
+  .jargao { font-size: 30px; opacity: 0; }
+  .publico { position: absolute; width: 380px; height: 150px; padding: 26px 28px; opacity: 0; }
+  .publico b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .publico small { display: block; font-size: 17px; color: var(--suave); margin-top: 6px; }
+  .publico::before { content: ''; position: absolute; left: 28px; top: -8px; width: 46px; height: 8px; border-radius: 8px 8px 0 0; background: var(--ouro); }
+  #chat { left: 560px; top: 260px; width: 800px; height: 560px; overflow: hidden; opacity: 0; }
+  #chat .cab { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 26px; border-bottom: 1px solid #eee; font-weight: 700; font-size: 20px; color: #555; }
+  #chat .cab i { width: 30px; height: 30px; border-radius: 50%; background: #d9dbe3; }
+  .balao { position: absolute; max-width: 520px; padding: 18px 22px; border-radius: 20px; font-size: 21px; line-height: 1.4; opacity: 0; }
+  .balao.eu { right: 30px; top: 100px; background: var(--marinho); color: #fff; border-bottom-right-radius: 6px; }
+  .balao.bot { left: 30px; top: 210px; background: #f1f2f6; border-bottom-left-radius: 6px; }
+  #carimbo { position: absolute; left: 1180px; top: 590px; padding: 14px 26px; border: 5px solid var(--vermelho); color: var(--vermelho); border-radius: 14px; font-size: 40px;
+    font-weight: 800; letter-spacing: .04em; transform: rotate(-9deg); opacity: 0; background: rgba(255,255,255,.85); }
+
+  /* Cena 5: solução */
+  .principio { position: absolute; top: 380px; width: 500px; height: 300px; padding: 40px; opacity: 0; }
+  .principio .n { width: 56px; height: 56px; border-radius: 50%; background: var(--ouro); color: var(--marinho); font-size: 26px; font-weight: 800; display: grid; place-items: center; margin-bottom: 26px; }
+  .principio b { display: block; font-size: 34px; letter-spacing: -.03em; line-height: 1.1; }
+  .principio small { display: block; font-size: 19px; color: var(--suave); margin-top: 12px; line-height: 1.4; }
+  #avisa { position: absolute; left: 1290px; top: 700px; padding: 12px 22px; border-radius: 999px; background: var(--marinho); color: #fff; font-size: 20px; font-weight: 700; opacity: 0; }
+  .modulo { position: absolute; top: 360px; width: 520px; height: 360px; padding: 44px; opacity: 0; }
+  .modulo .tag { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(232,178,15,.18); color: var(--ouro-texto); font-size: 16px; font-weight: 700; margin-bottom: 22px; }
+  .modulo b { display: block; font-size: 38px; letter-spacing: -.03em; line-height: 1.08; }
+  .modulo small { display: block; font-size: 20px; color: var(--suave); margin-top: 16px; line-height: 1.45; }
+
+  /* Cena 6: arquitetura */
+  .peca { position: absolute; transform: translate(-50%, -50%); width: 300px; padding: 22px 24px; text-align: center; opacity: 0; }
+  .peca b { display: block; font-size: 24px; letter-spacing: -.02em; }
+  .peca small { display: block; font-size: 16px; color: var(--suave); margin-top: 6px; }
+  .peca.escura { background: var(--marinho); color: #fff; }
+  .peca.escura small { color: rgba(255,255,255,.7); }
+  #moldura-vercel { position: absolute; left: 395px; top: 405px; width: 740px; height: 230px; border: 2.5px dashed rgba(3,12,44,.25); border-radius: 26px; opacity: 0; }
+  #moldura-vercel span { position: absolute; left: 22px; top: -16px; padding: 2px 12px; background: #f3f1ee; font-size: 17px; font-weight: 700; color: var(--suave); }
+  #fios path { fill: none; stroke: rgba(3,12,44,.25); stroke-width: 3; }
+  #pacote { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--ouro); box-shadow: 0 0 0 8px rgba(232,178,15,.25), 0 0 30px rgba(232,178,15,.8); opacity: 0; z-index: 5; }
+  .tec { position: absolute; width: 330px; height: 150px; padding: 24px 26px; opacity: 0; }
+  .tec b { display: block; font-size: 25px; letter-spacing: -.02em; }
+  .tec small { display: block; font-size: 16px; color: var(--suave); margin-top: 8px; line-height: 1.4; }
+  .tec::after { content: ''; position: absolute; right: 22px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--ouro); }
+  #gratis { position: absolute; left: 50%; top: 880px; transform: translateX(-50%); padding: 12px 26px; border-radius: 999px; background: var(--marinho); color: var(--ouro); font-size: 22px; font-weight: 700; opacity: 0; }
+  .tabela-bd { position: absolute; width: 250px; padding: 14px 18px; border-radius: 14px; background: #fff; font-family: Consolas, monospace; font-size: 18px; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(3,12,44,.08); opacity: 0; }
+  .tabela-bd::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--ouro); margin-right: 10px; }
+  .seguranca { position: absolute; top: 820px; padding: 12px 22px; border-radius: 999px; background: var(--marinho); color: #fff; font-size: 19px; font-weight: 600; opacity: 0; }
+  .seguranca::before { content: '✓ '; color: var(--ouro); }
+  .etapa-ci { position: absolute; top: 470px; width: 290px; height: 190px; padding: 26px; transform: translateX(-50%); text-align: center; opacity: 0; }
+  .etapa-ci b { display: block; font-size: 26px; }
+  .etapa-ci small { display: block; font-size: 16px; color: var(--suave); margin-top: 8px; line-height: 1.5; }
+  .etapa-ci .ok { color: var(--verde); font-weight: 700; }
+  .seta { position: absolute; top: 553px; font-size: 40px; color: var(--ouro-texto); opacity: 0; transform: translateX(-50%); }
+
+  /* Cena 8: raio-X */
+  #raiox-janela { left: 360px; top: 150px; }
+  #varredura { position: absolute; left: 0; right: 0; height: 140px; top: -140px;
+    background: linear-gradient(180deg, rgba(90,200,255,0) 0%, rgba(90,200,255,.55) 50%, rgba(90,200,255,0) 100%); mix-blend-mode: screen; z-index: 4; }
+  .estacao { position: absolute; top: 470px; width: 300px; transform: translate(-50%, -50%); text-align: center; opacity: 0; }
+  .estacao .bola { width: 78px; height: 78px; margin: 0 auto 18px; border-radius: 50%; background: #fff; border: 4px solid rgba(3,12,44,.15); display: grid; place-items: center;
+    font-size: 30px; font-weight: 800; color: var(--marinho); box-shadow: 0 10px 30px rgba(3,12,44,.10); }
+  .estacao b { display: block; font-size: 24px; letter-spacing: -.02em; }
+  .estacao small { display: block; font-size: 16px; color: var(--suave); margin-top: 6px; line-height: 1.4; }
+  .dado { position: absolute; top: 650px; width: 320px; transform: translateX(-50%); text-align: center; opacity: 0; }
+  .troca { display: inline-flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; }
+  .troca s { color: var(--suave); }
+  .contador { font-size: 64px; font-weight: 800; letter-spacing: -.04em; color: var(--marinho); }
+  .barras { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .barras i { display: block; height: 12px; border-radius: 6px; background: rgba(3,12,44,.18); }
+  .barras i.top { background: var(--ouro); }
+  .checks { font-size: 22px; font-weight: 700; color: var(--verde); line-height: 1.6; }
+  #linha-rag { position: absolute; left: 240px; top: 470px; width: 1440px; height: 4px; background: rgba(3,12,44,.12); border-radius: 2px; opacity: 0; }
+  #linha-rag i { position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--ouro); border-radius: 2px; }
+  #rag-faixa { position: absolute; left: 50%; top: 820px; transform: translateX(-50%); padding: 14px 30px; border-radius: 16px; background: var(--marinho); color: #fff; font-size: 28px; font-weight: 700; opacity: 0; white-space: nowrap; }
+  #rag-faixa em { color: var(--ouro); }
+  .modelo { position: absolute; top: 470px; width: 330px; padding: 26px; transform: translate(-50%, -50%); text-align: center; opacity: 0; }
+  .modelo b { display: block; font-family: Consolas, monospace; font-size: 21px; }
+  .modelo small { display: block; font-size: 15px; color: var(--suave); margin-top: 6px; }
+  .modelo .estado { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; opacity: 0; }
+  .estado.ocupado { background: rgba(192,57,43,.12); color: var(--vermelho); }
+  .estado.respondeu { background: rgba(31,138,76,.12); color: var(--verde); }
+  #placar { position: absolute; left: 0; right: 0; top: 260px; text-align: center; }
+  #placar .numero { font-size: 220px; font-weight: 800; letter-spacing: -.06em; line-height: 1; color: var(--marinho); }
+  #placar .numero em { color: var(--ouro-texto); }
+  .criterio { position: absolute; top: 640px; width: 380px; padding: 20px 24px; transform: translateX(-50%); font-size: 20px; font-weight: 600; opacity: 0; }
+  .criterio::before { content: '✓'; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 12px; border-radius: 50%; background: var(--verde); color: #fff; font-size: 17px; }
+
+  /* Cena 9: processamento */
+  .pista { position: absolute; left: 300px; width: 1320px; height: 150px; padding: 24px 30px; }
+  .pista b { font-size: 24px; }
+  .pista .trilha-corrida { position: absolute; left: 330px; right: 150px; top: 50px; height: 56px; }
+  .pista .tempo { position: absolute; right: 30px; top: 58px; font-size: 32px; font-weight: 800; color: var(--marinho); opacity: 0; }
+  .bloco { position: absolute; top: 0; height: 56px; border-radius: 10px; background: rgba(3,12,44,.14); width: 0; }
+  .bloco.paralelo { height: 8px; }
+  #rapido { position: absolute; left: 50%; top: 790px; transform: translateX(-50%); padding: 14px 30px; border-radius: 999px; background: var(--ouro); color: var(--marinho); font-size: 30px; font-weight: 800; opacity: 0; }
+  #grade-trechos { position: absolute; left: 260px; top: 300px; width: 760px; display: flex; flex-wrap: wrap; gap: 6px; }
+  #grade-trechos i { width: 28px; height: 28px; border-radius: 6px; background: rgba(3,12,44,.16); }
+  #grade-trechos i.escolhido { background: var(--ouro); }
+  #ia-caixa { position: absolute; left: 1300px; top: 380px; width: 380px; height: 260px; padding: 36px; text-align: center; background: var(--marinho); color: #fff; }
+  #ia-caixa b { display: block; font-size: 34px; }
+  #ia-caixa small { display: block; font-size: 19px; color: rgba(255,255,255,.7); margin-top: 10px; }
+  #ia-caixa .seis { font-size: 76px; font-weight: 800; color: var(--ouro); }
+  .coluna-cuda { position: absolute; top: 330px; width: 640px; padding: 38px 40px; }
+  .coluna-cuda h3 { font-size: 30px; letter-spacing: -.02em; margin-bottom: 20px; }
+  .coluna-cuda p { font-size: 21px; line-height: 1.45; color: #333; margin-bottom: 16px; opacity: 0; padding-left: 34px; position: relative; }
+  .coluna-cuda p::before { content: ''; position: absolute; left: 0; top: 9px; width: 14px; height: 14px; border-radius: 50%; background: var(--ouro); }
+
+  /* Cena 10: resultados */
+  #linha-sprints { position: absolute; left: 160px; top: 520px; width: 1600px; height: 4px; background: rgba(3,12,44,.12); }
+  #linha-sprints i { position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--ouro); }
+  .sprint { position: absolute; top: 522px; width: 150px; transform: translate(-50%, -50%); text-align: center; opacity: 0; }
+  .sprint .ponto { width: 22px; height: 22px; margin: 0 auto; border-radius: 50%; background: var(--ouro); box-shadow: 0 0 0 6px rgba(232,178,15,.25); }
+  .sprint b { display: block; font-size: 18px; margin-top: 12px; }
+  .sprint small { display: block; font-size: 14px; color: var(--suave); line-height: 1.3; margin-top: 4px; }
+  .sprint.cima b { margin-top: 0; }
+  .sprint.cima { top: 430px; }
+  .numero-res { position: absolute; width: 520px; height: 210px; padding: 34px; text-align: center; opacity: 0; }
+  .numero-res .valor { font-size: 84px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--marinho); }
+  .numero-res small { display: block; font-size: 20px; color: var(--suave); margin-top: 12px; }
+  #comparacao { left: 260px; top: 230px; width: 1400px; padding: 30px 40px; opacity: 0; }
+  #comparacao table { width: 100%; border-collapse: collapse; font-size: 23px; }
+  #comparacao th { text-align: center; font-size: 22px; padding: 14px 10px; color: var(--suave); }
+  #comparacao th.nos { color: var(--marinho); }
+  #comparacao th.nos span { padding: 8px 18px; border-radius: 999px; background: var(--marinho); color: var(--ouro); }
+  #comparacao td { padding: 14px 10px; border-top: 1px solid #eee; text-align: center; }
+  #comparacao td:first-child { text-align: left; font-weight: 600; }
+  #comparacao tr { opacity: 0; }
+  .s { color: var(--verde); font-weight: 800; }
+  .n { color: var(--vermelho); font-weight: 800; }
+  .t { color: #a07a00; font-weight: 700; font-size: 18px; }
+
+  /* Cena 11: final */
+  #cel-final { left: 784px; top: 170px; }
+  #c-final { background: #000; }
+  #c-final .logo { top: 330px; }
+  #c-final .logo svg { width: 96px; height: 96px; }
+  #c-final .logo .nome { font-size: 84px; }
+  #c-final .logo .divisor { height: 84px; }
+  #c-final .logo .complemento { font-size: 23px; }
+  #qr { position: absolute; left: 1460px; top: 610px; width: 230px; height: 230px; padding: 14px; background: #fff; border-radius: 18px; opacity: 0; }
+  #qr img { width: 100%; height: 100%; }
+  #qr-legenda { position: absolute; left: 1460px; top: 852px; width: 230px; text-align: center; color: rgba(255,255,255,.7); font-size: 16px; opacity: 0; }
+  .creditos { position: absolute; left: 230px; top: 610px; width: 1100px; color: rgba(255,255,255,.78); font-size: 21px; line-height: 1.75; opacity: 0; }
+  .creditos b { color: #fff; }
+  .creditos .link { color: var(--ouro); font-weight: 700; }
+  #obrigado { position: absolute; left: 0; right: 0; top: 470px; text-align: center; color: var(--marinho); font-size: 120px; font-weight: 800; letter-spacing: -.05em; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="camada" id="fundo"><div class="mancha" id="m1"></div><div class="mancha" id="m2"></div><div class="mancha" id="m3"></div><div class="mancha" id="m4"></div></div>
+
+  <div id="trilho"></div>
+
+  <!-- 1 · A mensagem -->
+  <div class="cena" id="c1" style="opacity:1">
+    <div class="celular" id="cel-maria" style="opacity:0"><div class="visor">
+      <div class="hora">07:42</div><div class="data">segunda-feira, 2 de dezembro</div>
+      <div class="notificacao" id="notif" style="opacity:0"><div class="app"><span>MENSAGENS</span><span>agora</span></div>
+        <b>Supervisor</b>Maria, a partir de amanhã você não precisa mais vir.</div>
+    </div></div>
+  </div>
+  <div id="orbe"></div>
+  <div class="frase-orbe" id="f-orbe">E agora?<br>Quais são os meus direitos?</div>
+
+  <!-- 2 · Vinheta -->
+  <div class="cena" id="c2">
+    <div class="logo" id="logo-grande" style="top:46%">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#030c2c" stroke-width="2.5"/></svg>
+      <span class="nome">Oráculo</span><span class="divisor"></span><span class="complemento">DIREITOS<br>TRABALHISTAS</span>
+    </div>
+    <div class="lema" id="lema">“Seus direitos no trabalho, explicados em linguagem simples.”</div>
+  </div>
+
+  <!-- 3 · Equipe -->
+  <div class="cena" id="c3">
+    <div class="grande" id="estudio">Kaleido <em>Void</em> Studios</div>
+    <div class="cartao pessoa" id="p1" style="left:400px"><span class="marcador-video">ESPAÇO PARA O VÍDEO DE VOCÊS</span>
+      <div class="avatar">PL</div><b>Pedro Henrique Tenório Leal</b><small>Ciência da Computação · 8NA</small></div>
+    <div class="cartao pessoa" id="p2" style="left:1000px"><span class="marcador-video">ESPAÇO PARA O VÍDEO DE VOCÊS</span>
+      <div class="avatar">GM</div><b>Gerson Martinho Mesquita Neto</b><small>Ciência da Computação · 8NA</small></div>
+    <div class="cartao" id="projeto"><span class="selo">PROJETO INTEGRADOR</span>
+      <div><b>Fábrica de Software + Tópicos Avançados</b><small>Prof.ª Pryscilla de Barros Gonçalves · Prof. Antenor Parnaíba</small></div></div>
+  </div>
+
+  <!-- 4 · Problema -->
+  <div class="cena" id="c4">
+    <div id="nuvem"></div>
+    <div class="grande" id="t-direitos" style="top:440px;opacity:0">Direitos existem.<br><em>Entender, nem sempre.</em></div>
+    <div class="titulo-topo" id="t-publico" style="opacity:0">Para <em>quem</em> é</div>
+    <div class="cartao publico" id="pb1" style="left:150px;top:330px"><b>Trabalhadores informais</b><small>sem carteira assinada</small></div>
+    <div class="cartao publico" id="pb2" style="left:570px;top:330px"><b>De aplicativo</b><small>entregas e transporte</small></div>
+    <div class="cartao publico" id="pb3" style="left:990px;top:330px"><b>Domésticos</b><small>diaristas e mensalistas</small></div>
+    <div class="cartao publico" id="pb4" style="left:1410px;top:330px"><b>Jovens e estagiários</b><small>primeiro emprego</small></div>
+    <div class="cartao publico" id="pb5" style="left:360px;top:540px;width:560px"><b>Pouca familiaridade com termos jurídicos</b><small>"verbas rescisórias"? "aviso indenizado"?</small></div>
+    <div class="cartao publico" id="pb6" style="left:1000px;top:540px;width:560px"><b>Pouca familiaridade com tecnologia</b><small>por isso: simples, sem cadastro, no celular</small></div>
+    <div class="cartao" id="chat"><div class="cab"><i></i>Assistente genérico</div>
+      <div class="balao eu" id="b1">Fui demitida. O que eu recebo?</div>
+      <div class="balao bot" id="b2">Com certeza! Você tem direito a vários valores, como indenização e outros benefícios, que devem ser pagos em até…</div></div>
+    <div id="carimbo">SEM FONTE?</div>
+  </div>
+
+  <!-- 5 · Solução -->
+  <div class="cena" id="c5">
+    <div class="titulo-topo" id="t-solucao" style="opacity:0">A solução: <em>o Oráculo</em></div>
+    <div class="cartao principio" id="pr1" style="left:150px"><div class="n">1</div><b>Pergunte do seu jeito.</b><small>Linguagem natural, sem juridiquês e sem cadastro.</small></div>
+    <div class="cartao principio" id="pr2" style="left:710px"><div class="n">2</div><b>Só com a cartilha oficial do TRT4.</b><small>Cartilha de Direitos e Obrigações no Trabalho.</small></div>
+    <div class="cartao principio" id="pr3" style="left:1270px"><div class="n">3</div><b>Sempre com a fonte.</b><small>Cada resposta mostra o trecho usado e o link oficial.</small></div>
+    <div id="avisa">Não sabe? Avisa em vez de inventar.</div>
+    <div class="titulo-topo" id="t-modulos" style="opacity:0">Três <em>módulos</em></div>
+    <div class="cartao modulo" id="md1" style="left:130px"><span class="tag">Módulo 3 · qualquer pessoa</span><b>Consulta inteligente</b><small>Pergunta → busca na cartilha → resposta da IA com fontes → "Saber mais" por e-mail.</small></div>
+    <div class="cartao modulo" id="md2" style="left:700px"><span class="tag">Módulo 2 · pessoas com conta</span><b>Acompanhamento de temas</b><small>Escolha os temas e receba no e-mail as novidades publicadas pela equipe.</small></div>
+    <div class="cartao modulo" id="md3" style="left:1270px"><span class="tag">Módulo 1 · equipe</span><b>Gestão da base de conhecimento</b><small>Trechos, sinônimos, sites e vídeos, dashboard, relatórios e histórico.</small></div>
+  </div>
+
+  <!-- 6 · Arquitetura -->
+  <div class="cena" id="c6">
+    <div class="titulo-topo" id="t-arq">A viagem de <em>uma pergunta</em></div>
+    <svg id="fios" width="1920" height="1080" style="position:absolute;left:0;top:0">
+      <path id="f1" d="M290 520 L420 520" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="f2" d="M720 520 L830 520" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="f3" d="M1110 500 C1200 500 1200 330 1300 330" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="f4" d="M1110 520 L1300 520" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="f5" d="M1110 540 C1200 540 1200 710 1300 710" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+    </svg>
+    <div id="moldura-vercel"><span>Vercel · hospedagem</span></div>
+    <div class="cartao peca" id="pc-pessoa" style="left:190px;top:520px;width:200px"><b>Pessoa</b><small>celular ou computador</small></div>
+    <div class="cartao peca" id="pc-front" style="left:570px;top:520px"><b>Frontend</b><small>React 18 + Vite</small></div>
+    <div class="cartao peca escura" id="pc-api" style="left:970px;top:520px;width:280px"><b>API</b><small>Python 3.12 + FastAPI</small></div>
+    <div class="cartao peca" id="pc-banco" style="left:1480px;top:330px;width:360px"><b>Supabase · PostgreSQL</b><small>busca textual em português</small></div>
+    <div class="cartao peca" id="pc-ia" style="left:1480px;top:520px;width:360px"><b>Google Gemini</b><small>IA que escreve a resposta</small></div>
+    <div class="cartao peca" id="pc-email" style="left:1480px;top:710px;width:360px"><b>Gmail + YouTube</b><small>e-mails do "Saber mais"</small></div>
+    <div id="pacote"></div>
+
+    <div class="titulo-topo" id="t-tec" style="opacity:0">Tecnologias, <em>e por quê</em></div>
+    <div class="cartao tec" id="tc1" style="left:160px;top:250px"><b>React 18 + Vite</b><small>telas rápidas, que funcionam no celular</small></div>
+    <div class="cartao tec" id="tc2" style="left:560px;top:250px"><b>Python 3.12 + FastAPI</b><small>API documentada automaticamente (Swagger)</small></div>
+    <div class="cartao tec" id="tc3" style="left:960px;top:250px"><b>Supabase</b><small>PostgreSQL com busca textual sem acentos</small></div>
+    <div class="cartao tec" id="tc4" style="left:1360px;top:250px"><b>Google Gemini</b><small>IA com plano gratuito e fila de reserva</small></div>
+    <div class="cartao tec" id="tc5" style="left:160px;top:450px"><b>Gmail (SMTP)</b><small>e-mails com a identidade do Oráculo</small></div>
+    <div class="cartao tec" id="tc6" style="left:560px;top:450px"><b>Vercel</b><small>publicação automática a cada envio</small></div>
+    <div class="cartao tec" id="tc7" style="left:960px;top:450px"><b>GitHub Actions</b><small>testes a cada envio e banco sempre ativo</small></div>
+    <div class="cartao tec" id="tc8" style="left:1360px;top:450px"><b>pytest · ruff · ESLint</b><small>111 testes e padrão de código</small></div>
+    <div class="cartao tec" id="tc9" style="left:560px;top:650px"><b>Playwright</b><small>testes das telas no navegador real</small></div>
+    <div class="cartao tec" id="tc10" style="left:960px;top:650px"><b>Threads em Python</b><small>processamento em paralelo</small></div>
+    <div id="gratis">100% em planos gratuitos · custo zero para ficar no ar</div>
+
+    <div class="titulo-topo" id="t-bd" style="opacity:0">Banco de dados: <em>14 tabelas</em></div>
+    <div id="tabelas-bd"></div>
+    <div class="seguranca" style="left:250px" id="sg1">senhas com hash</div>
+    <div class="seguranca" style="left:560px" id="sg2">sessões com validade</div>
+    <div class="seguranca" style="left:900px" id="sg3">acesso por perfil + RLS</div>
+    <div class="seguranca" style="left:1270px" id="sg4">consentimento LGPD</div>
+
+    <div class="titulo-topo" id="t-ci" style="opacity:0">A cada envio, <em>tudo se testa sozinho</em></div>
+    <div class="cartao etapa-ci" id="ci1" style="left:300px"><b>git push</b><small>o código vai para o GitHub</small></div>
+    <div class="seta" id="st1" style="left:525px">→</div>
+    <div class="cartao etapa-ci" id="ci2" style="left:750px"><b>GitHub Actions</b><small><span class="ok">✓</span> ruff · <span class="ok">✓</span> 111 testes<br><span class="ok">✓</span> ESLint · <span class="ok">✓</span> build</small></div>
+    <div class="seta" id="st2" style="left:975px">→</div>
+    <div class="cartao etapa-ci" id="ci3" style="left:1200px"><b>Vercel</b><small>publica a nova versão</small></div>
+    <div class="seta" id="st3" style="left:1425px">→</div>
+    <div class="cartao etapa-ci" id="ci4" style="left:1650px;background:var(--marinho);color:#fff"><b>No ar</b><small>para qualquer pessoa</small></div>
+  </div>
+
+  <!-- 7 · Demonstração -->
+  <div class="cena" id="c7">
+    <div class="texto" id="d1"><div class="etiqueta"><i>AO VIVO</i>Consulta</div><div class="titulo">Pergunte <em>do seu jeito.</em></div>
+      <div class="sub">A resposta vem em linguagem simples, com o trecho da cartilha e o link oficial do TRT4.</div></div>
+    <div class="texto" id="d2"><div class="etiqueta"><i>AO VIVO</i>Honestidade</div><div class="titulo">Não sabe? <em>Ele avisa.</em></div>
+      <div class="sub">Pergunta fora da cartilha não vira resposta inventada.</div></div>
+    <div class="texto" id="d3"><div class="etiqueta"><i>AO VIVO</i>Saber mais</div><div class="titulo">Direto no <em>seu e-mail.</em></div>
+      <div class="sub">Resposta, sites e vídeos do YouTube sobre o assunto, com autorização pela LGPD.</div></div>
+    <div class="texto" id="d4"><div class="etiqueta"><i>AO VIVO</i>Conta</div><div class="titulo">Acompanhe os temas <em>que importam.</em></div>
+      <div class="sub">Escolha os temas e receba as novidades publicadas pela equipe.</div></div>
+    <div class="texto" id="d5"><div class="etiqueta"><i>AO VIVO</i>Painel</div><div class="titulo">A equipe <em>vê o que falta.</em></div>
+      <div class="sub">Uso real e perguntas sem resposta, prontas para entrar na base.</div></div>
+    <div class="texto" id="d6"><div class="etiqueta"><i>AO VIVO</i>Gestão</div><div class="titulo">Tudo mantido <em>pela equipe.</em></div>
+      <div class="sub">Trechos, sinônimos, sites e vídeos, novidades, relatórios e histórico.</div></div>
+    <div class="texto" id="d7"><div class="etiqueta"><i>AO VIVO</i>Permissões</div><div class="titulo">Cada perfil vê <em>só o que pode.</em></div>
+      <div class="sub">Administrador, curador e usuário, com acessos diferentes.</div></div>
+    <div class="texto" id="d8"><div class="etiqueta"><i>AO VIVO</i>Celular</div><div class="titulo">No celular <em>também.</em></div>
+      <div class="sub">Consulta, cadastro e painel em qualquer tela.</div></div>
+    <div class="texto" id="d9"><div class="etiqueta"><i>AO VIVO</i>API</div><div class="titulo"><em>38 rotas</em> documentadas.</div>
+      <div class="sub">Documentação interativa em /api/docs.</div></div>
+
+    <div class="janela" id="jA"><div class="barra"><i></i><i></i><i></i><span>oraculo-direitos-trabalhistas-8na.vercel.app</span></div>
+      <div class="vista"><div class="tela" id="telaA">
+        <img id="a01" src="../../evidencias/01-consulta-inicial.png" alt="">
+        <img id="a39" src="../../evidencias/39-resposta-com-fontes.png" alt="" style="opacity:0">
+        <img id="aAviso" src="../gravacoes/tela-fora-da-cartilha.png" alt="" style="opacity:0">
+        <img id="a40" src="../../evidencias/40-saber-mais.png" alt="" style="opacity:0">
+        <div class="digitado" id="dig-p1"></div>
+        <div class="digitado" id="dig-p2"></div>
+        <div class="digitado" id="dig-nome"></div>
+        <div class="digitado" id="dig-email"></div>
+        <div id="marca-lgpd" style="position:absolute;opacity:0"></div>
+        <div id="botao-liberado" style="position:absolute;opacity:0"></div>
+        <div class="destaque" id="h-resposta"></div>
+        <div class="destaque" id="h-fonte"></div>
+        <div class="destaque" id="h-aviso"></div>
+      </div></div></div>
+    <div class="cartao" id="cartao-email" style="left:1360px;top:1100px;width:440px;height:700px;overflow:hidden;background:#f0f1f5;z-index:6">
+      <img id="img-email" src="../../evidencias/42-email-saber-mais.png" alt="" style="width:440px;display:block"></div>
+
+    <div class="janela" id="jB"><div class="barra"><i></i><i></i><i></i><span id="url-b">oraculo-direitos-trabalhistas-8na.vercel.app/painel</span></div>
+      <div class="vista"><div class="tela" id="telaB">
+        <img id="b08" src="../../evidencias/08-temas-inscricao.png" alt="">
+        <img id="b24" src="../../evidencias/24-usuario-novidades.png" alt="" style="opacity:0">
+        <img id="b10" src="../../evidencias/10-dashboard.png" alt="" style="opacity:0">
+        <img id="b11" src="../../evidencias/11-base-lista.png" alt="" style="opacity:0">
+        <img id="b36" src="../../evidencias/36-sinonimos.png" alt="" style="opacity:0">
+        <img id="b37" src="../../evidencias/37-sites-e-videos.png" alt="" style="opacity:0">
+        <img id="b18" src="../../evidencias/18-atualizacao-publicada.png" alt="" style="opacity:0">
+        <img id="b23" src="../../evidencias/23-relatorio-perguntas.png" alt="" style="opacity:0">
+        <img id="b30" src="../../evidencias/30-historico.png" alt="" style="opacity:0">
+        <img id="b19" src="../../evidencias/19-curador-sem-acesso-historico.png" alt="" style="opacity:0">
+        <img id="b41" src="../../evidencias/41-documentacao-api.png" alt="" style="opacity:0">
+        <div class="destaque" id="h-sem-resposta"></div>
+        <div class="destaque" id="h-sinonimo"></div>
+      </div></div></div>
+    <div class="rotulo-tela" id="rotulo"></div>
+
+    <div class="celular" id="cel1" style="left:640px;top:1150px"><div class="visor"><img src="../../evidencias/33-celular-consulta.png" alt=""></div></div>
+    <div class="celular" id="cel2" style="left:1040px;top:1150px"><div class="visor"><img src="../../evidencias/34-celular-cadastro.png" alt=""></div></div>
+    <div class="celular" id="cel3" style="left:1440px;top:1150px"><div class="visor"><img src="../../evidencias/35-celular-painel.png" alt=""></div></div>
+  </div>
+
+  <!-- 8 · Raio-X da IA -->
+  <div class="cena" id="c8">
+    <div class="janela" id="raiox-janela" style="opacity:1"><div class="barra"><i></i><i></i><i></i><span>oraculo-direitos-trabalhistas-8na.vercel.app</span></div>
+      <div class="vista"><div class="tela"><img id="raiox-img" src="../../evidencias/39-resposta-com-fontes.png" alt=""></div><div id="varredura"></div></div></div>
+    <div class="grande" id="t-raiox" style="top:440px;opacity:0;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.4)">Raio-X de <em style="color:#ffd34d">uma pergunta</em></div>
+    <div class="titulo-topo" id="t-rag" style="opacity:0">O que acontece <em>por dentro</em></div>
+    <div id="linha-rag"><i></i></div>
+    <div class="estacao" id="e1" style="left:240px"><div class="bola">1</div><b>Entende o dia a dia</b><small>normaliza e aplica os sinônimos</small></div>
+    <div class="estacao" id="e2" style="left:600px"><div class="bola">2</div><b>Busca na cartilha</b><small>busca textual no PostgreSQL</small></div>
+    <div class="estacao" id="e3" style="left:960px"><div class="bola">3</div><b>Reordena</b><small>mais peso para palavras raras</small></div>
+    <div class="estacao" id="e4" style="left:1320px"><div class="bola">4</div><b>A IA escreve</b><small>Gemini, só com os 6 trechos</small></div>
+    <div class="estacao" id="e5" style="left:1680px"><div class="bola">5</div><b>Confere as fontes</b><small>cada citação veio da busca?</small></div>
+    <div class="dado" id="dd1" style="left:240px"><span class="troca"><s>patrão</s> → empregador</span></div>
+    <div class="dado" id="dd2" style="left:600px"><div class="contador"><span id="cont60">0</span></div><small>trechos candidatos</small></div>
+    <div class="dado" id="dd3" style="left:960px"><div class="barras" id="barras"></div></div>
+    <div class="dado" id="dd4" style="left:1320px"><div class="contador">6</div><small>de 217 trechos da cartilha</small></div>
+    <div class="dado" id="dd5" style="left:1680px"><div class="checks">✓ fonte 1<br>✓ fonte 2<br>✓ fonte 3</div></div>
+    <div id="rag-faixa"><em>RAG</em> · geração aumentada por recuperação</div>
+
+    <div class="titulo-topo" id="t-fila" style="opacity:0">Se a IA estiver ocupada, <em>a fila assume</em></div>
+    <div class="cartao modelo" id="mo1" style="left:330px"><b>gemini-flash-latest</b><small>modelo principal</small><span class="estado ocupado" id="es1">ocupado</span></div>
+    <div class="cartao modelo" id="mo2" style="left:750px"><b>gemini-flash-lite-latest</b><small>reserva 1</small><span class="estado respondeu" id="es2">✓ respondeu</span></div>
+    <div class="cartao modelo" id="mo3" style="left:1170px"><b>gemini-3.1-flash-lite</b><small>reserva 2</small></div>
+    <div class="cartao modelo" id="mo4" style="left:1590px"><b>gemini-3-flash-preview</b><small>reserva 3</small></div>
+    <div class="grande" id="t-limite" style="top:680px;font-size:30px;font-weight:600;color:var(--suave);opacity:0">até 15 s por modelo · no máximo 45 s no total</div>
+
+    <div id="placar" style="opacity:0"><div class="numero">15<em>/</em>15</div><div style="font-size:30px;font-weight:600;color:var(--suave);margin-top:10px">perguntas de referência aprovadas</div></div>
+    <div class="cartao criterio" id="cr1" style="left:330px">Respondeu quando devia</div>
+    <div class="cartao criterio" id="cr2" style="left:750px">Fonte do tema certo</div>
+    <div class="cartao criterio" id="cr3" style="left:1170px">Sem fontes inventadas</div>
+    <div class="cartao criterio" id="cr4" style="left:1590px">Resposta curta e clara</div>
+  </div>
+
+  <!-- 9 · Processamento, otimização, CUDA e OpenCL -->
+  <div class="cena" id="c9">
+    <div class="titulo-topo" id="t-corrida">A corrida das <em>5 consultas</em> do dashboard</div>
+    <div class="cartao pista" id="pista1" style="top:330px"><b>Uma depois da outra</b><div class="trilha-corrida" id="tr1"></div><div class="tempo" id="tp1">0,99 s</div></div>
+    <div class="cartao pista" id="pista2" style="top:530px"><b>Em paralelo (threads)</b><div class="trilha-corrida" id="tr2"></div><div class="tempo" id="tp2">0,43 s</div></div>
+    <div id="rapido">2,3× mais rápido · medido no sistema real</div>
+
+    <div class="titulo-topo" id="t-otimiza" style="opacity:0">A grande otimização: <em>o próprio RAG</em></div>
+    <div id="grade-trechos"></div>
+    <div class="cartao" id="ia-caixa" style="opacity:0"><b>Google Gemini</b><div class="seis">6</div><small>trechos em vez da cartilha inteira (217)<br>menos texto, resposta mais rápida</small></div>
+
+    <div class="titulo-topo" id="t-cuda" style="opacity:0">CUDA e OpenCL: <em>quando fazem sentido?</em></div>
+    <div class="cartao coluna-cuda" id="cuda1" style="left:280px;opacity:0"><h3>Por que não usamos aqui</h3>
+      <p id="cp1">CUDA e OpenCL aceleram cálculos pesados na <b>GPU</b>.</p>
+      <p id="cp2">No Oráculo, a IA roda na <b>nuvem do Google</b>: o servidor não executa modelo nenhum.</p>
+      <p id="cp3">O gargalo é a <b>espera da rede</b> (banco, IA, e-mail), não o cálculo.</p>
+      <p id="cp4">Para esperar a rede, <b>threads</b> são a escolha certa.</p></div>
+    <div class="cartao coluna-cuda" id="cuda2" style="left:1000px;opacity:0;background:var(--marinho);color:#fff"><h3 style="color:var(--ouro)">Quando usaríamos</h3>
+      <p id="cp5" style="color:#fff">Um <b>modelo próprio de busca semântica</b> (embeddings) rodando no servidor.</p>
+      <p id="cp6" style="color:#fff">Aí sim: <b>GPU com CUDA</b> para calcular os vetores de milhares de trechos.</p>
+      <p id="cp7" style="color:rgba(255,255,255,.7)">Fica como trabalho futuro, quando a base crescer.</p></div>
+  </div>
+
+  <!-- 10 · Resultados -->
+  <div class="cena" id="c10">
+    <div class="titulo-topo" id="t-sprints">11 Sprints, <em>do planejamento à entrega</em></div>
+    <div id="linha-sprints"><i></i></div>
+    <div id="sprints"></div>
+    <div class="titulo-topo" id="t-numeros" style="opacity:0">O resultado, <em>em números</em></div>
+    <div class="cartao numero-res" id="nr1" style="left:150px;top:260px"><div class="valor" data-alvo="111">0</div><small>testes automatizados</small></div>
+    <div class="cartao numero-res" id="nr2" style="left:700px;top:260px"><div class="valor" data-alvo="38">0</div><small>rotas de API documentadas</small></div>
+    <div class="cartao numero-res" id="nr3" style="left:1250px;top:260px"><div class="valor" data-alvo="217">0</div><small>trechos da cartilha em 25 temas</small></div>
+    <div class="cartao numero-res" id="nr4" style="left:150px;top:520px"><div class="valor" data-alvo="14">0</div><small>tabelas no banco de dados</small></div>
+    <div class="cartao numero-res" id="nr5" style="left:700px;top:520px"><div class="valor">15/15</div><small>na avaliação da IA</small></div>
+    <div class="cartao numero-res" id="nr6" style="left:1250px;top:520px"><div class="valor">2,3×</div><small>mais rápido com paralelismo</small></div>
+    <div class="cartao" id="comparacao"><table>
+      <tr style="opacity:1"><th></th><th class="nos"><span>Oráculo</span></th><th>Busca comum</th><th>Chat genérico</th></tr>
+      <tr><td>Fonte oficial em toda resposta</td><td class="s">✓</td><td class="t">depende do site</td><td class="n">✗</td></tr>
+      <tr><td>Não inventa quando não sabe</td><td class="s">✓</td><td class="t">—</td><td class="n">✗</td></tr>
+      <tr><td>Linguagem simples</td><td class="s">✓</td><td class="n">✗</td><td class="s">✓</td></tr>
+      <tr><td>Sem cadastro e grátis</td><td class="s">✓</td><td class="s">✓</td><td class="t">depende</td></tr>
+      <tr><td>Sites e vídeos no e-mail</td><td class="s">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
+      <tr><td>Equipe mantendo a base atualizada</td><td class="s">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
+    </table></div>
+  </div>
+
+  <!-- 11 · Final -->
+  <div class="cena" id="c11">
+    <div class="celular" id="cel-final"><div class="visor" style="background:linear-gradient(160deg,#1b2340 0%,#0b0f1e 70%);color:#fff">
+      <div class="hora">07:58</div><div class="data">segunda-feira, 2 de dezembro</div>
+      <div class="notificacao" style="top:300px;opacity:.55"><div class="app"><span>MENSAGENS</span><span>16 min</span></div><b>Supervisor</b>Maria, a partir de amanhã você não precisa mais vir.</div>
+      <div class="notificacao" id="notif-oraculo" style="top:420px;background:rgba(232,178,15,.24)"><div class="app"><span>ORÁCULO · E-MAIL</span><span>agora</span></div>
+        <b>Seus direitos na dispensa sem justa causa</b>A resposta, com a fonte da cartilha do TRT4, sites e vídeos.</div>
+    </div></div>
+    <div id="obrigado">Obrigado!</div>
+  </div>
+  <div class="cena" id="c-final">
+    <div class="logo">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#000" stroke-width="2.5"/></svg>
+      <span class="nome">Oráculo</span><span class="divisor"></span><span class="complemento">DIREITOS<br>TRABALHISTAS</span>
+    </div>
+    <div class="creditos" id="creditos">
+      <span class="link">oraculo-direitos-trabalhistas-8na.vercel.app</span><br>
+      github.com/PedroHTLeal/oraculo_direitos_trabalhistas_8na<br>
+      <b>Kaleido Void Studios</b> · Pedro Henrique Tenório Leal e Gerson Martinho Mesquita Neto<br>
+      Ciência da Computação 8NA · Fábrica de Software + Tópicos Avançados<br>
+      Prof.ª Pryscilla de Barros Gonçalves · Prof. Antenor Parnaíba
+    </div>
+    <div id="qr"><img src="qrcode-site.svg" alt=""></div>
+    <div id="qr-legenda">Aponte a câmera e pergunte</div>
+  </div>
+
+  <div id="legenda"></div>
+  <div id="clique"></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L9.4 21z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <div id="grao"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="edicao-previa.js"></script>
+<script>
+  const A = window.noVideo;                // instante do áudio original → instante no vídeo
+  const DURACAO = window.DURACAO_EDITADA;
+  const S = 1200 / 2049;                   // escala das capturas dentro da janela
+  const J = { x: 650, y: 184 };            // canto da área de conteúdo da janela no palco
+  const $ = (s) => document.querySelector(s);
+  const ponto = (x, y) => ({ x: J.x + x * S, y: J.y + y * S });
+  function caixa(id, x, y, w, h) { Object.assign($(id).style, { left: x * S + 'px', top: y * S + 'px', width: w * S + 'px', height: h * S + 'px' }); }
+  function letras(id, texto, recuo) {
+    const el = $(id); el.style.paddingLeft = recuo + 'px';
+    el.innerHTML = [...texto].map((c) => `<span>${c}</span>`).join('');
+    return el.querySelectorAll('span');
+  }
+
+  // ---------- Montagem de elementos ----------
+  const SECOES = ['Equipe', 'Problema', 'Solução', 'Arquitetura', 'Demonstração', 'IA', 'Processamento', 'Resultados'];
+  $('#trilho').innerHTML = SECOES.map((s) => `<span>${s}<b></b></span>`).join('');
+  const trilho = [...document.querySelectorAll('#trilho span')];
+
+  const JARGOES = ['aviso prévio indenizado', 'verbas rescisórias', 'multa de 40% do FGTS', 'justa causa', 'banco de horas', '13º proporcional',
+    'adicional noturno', 'insalubridade', 'férias vencidas', 'seguro-desemprego', 'homologação', 'jornada 12×36'];
+  const POS = [[180, 220], [1150, 180], [620, 330], [1420, 380], [240, 520], [980, 520], [560, 690], [1300, 660], [150, 840], [820, 860], [1440, 850], [1500, 250]];
+  $('#nuvem').innerHTML = JARGOES.map((j, i) => `<div class="pilula jargao" style="left:${POS[i][0]}px;top:${POS[i][1]}px">${j}</div>`).join('');
+
+  const TABELAS = ['temas', 'trechos', 'sinonimos', 'perguntas', 'pergunta_trechos', 'solicitacoes_conteudo', 'materiais_enviados',
+    'materiais_complementares', 'usuarios', 'sessoes', 'inscricoes_tema', 'atualizacoes', 'envios_atualizacao', 'historico_operacoes'];
+  $('#tabelas-bd').innerHTML = TABELAS.map((t, i) => `<div class="tabela-bd" style="left:${190 + (i % 5) * 310}px;top:${270 + Math.floor(i / 5) * 140}px;${t.length > 18 ? 'font-size:15px' : ''}">${t}</div>`).join('');
+
+  $('#barras').innerHTML = [220, 180, 260, 140, 240, 200, 120, 160].map((w, i) => `<i style="width:${w}px"${i < 6 ? ' data-top="1"' : ''}></i>`).join('');
+  $('#grade-trechos').innerHTML = Array.from({ length: 217 }, (_, i) => `<i${[12, 47, 48, 90, 151, 152].includes(i) ? ' class="escolhido"' : ''}></i>`).join('');
+  for (let k = 0; k < 5; k++) {
+    $('#tr1').insertAdjacentHTML('beforeend', `<div class="bloco" style="left:${k * 20}%"></div>`);
+    $('#tr2').insertAdjacentHTML('beforeend', `<div class="bloco paralelo" style="left:0;top:${k * 12}px"></div>`);
+  }
+  const SPRINTS = ['Planejamento', 'Arquitetura e modelagem', 'Base funcional', 'Gestão da base', 'Acompanhamento de temas', 'Consulta e integração',
+    'Dashboard e relatórios', 'Consolidação', 'Verificação', 'Release Candidate', 'Preparação para entrega'];
+  $('#sprints').innerHTML = SPRINTS.map((s, i) => `<div class="sprint${i % 2 ? ' cima' : ''}" style="left:${160 + i * 160}px">${i % 2
+    ? `<b>Sprint ${String(i + 1).padStart(2, '0')}</b><small>${s}</small><div class="ponto" style="margin-top:12px"></div>`
+    : `<div class="ponto"></div><b>Sprint ${String(i + 1).padStart(2, '0')}</b><small>${s}</small>`}</div>`).join('');
+
+  caixa('#dig-p1', 150, 510, 640, 60); caixa('#dig-p2', 150, 510, 640, 60);
+  caixa('#dig-nome', 704, 512, 640, 62); caixa('#dig-email', 704, 648, 640, 62);
+  caixa('#marca-lgpd', 706, 738, 30, 30); caixa('#botao-liberado', 700, 852, 648, 72);
+  caixa('#h-resposta', 1085, 160, 820, 470); caixa('#h-fonte', 1092, 660, 805, 135); caixa('#h-aviso', 1090, 160, 790, 220);
+  caixa('#h-sem-resposta', 372, 283, 1312, 365); // posição depois da rolagem do dashboard caixa('#h-sinonimo', 425, 1010, 1405, 95);
+  Object.assign($('#marca-lgpd').style, { background: '#030c2c', borderRadius: '4px',
+    backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23e8b20f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>\")" });
+  Object.assign($('#botao-liberado').style, { background: '#030c2c', borderRadius: '8px', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '15.5px' });
+  $('#botao-liberado').textContent = 'Receber por e-mail';
+  const dig1 = letras('#dig-p1', 'Quantos dias de férias eu tenho direito?', 10);
+  const dig2 = letras('#dig-p2', 'Qual é a capital da França?', 10);
+  const digNome = letras('#dig-nome', 'Maria', 12);
+  const digEmail = letras('#dig-email', 'maria@example.com', 12);
+  gsap.set(['#dig-p1', '#dig-p2', '#dig-nome', '#dig-email'], { opacity: 0 });
+
+  // ---------- Linha do tempo ----------
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const de = { opacity: 0, y: 26, filter: 'blur(14px)' };
+  const para = { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9 };
+  const fora = { opacity: 0, y: -18, filter: 'blur(14px)', duration: 0.6, ease: 'power2.in' };
+  const entra = (sel, t, extra = {}) => tl.fromTo(sel, de, { ...para, ...extra }, t);
+  const sai = (sel, t) => tl.to(sel, fora, t);
+  const cena = (sel, t, d = 0.6) => tl.to(sel, { opacity: 1, duration: d, ease: 'power2.out' }, t);
+  const someCena = (sel, t, d = 0.6) => tl.to(sel, { opacity: 0, duration: d, ease: 'power2.in' }, t);
+  const janelaEntra = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 70, scale: 0.96, filter: 'blur(10px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 1.1 }, t);
+  const trocaImg = (anterior, nova, t) => tl.to(nova, { opacity: 1, duration: 0.5, ease: 'power2.out' }, t).set(anterior, { opacity: 0 }, t + 0.5);
+  function secao(i, t) {
+    trilho.forEach((el, k) => {
+      tl.to(el, { color: k === i ? '#030c2c' : 'rgba(3,12,44,.42)', duration: 0.4 }, t)
+        .to(el.querySelector('b'), { opacity: k === i ? 1 : 0, duration: 0.4 }, t);
+    });
+  }
+  function cursorVai(alvo, t, d = 0.9) { tl.to('#cursor', { x: alvo.x, y: alvo.y, duration: d, ease: 'power2.inOut' }, t); }
+  function clica(alvo, t) {
+    tl.to('#cursor', { scale: 0.82, duration: 0.1 }, t).to('#cursor', { scale: 1, duration: 0.15 }, t + 0.1)
+      .fromTo('#clique', { left: alvo.x + 4, top: alvo.y + 4, scale: 0.3, opacity: 0.9 }, { scale: 1.3, opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, t);
+  }
+  gsap.set('#cursor', { transformOrigin: '4px 2px' });
+
+  // Fundo em movimento contínuo
+  tl.to('#m1', { x: 260, y: 180, duration: DURACAO / 2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0)
+    .to('#m2', { x: -320, y: 220, duration: DURACAO / 2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0)
+    .to('#m3', { x: -260, y: -200, duration: DURACAO / 2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0)
+    .to('#m4', { x: 300, y: -160, duration: DURACAO / 2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0);
+
+  // Textos que mudam com o tempo (legenda, endereço e rótulo da janela): definidos a cada quadro
+  const TEXTOS = {};
+  function texto(sel, t, valor) { (TEXTOS[sel] ||= []).push([t, valor]); }
+  function atualizarTextos(t) {
+    for (const [sel, lista] of Object.entries(TEXTOS)) {
+      let atual = '';
+      for (const [ini, valor] of lista) if (ini <= t) atual = valor;
+      const el = $(sel);
+      if (el.textContent !== atual) el.textContent = atual;
+    }
+  }
+
+  // Legendas
+  window.LEGENDAS.forEach(([a, b, frase]) => {
+    const ini = A(a), fim = A(b);
+    texto('#legenda', ini - 0.01, frase);
+    tl.fromTo('#legenda', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', immediateRender: false }, ini)
+      .to('#legenda', { opacity: 0, duration: 0.2, ease: 'power1.in' }, Math.max(ini + 0.4, fim - 0.05));
+  });
+
+  // ===== 1 · A mensagem (0–7 s) =====
+  tl.fromTo('#cel-maria', { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1.4 }, 0.6)
+    .fromTo('#notif', { opacity: 0, y: -30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.7)' }, 2.6)
+    .to('#cel-maria', { scale: 1.06, duration: 3.4, ease: 'sine.inOut' }, 2.6)
+    .to('#cel-maria', { opacity: 0, filter: 'blur(20px)', scale: 1.15, duration: 1.0, ease: 'power2.in' }, 5.6)
+    .to('#c1', { opacity: 0, duration: 1.0 }, 5.9)
+    .fromTo('#orbe', { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.2, ease: 'power2.out' }, 6.2)
+    .fromTo('#f-orbe', { opacity: 0, y: 26, filter: 'blur(14px)', yPercent: -50 }, { opacity: 1, y: 0, filter: 'blur(0px)', yPercent: -50, duration: 1.1 }, 6.8)
+    .to('#orbe', { scale: 1.2, duration: 4, ease: 'sine.inOut' }, 8)
+    .to('#f-orbe', { opacity: 0, filter: 'blur(14px)', duration: 0.6, ease: 'power2.in' }, A(11.2) - 0.1);
+
+  // ===== 2 · Vinheta =====
+  const tLogo = A(11.3);
+  tl.to('#orbe', { scale: 5, duration: 1.0, ease: 'power3.in' }, tLogo - 0.2)
+    .to('#c2', { opacity: 1, duration: 0.5 }, tLogo + 0.5)
+    .set('#orbe', { opacity: 0 }, tLogo + 1.1)
+    .fromTo('#logo-grande', { opacity: 0, scale: 0.9, filter: 'blur(20px)', xPercent: -50, yPercent: -50 }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.3 }, tLogo + 0.8)
+    .fromTo('#lema', de, para, tLogo + 1.9)
+    .to('#c2', { opacity: 0, duration: 0.7, ease: 'power2.inOut' }, A(11.5) - 0.3);
+
+  // ===== 3 · Equipe =====
+  cena('#trilho', A(11.5)); secao(0, A(11.5));
+  cena('#c3', A(11.5), 0.3);
+  entra('#p1', A(11.7)); entra('#p2', A(12.9));
+  entra('#estudio', A(14.7));
+  tl.to(['#p1', '#p2'], { y: -60, duration: 0.8, ease: 'power2.inOut' }, A(19.0)).to('#estudio', { y: -40, duration: 0.8, ease: 'power2.inOut' }, A(19.0));
+  entra('#projeto', A(19.2));
+  someCena('#c3', A(25.4));
+
+  // ===== 4 · Problema =====
+  secao(1, A(25.6)); cena('#c4', A(25.6), 0.2);
+  document.querySelectorAll('.jargao').forEach((el, i) => {
+    tl.fromTo(el, { opacity: 0, scale: 0.85, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.6 }, A(25.9) + i * 0.32)
+      .to(el, { x: (i % 2 ? 1 : -1) * 40, y: (i % 3 - 1) * 30, duration: 8, ease: 'sine.inOut' }, A(25.9) + i * 0.32);
+  });
+  tl.to('.jargao', { opacity: 0.18, filter: 'blur(3px)', duration: 0.8 }, A(30.4));
+  entra('#t-direitos', A(30.6));
+  tl.to(['.jargao', '#t-direitos'], { opacity: 0, filter: 'blur(14px)', duration: 0.6, ease: 'power2.in' }, A(34.4));
+  entra('#t-publico', A(34.9));
+  [[38.4, '#pb1'], [39.4, '#pb2'], [40.5, '#pb3'], [41.4, '#pb4'], [42.0, '#pb5'], [42.4, '#pb6']].forEach(([t, s]) => entra(s, A(t)));
+  sai(['#t-publico', '.publico'], A(43.2));
+  tl.fromTo('#chat', { opacity: 0, y: 50, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.9 }, A(43.6))
+    .fromTo('#b1', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, A(44.4))
+    .fromTo('#b2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, A(45.8))
+    .fromTo('#carimbo', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power4.in' }, A(48.9));
+  someCena('#c4', A(51.6));
+
+  // ===== 5 · Solução =====
+  secao(2, A(52.0)); cena('#c5', A(52.0), 0.2);
+  entra('#t-solucao', A(52.2)); entra('#pr1', A(52.6)); entra('#pr2', A(55.7)); entra('#pr3', A(60.1));
+  tl.fromTo('#avisa', { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, A(62.6));
+  sai(['#t-solucao', '#pr1', '#pr2', '#pr3', '#avisa'], A(65.2));
+  entra('#t-modulos', A(65.7)); entra('#md1', A(66.5)); entra('#md2', A(70.4)); entra('#md3', A(72.6));
+  someCena('#c5', A(75.4));
+
+  // ===== 6 · Arquitetura =====
+  secao(3, A(75.8)); cena('#c6', A(75.8), 0.2);
+  entra('#t-arq', A(75.9));
+  const peca = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.5)' }, t);
+  const fio = (s, t) => tl.to(s, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, t);
+  peca('#pc-pessoa', A(76.0)); fio('#f1', A(76.6)); peca('#pc-front', A(77.0));
+  tl.to('#moldura-vercel', { opacity: 1, duration: 0.6 }, A(78.2));
+  fio('#f2', A(79.5)); peca('#pc-api', A(79.9));
+  fio('#f3', A(82.4)); peca('#pc-banco', A(82.8));
+  fio('#f4', A(86.5)); peca('#pc-ia', A(86.7));
+  fio('#f5', A(89.2)); peca('#pc-email', A(89.4));
+  // o pacote da pergunta percorre o caminho
+  tl.set('#pacote', { left: 190, top: 520, opacity: 0 }, A(79.4))
+    .to('#pacote', { opacity: 1, duration: 0.2 }, A(79.6))
+    .to('#pacote', { left: 570, duration: 0.8, ease: 'power1.inOut' }, A(79.7))
+    .to('#pacote', { left: 970, duration: 0.8, ease: 'power1.inOut' }, A(80.6))
+    .to('#pacote', { left: 1300, top: 330, duration: 0.9, ease: 'power1.inOut' }, A(83.2))
+    .to('#pacote', { left: 970, top: 520, duration: 0.9, ease: 'power1.inOut' }, A(84.6))
+    .to('#pacote', { left: 1300, top: 520, duration: 0.8, ease: 'power1.inOut' }, A(86.9))
+    .to('#pacote', { left: 970, duration: 0.8, ease: 'power1.inOut' }, A(87.9))
+    .to('#pacote', { left: 570, duration: 0.6, ease: 'power1.inOut' }, A(88.8))
+    .to('#pacote', { left: 190, duration: 0.6, ease: 'power1.inOut' }, A(89.4))
+    .to('#pacote', { opacity: 0, scale: 2, duration: 0.4 }, A(90.0));
+  sai(['#t-arq', '#fios', '#moldura-vercel', '.peca'], A(91.4));
+  entra('#t-tec', A(92.0));
+  for (let k = 1; k <= 10; k++) entra('#tc' + k, A(92.2) + k * 0.22);
+  tl.fromTo('#gratis', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, A(94.4));
+  sai(['#t-tec', '.tec', '#gratis'], A(96.4));
+  entra('#t-bd', A(96.8));
+  tl.fromTo('.tabela-bd', { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.12 }, A(97.0));
+  [[98.7, '#sg1'], [99.6, '#sg2'], [100.4, '#sg3'], [102.6, '#sg4']].forEach(([t, s]) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, A(t)));
+  sai(['#t-bd', '.tabela-bd', '.seguranca'], A(105.6));
+  entra('#t-ci', A(106.1));
+  [['#ci1', 106.3], ['#st1', 106.9], ['#ci2', 107.3], ['#st2', 108.8], ['#ci3', 109.3], ['#st3', 110.2], ['#ci4', 110.6]].forEach(([s, t]) =>
+    tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, A(t)));
+  someCena('#c6', A(112.3));
+
+  // ===== 7 · Demonstração =====
+  secao(4, A(112.6)); cena('#c7', A(112.6), 0.2);
+  entra('#d1', A(112.7)); janelaEntra('#jA', A(112.8));
+  const tDig = A(114.5) + 0.2;
+  tl.set('#cursor', { x: 1500, y: 980 }, tDig - 1.5).to('#cursor', { opacity: 1, duration: 0.3 }, tDig - 1.4);
+  cursorVai(ponto(400, 600), tDig - 1.3, 0.9); clica(ponto(400, 600), tDig - 0.35);
+  tl.set('#dig-p1', { opacity: 1 }, tDig).to(dig1, { opacity: 1, duration: 0.01, stagger: 0.06 }, tDig);
+  const perguntar = ponto(695, 687);
+  cursorVai(perguntar, tDig + 2.5, 0.7); clica(perguntar, tDig + 3.3);
+  trocaImg('#a01', '#a39', tDig + 3.8); tl.set('#dig-p1', { opacity: 0 }, tDig + 4.3);
+  cursorVai(ponto(1500, 1150), tDig + 4.2, 1.0);
+  tl.to('#h-resposta', { opacity: 1, duration: 0.4 }, A(116.2)).to('#h-resposta', { opacity: 0, duration: 0.3 }, A(117.8))
+    .to('#telaA', { scale: 1.7, x: -840, y: -150, duration: 1.4, ease: 'power3.inOut' }, A(118.0))
+    .to('#h-fonte', { opacity: 1, duration: 0.4 }, A(119.2))
+    .to('#telaA', { y: -330, duration: 2.0, ease: 'sine.inOut' }, A(119.2))
+    .to('#h-fonte', { opacity: 0, duration: 0.3 }, A(121.5))
+    .to('#telaA', { scale: 1, x: 0, y: 0, duration: 1.0, ease: 'power3.inOut' }, A(121.5));
+  // pergunta fora da cartilha
+  sai('#d1', A(124.0)); entra('#d2', A(124.4));
+  trocaImg('#a39', '#a01', A(124.0));
+  const tDig2 = A(126.4) + 0.2;
+  cursorVai(ponto(400, 600), tDig2 - 1.4, 0.7); clica(ponto(400, 600), tDig2 - 0.5);
+  tl.set('#dig-p2', { opacity: 1 }, tDig2).to(dig2, { opacity: 1, duration: 0.01, stagger: 0.06 }, tDig2);
+  cursorVai(perguntar, tDig2 + 1.8, 0.6); clica(perguntar, tDig2 + 2.5);
+  trocaImg('#a01', '#aAviso', tDig2 + 3.0); tl.set('#dig-p2', { opacity: 0 }, tDig2 + 3.5);
+  tl.to('#h-aviso', { opacity: 1, duration: 0.4 }, A(126.6)).to('#h-aviso', { opacity: 0, duration: 0.3 }, A(128.6));
+  // saber mais
+  sai('#d2', A(128.8)); entra('#d3', A(129.2));
+  trocaImg('#aAviso', '#a39', A(128.9));
+  const sim = ponto(1765, 883);
+  cursorVai(sim, A(129.3), 0.8); clica(sim, A(130.2));
+  trocaImg('#a39', '#a40', A(130.4));
+  tl.set(['#dig-nome', '#dig-email'], { opacity: 1 }, A(130.9))
+    .to(digNome, { opacity: 1, duration: 0.01, stagger: 0.07 }, A(131.0))
+    .to(digEmail, { opacity: 1, duration: 0.01, stagger: 0.04 }, A(131.5));
+  cursorVai(ponto(720, 752), A(132.0), 0.5); clica(ponto(720, 752), A(132.6));
+  tl.to('#marca-lgpd', { opacity: 1, duration: 0.12 }, A(132.65)).to('#botao-liberado', { opacity: 1, duration: 0.3 }, A(132.8));
+  cursorVai(ponto(1024, 888), A(133.0), 0.5); clica(ponto(1024, 888), A(133.6));
+  tl.to('#cursor', { opacity: 0, duration: 0.3 }, A(134.0))
+    .to('#cartao-email', { top: 230, duration: 1.1, ease: 'power3.out' }, A(134.3))
+    .to('#jA', { filter: 'blur(3px)', opacity: 0.5, duration: 0.8 }, A(134.3))
+    .to('#img-email', { y: -440, duration: 3.2, ease: 'sine.inOut' }, A(135.4));
+  // conta e temas
+  sai('#d3', A(138.6)); entra('#d4', A(139.3));
+  tl.to('#cartao-email', { top: 1100, duration: 0.8, ease: 'power3.in' }, A(138.6)).to('#jA', { opacity: 0, duration: 0.5 }, A(138.6));
+  texto('#url-b', A(139.0), 'oraculo-direitos-trabalhistas-8na.vercel.app/temas');
+  janelaEntra('#jB', A(139.3));
+  trocaImg('#b08', '#b24', A(141.8)); tl.to('#b24', { y: -284, duration: 2.2, ease: 'sine.inOut' }, A(142.4));
+  // painel
+  sai('#d4', A(146.0)); entra('#d5', A(146.5));
+  texto('#url-b', A(146.3), 'oraculo-direitos-trabalhistas-8na.vercel.app/painel/dashboard');
+  trocaImg('#b24', '#b10', A(146.3));
+  tl.to('#b10', { y: -575, duration: 2.0, ease: 'power2.inOut' }, A(149.3)).to('#h-sem-resposta', { opacity: 1, duration: 0.4 }, A(150.6))
+    .to('#telaB .destaque', { opacity: 0, duration: 0.3 }, A(152.9));
+  // gestão
+  sai('#d5', A(153.0)); entra('#d6', A(153.4));
+  const gestao = [[153.3, '#b10', '#b11', 'Base de conhecimento', 'base'], [155.4, '#b11', '#b36', 'Sinônimos da busca', 'sinonimos'], [156.8, '#b36', '#b37', 'Sites e vídeos', 'materiais'],
+    [158.3, '#b37', '#b18', 'Atualizações', 'atualizacoes'], [159.8, '#b18', '#b23', 'Relatório de perguntas', 'relatorios'], [160.9, '#b23', '#b30', 'Histórico', 'historico']];
+  gestao.forEach(([t, de1, para1, rotulo, url]) => {
+    trocaImg(de1, para1, A(t));
+    texto('#url-b', A(t) + 0.2, 'oraculo-direitos-trabalhistas-8na.vercel.app/painel/' + url);
+    texto('#rotulo', A(t) + 0.2, rotulo);
+    tl.fromTo('#rotulo', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, A(t) + 0.2);
+  });
+  tl.to('#h-sinonimo', { opacity: 1, duration: 0.3 }, A(155.8)).to('#h-sinonimo', { opacity: 0, duration: 0.2 }, A(156.6));
+  tl.to('#b18', { y: -495, duration: 1.3, ease: 'sine.inOut' }, A(158.5));
+  // permissões
+  sai('#d6', A(162.0)); entra('#d7', A(162.3));
+  tl.to('#rotulo', { opacity: 0, duration: 0.2 }, A(162.1));
+  trocaImg('#b30', '#b19', A(162.3));
+  // celular
+  sai('#d7', A(164.1)); entra('#d8', A(164.4));
+  tl.to('#jB', { opacity: 0, y: -30, duration: 0.5 }, A(164.1));
+  tl.to('#cel1', { opacity: 1, top: 170, duration: 1.0, ease: 'power3.out' }, A(164.4))
+    .to('#cel2', { opacity: 1, top: 200, duration: 1.0, ease: 'power3.out' }, A(164.6))
+    .to('#cel3', { opacity: 1, top: 230, duration: 1.0, ease: 'power3.out' }, A(164.8));
+  // API
+  sai('#d8', A(166.3)); entra('#d9', A(166.7));
+  tl.to(['#cel1', '#cel2', '#cel3'], { top: 1150, duration: 0.7, ease: 'power3.in', stagger: 0.08 }, A(166.3));
+  texto('#url-b', A(166.6), 'oraculo-direitos-trabalhistas-8na.vercel.app/api/docs'); tl.set('#b41', { opacity: 1 }, A(166.6));
+  janelaEntra('#jB', A(166.7));
+  someCena('#c7', A(169.7));
+
+  // ===== 8 · Raio-X da IA =====
+  secao(5, A(170.5)); cena('#c8', A(170.5), 0.3);
+  tl.fromTo('#raiox-janela', { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.7 }, A(170.5))
+    .to('#raiox-img', { filter: 'invert(1) hue-rotate(185deg) saturate(1.6) brightness(1.05)', duration: 1.2 }, A(171.0))
+    .to('#varredura', { top: 720, duration: 1.6, ease: 'none', repeat: 1 }, A(171.0))
+    .to('#raiox-janela', { scale: 1.08, duration: 3.5, ease: 'sine.inOut' }, A(171.0));
+  entra('#t-raiox', A(173.3));
+  tl.to(['#raiox-janela', '#t-raiox'], { opacity: 0, filter: 'blur(16px)', duration: 0.7, ease: 'power2.in' }, A(175.6));
+  entra('#t-rag', A(176.2));
+  tl.to('#linha-rag', { opacity: 1, duration: 0.4 }, A(176.3));
+  [[176.4, 1, 0.0], [180.4, 2, 0.25], [184.2, 3, 0.5], [190.2, 4, 0.75], [197.5, 5, 1.0]].forEach(([t, n, frac]) => {
+    entra('#e' + n, A(t)); tl.fromTo('#dd' + n, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, A(t) + 0.5);
+    tl.to('#linha-rag i', { width: 1440 * frac, duration: 0.8, ease: 'power2.inOut' }, A(t) - 0.2);
+    tl.to(`#e${n} .bola`, { backgroundColor: '#e8b20f', borderColor: '#e8b20f', duration: 0.4 }, A(t));
+  });
+  const cont = { v: 0 };
+  tl.to(cont, { v: 60, duration: 1.6, ease: 'power2.out', onUpdate: () => { $('#cont60').textContent = Math.round(cont.v); } }, A(180.9));
+  tl.to('#barras i[data-top]', { backgroundColor: '#e8b20f', duration: 0.4, stagger: 0.1 }, A(188.7));
+  tl.fromTo('#rag-faixa', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, A(194.2));
+  sai(['#t-rag', '#linha-rag', '.estacao', '.dado', '#rag-faixa'], A(202.2));
+  entra('#t-fila', A(202.6));
+  ['#mo1', '#mo2', '#mo3', '#mo4'].forEach((s, i) => entra(s, A(202.9) + i * 0.25));
+  tl.fromTo('#es1', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 }, A(204.0))
+    .to('#mo1', { opacity: 0.55, duration: 0.4 }, A(204.6))
+    .fromTo('#es2', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 }, A(205.4))
+    .to('#mo2', { boxShadow: '0 0 0 4px #1f8a4c, 0 18px 50px rgba(3,12,44,.12)', duration: 0.4 }, A(205.4));
+  entra('#t-limite', A(205.6));
+  sai(['#t-fila', '.modelo', '#t-limite'], A(211.5));
+  tl.fromTo('#placar', { opacity: 0, scale: 0.9, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.9 }, A(211.9));
+  ['#cr1', '#cr2', '#cr3', '#cr4'].forEach((s, i) => entra(s, A(213.6) + i * 0.45));
+  someCena('#c8', A(217.0));
+
+  // ===== 9 · Processamento =====
+  secao(6, A(217.3)); cena('#c9', A(217.3), 0.2);
+  entra('#t-corrida', A(217.4)); entra('#pista1', A(217.6)); entra('#pista2', A(217.9));
+  const blocos1 = document.querySelectorAll('#tr1 .bloco'), blocos2 = document.querySelectorAll('#tr2 .bloco');
+  const t0 = A(220.3);
+  blocos1.forEach((b, k) => tl.to(b, { width: '19.4%', backgroundColor: '#030c2c', duration: 0.9, ease: 'none' }, t0 + k * 0.9));
+  blocos2.forEach((b) => tl.to(b, { width: '43%', backgroundColor: '#e8b20f', duration: 1.95, ease: 'none' }, t0));
+  tl.fromTo('#tp2', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4 }, t0 + 2.0)
+    .fromTo('#tp1', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4 }, t0 + 4.5)
+    .fromTo('#rapido', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, A(223.5));
+  sai(['#t-corrida', '.pista', '#rapido'], A(228.9));
+  entra('#t-otimiza', A(229.4));
+  tl.fromTo('#grade-trechos i', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.004 }, A(229.6))
+    .to('#grade-trechos i:not(.escolhido)', { opacity: 0.12, duration: 0.6 }, A(231.8))
+    .fromTo('#ia-caixa', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.7 }, A(232.4))
+    .to('#grade-trechos i.escolhido', { scale: 1.35, boxShadow: '0 0 0 4px rgba(232,178,15,.35)', duration: 0.4 }, A(232.0));
+  sai(['#t-otimiza', '#grade-trechos', '#ia-caixa'], A(237.0));
+  entra('#t-cuda', A(237.6));
+  tl.fromTo('#cuda1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8 }, A(238.5));
+  [[238.7, '#cp1'], [242.3, '#cp2'], [245.6, '#cp3'], [248.3, '#cp4']].forEach(([t, s]) => tl.fromTo(s, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, A(t)));
+  tl.fromTo('#cuda2', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8 }, A(250.5));
+  [[250.9, '#cp5'], [252.6, '#cp6'], [254.0, '#cp7']].forEach(([t, s]) => tl.fromTo(s, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, A(t)));
+  someCena('#c9', A(255.2));
+
+  // ===== 10 · Resultados =====
+  secao(7, A(255.5)); cena('#c10', A(255.5), 0.2);
+  entra('#t-sprints', A(255.6));
+  tl.to('#linha-sprints i', { width: 1600, duration: 4.4, ease: 'power1.inOut' }, A(256.0));
+  document.querySelectorAll('.sprint').forEach((el, i) => tl.fromTo(el, { opacity: 0, y: i % 2 ? -14 : 14 }, { opacity: 1, y: 0, duration: 0.45 }, A(256.0) + i * 0.4));
+  sai(['#t-sprints', '#linha-sprints', '.sprint'], A(261.0));
+  entra('#t-numeros', A(261.4));
+  document.querySelectorAll('.numero-res').forEach((el, i) => {
+    entra(el, A(261.6) + i * 0.2);
+    const v = el.querySelector('.valor'); const alvo = Number(v.dataset.alvo);
+    if (alvo) { const o = { v: 0 }; tl.to(o, { v: alvo, duration: 1.4, ease: 'power2.out', onUpdate: () => { v.textContent = Math.round(o.v); } }, A(261.6) + i * 0.2); }
+  });
+  sai(['#t-numeros', '.numero-res'], A(264.9));
+  tl.fromTo('#comparacao', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8 }, A(265.2))
+    .to('#comparacao tr', { opacity: 1, duration: 0.4, stagger: 0.35 }, A(265.6));
+  someCena('#c10', A(269.2));
+  someCena('#trilho', A(269.2));
+
+  // ===== 11 · Final =====
+  cena('#c11', A(269.5), 0.4);
+  tl.fromTo('#cel-final', { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1.0 }, A(269.6))
+    .fromTo('#notif-oraculo', { opacity: 0, y: -30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.7)' }, A(270.6))
+    .to('#cel-final', { opacity: 0, filter: 'blur(16px)', duration: 0.6, ease: 'power2.in' }, A(273.5));
+  entra('#obrigado', A(273.9));
+  const tFim = A(274.65) + 0.6;
+  tl.to('#c-final', { opacity: 1, duration: 0.8 }, tFim)
+    .fromTo('#c-final .logo', { opacity: 0, scale: 0.92, filter: 'blur(18px)', xPercent: -50, yPercent: -50 }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.2 }, tFim + 0.3)
+    .fromTo('#creditos', de, para, tFim + 1.4)
+    .fromTo('#qr', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)' }, tFim + 1.9)
+    .fromTo('#qr-legenda', de, para, tFim + 2.2)
+    .to('#c-final', { opacity: 0, duration: 1.0 }, DURACAO - 1.1);
+  tl.set({}, {}, DURACAO);
+
+  // ---------- Execução ----------
+  window.irPara = (t) => { tl.seek(t, false); atualizarTextos(t); };
+  tl.eventCallback('onUpdate', () => atualizarTextos(tl.time()));
+  window.duracao = DURACAO;
+  const render = new URLSearchParams(location.search).has('render');
+  function ajustar() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    $('#palco').style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+  }
+  Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => {
+    window.pronto = true;
+    if (!render) { ajustar(); addEventListener('resize', ajustar); tl.play(0); }
+  });
+</script>
+</body>
+</html>

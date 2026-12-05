@@ -37,6 +37,7 @@ O [README](../README.md) traz a descrição, o objetivo, as tecnologias, os requ
 | Diagramas: MER, modelo relacional, casos de uso, arquitetura | [docs/sprints/sprint-02/diagramas.md](sprints/sprint-02/diagramas.md) |
 | Documentação da API | [docs/api.md](api.md) e Swagger em https://oraculo-direitos-trabalhistas-8na.vercel.app/api/docs |
 | Componente avançado: avaliação da IA e paralelismo | [docs/avaliacao-ia.md](avaliacao-ia.md) e [docs/paralelismo.md](paralelismo.md) |
+| Evidências dos testes (113 testes automatizados, roteiro no navegador, 42 capturas e a gravação da demonstração no sistema real) | [docs/evidencias/](evidencias/) e [Sprint 09](sprints/sprint-09/README.md) |
 | Registro de decisões | [docs/decisoes.md](decisoes.md) |
 | Documentação de cada Sprint e relatório único em PDF | [docs/README.md](README.md) e [docs/entrega/](entrega/) |
 | Histórico de versões | [CHANGELOG.md](../CHANGELOG.md) |
@@ -45,7 +46,7 @@ O [README](../README.md) traz a descrição, o objetivo, as tecnologias, os requ
 
 | Vídeo | Link |
 | --- | --- |
-| YouTube (horizontal, até 10 minutos, com demonstração real) | **[preencher com o link do YouTube]** |
+| YouTube (horizontal, 6 min 12 s, com demonstração real do sistema publicado) | **https://youtu.be/K-E71Mf6IAs** |
 | Instagram (vertical, marcando @pryscillabgoncalves e @antenorparnaiba) | **[preencher com o link do Instagram]** |
 
 Os roteiros estão em [docs/apresentacao/](apresentacao/).
@@ -66,5 +67,6 @@ Os roteiros estão em [docs/apresentacao/](apresentacao/).
 - **Banco de dados:** o Supabase gratuito pausa o banco depois de um período sem uso. Uma rotina do GitHub Actions usa o banco a cada 2 dias; se mesmo assim ele pausar, a mensagem "Ocorreu um erro inesperado" aparece e basta clicar em **Restore project** no Supabase.
 - **Inteligência artificial:** o Gemini gratuito tem cota diária e picos de uso. Quando o modelo principal está ocupado, uma fila de 3 modelos reserva assume; se todos estiverem ocupados, o sistema pede para tentar de novo em alguns segundos.
 - **Vídeos no e-mail:** sem a chave `YOUTUBE_API_KEY`, o e-mail traz os vídeos escolhidos pela equipe e um link para a pesquisa do YouTube só com vídeos sobre o assunto da pergunta.
-- **Qualidade:** 111 testes automatizados (pytest), ruff e ESLint, executados pelo GitHub Actions a cada envio ao `main`, que também publica a nova versão na Vercel.
+- **Processamento e otimização (Tópicos Avançados):** o componente avançado é a IA com RAG. O processamento paralelo usa threads em Python no envio dos e-mails de novidades e nas consultas do dashboard ([detalhes e medições](paralelismo.md)). CUDA e OpenCL não se aplicam: o projeto não treina nem executa modelos localmente, e a IA roda na nuvem do Google (Gemini), que não exige GPU no servidor.
+- **Qualidade:** 113 testes automatizados (pytest), ruff e ESLint, executados pelo GitHub Actions a cada envio ao `main`, que também publica a nova versão na Vercel.
 - **Segurança:** as chaves ficam apenas no `backend/.env` (fora do GitHub) e nas variáveis de ambiente da Vercel; senhas com hash; tokens com validade; RLS no banco; consentimento LGPD antes de guardar nome e e-mail.

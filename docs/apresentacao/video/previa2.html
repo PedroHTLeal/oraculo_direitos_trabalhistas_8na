@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oráculo · Vídeo horizontal (prévia 2)</title>
+<!--
+  Prévia 2 do vídeo horizontal: narração do Pedro de 03/12 (edicao-v2.js), menos "slide" e mais movimento.
+  As filmagens de vocês ainda não existem: entram bonecos animados no lugar (marcados como PRÉVIA).
+  Renderizada por docs/ferramentas/renderizar_video.py; as telas são capturas reais do sistema.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+  .marca-previa { position: absolute; right: 40px; top: 90px; padding: 7px 14px; border: 2px dashed var(--ouro); border-radius: 999px; background: rgba(255,255,255,.75);
+    color: var(--ouro-texto); font-size: 15px; font-weight: 800; letter-spacing: .06em; opacity: 0; z-index: 55; }
+  .marca-previa.escura { background: rgba(3,12,44,.6); color: #ffd34d; }
+
+  /* Mão segurando o celular (boneco da filmagem 1 e 4) */
+  .mao-celular { position: absolute; width: 420px; height: 760px; }
+  .mao-celular .aparelho { position: absolute; z-index: 2; left: 70px; top: 0; width: 300px; height: 620px; border-radius: 44px; background: #0b0f1e; padding: 12px;
+    box-shadow: 0 40px 90px rgba(3,12,44,.35); }
+  .mao-celular .tela-cel { position: relative; width: 276px; height: 596px; border-radius: 34px; overflow: hidden; background: linear-gradient(160deg, #1b2340 0%, #0b0f1e 70%); color: #fff; }
+  .mao-celular svg.mao { position: absolute; z-index: 1; left: -6px; top: 330px; width: 440px; height: 470px; }
+  .hora { position: absolute; top: 90px; left: 0; right: 0; text-align: center; font-size: 64px; font-weight: 600; letter-spacing: -.02em; }
+  .data { position: absolute; top: 168px; left: 0; right: 0; text-align: center; font-size: 15px; opacity: .8; }
+  .notificacao { position: absolute; left: 12px; right: 12px; top: 240px; padding: 12px 14px; border-radius: 20px; background: rgba(255,255,255,.17); color: #fff; font-size: 14px; line-height: 1.35; }
+  .notificacao .app { display: flex; justify-content: space-between; font-size: 11px; opacity: .75; margin-bottom: 5px; }
+  .notificacao b { display: block; font-size: 14px; margin-bottom: 2px; }
+
+  /* Mergulho no celular */
+  #mergulho { background: radial-gradient(circle at 50% 50%, #0b1d63 0%, #030c2c 70%); }
+  .frase-escura { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+
+  /* Bonecos */
+  .boneco { position: absolute; width: 360px; height: 430px; }
+  .boneco svg { width: 100%; height: 100%; overflow: visible; }
+  .nome-boneco { position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%); padding: 10px 20px; border-radius: 14px; background: var(--marinho); color: #fff;
+    font-size: 20px; font-weight: 700; white-space: nowrap; box-shadow: 0 12px 30px rgba(3,12,44,.25); opacity: 0; }
+  .nome-boneco small { display: block; font-size: 14px; font-weight: 500; color: var(--ouro); }
+  #projeto { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); padding: 22px 34px; text-align: center; opacity: 0; }
+  #projeto b { display: block; font-size: 34px; letter-spacing: -.03em; }
+  #projeto small { display: block; font-size: 18px; color: var(--suave); margin-top: 6px; }
+  #projeto .selo { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--marinho); color: var(--ouro); font-size: 14px; font-weight: 800; letter-spacing: .06em; margin-bottom: 10px; }
+
+  /* Tipografia animada */
+  .kin { position: absolute; left: 0; right: 0; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -.05em; line-height: 1; opacity: 0; }
+  .kin.media { font-size: 64px; }
+  .kin.dir { left: 720px; right: 60px; text-align: left; }
+  .pilula { position: absolute; padding: 12px 24px; border-radius: 999px; background: #fff; font-size: 26px; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 30px rgba(3,12,44,.10); }
+  .chat-cel { position: absolute; inset: 0; background: #f4f5f8; color: #1c1c1c; opacity: 0; }
+  .chat-cel .cab { height: 70px; padding: 34px 18px 0; font-size: 15px; font-weight: 700; color: #555; border-bottom: 1px solid #e5e5ea; }
+  .balao { position: absolute; max-width: 210px; padding: 12px 14px; border-radius: 16px; font-size: 14px; line-height: 1.35; opacity: 0; }
+  .balao.eu { right: 12px; top: 96px; background: var(--marinho); color: #fff; border-bottom-right-radius: 4px; }
+  .balao.bot { left: 12px; top: 170px; background: #fff; border-bottom-left-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+  #carimbo { position: absolute; padding: 14px 26px; border: 5px solid var(--vermelho); color: var(--vermelho); border-radius: 14px; font-size: 44px; font-weight: 800;
+    letter-spacing: .04em; transform: rotate(-9deg); opacity: 0; background: rgba(255,255,255,.9); z-index: 5; }
+
+  /* Solução */
+  #c4 .lista-chave { position: absolute; left: 0; right: 0; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .chave { display: flex; align-items: center; gap: 22px; font-size: 54px; font-weight: 800; letter-spacing: -.04em; opacity: 0; }
+  .chave i { width: 52px; height: 52px; border-radius: 50%; background: var(--ouro); color: var(--marinho); display: grid; place-items: center; font-style: normal; font-size: 28px; }
+  .logo-pequeno { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; opacity: 0; }
+  .logo-pequeno svg { width: 64px; height: 64px; }
+  .logo-pequeno span { font-size: 54px; font-weight: 800; letter-spacing: -.045em; color: var(--marinho); }
+
+  /* Notebook */
+  #mesa { position: absolute; inset: 0; perspective: 2600px; }
+  #notebook { position: absolute; left: 612px; top: 112px; width: 1236px; transform-origin: 50% 60%; opacity: 0; }
+  .moldura { padding: 18px; border-radius: 24px; background: #0d0f17; box-shadow: 0 40px 100px rgba(3,12,44,.35); }
+  .base-note { height: 24px; margin: 0 -60px; border-radius: 0 0 26px 26px; background: linear-gradient(180deg, #d9dbe3, #a9acb8); box-shadow: 0 20px 40px rgba(3,12,44,.25); }
+  .base-note::before { content: ''; display: block; width: 180px; height: 8px; margin: 0 auto; border-radius: 0 0 10px 10px; background: #8e919c; }
+  .janela-note { width: 1200px; border-radius: 8px; overflow: hidden; background: #fff; }
+  .tela-grupo { position: absolute; left: 0; top: 0; width: 1200px; height: 703px; }
+  #cursor2 { position: absolute; left: 0; top: 0; width: 26px; height: 26px; z-index: 20; opacity: 0; filter: drop-shadow(0 3px 5px rgba(0,0,0,.3)); }
+  #clique2 { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 3px solid var(--ouro); opacity: 0; z-index: 19; }
+  .texto { left: 80px; width: 470px; }
+  .texto .titulo { font-size: 50px; }
+  #costas { position: absolute; left: 330px; top: 520px; width: 560px; height: 620px; opacity: 0; z-index: 8; }
+
+  /* Camadas da arquitetura */
+  #pilha { position: absolute; left: 960px; top: 620px; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg); }
+  .camada3d { position: absolute; left: -380px; top: -230px; width: 760px; height: 460px; border-radius: 26px; transform-style: preserve-3d; opacity: 0;
+    box-shadow: 0 30px 60px rgba(3,12,44,.18); display: flex; align-items: flex-end; padding: 28px 34px; }
+  .camada3d b { font-size: 42px; letter-spacing: -.03em; }
+  .camada3d small { display: block; font-size: 22px; opacity: .75; margin-top: 4px; }
+  #ly1 { background: rgba(255,255,255,.96); }
+  #ly1 img { position: absolute; left: 20px; top: 20px; width: 720px; border-radius: 12px; opacity: .9; }
+  #ly1 .rot { position: absolute; left: 34px; bottom: 26px; padding: 10px 18px; border-radius: 14px; background: rgba(255,255,255,.95); }
+  #ly2 { background: #030c2c; color: #fff; }
+  #ly3 { background: #e9e3ff; }
+  #ly4 { background: linear-gradient(135deg, #e8b20f, #f6d36b); color: var(--marinho); }
+  .etq-camada { position: absolute; padding: 12px 20px; border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgba(3,12,44,.12); font-size: 22px; font-weight: 700; opacity: 0; white-space: nowrap; }
+  .etq-camada small { display: block; font-size: 16px; font-weight: 500; color: var(--suave); }
+  .etq-camada::before { content: ''; position: absolute; left: -12px; top: 50%; width: 12px; height: 2px; background: rgba(3,12,44,.3); }
+  #pacote3d { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--ouro);
+    box-shadow: 0 0 0 8px rgba(232,178,15,.3), 0 0 40px rgba(232,178,15,.9); opacity: 0; z-index: 9; }
+  .lateral { position: absolute; padding: 16px 22px; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(3,12,44,.12); font-size: 22px; font-weight: 700; opacity: 0; }
+  .lateral small { display: block; font-size: 16px; font-weight: 500; color: var(--suave); margin-top: 2px; }
+  .etapa-ci { position: absolute; top: 450px; width: 300px; height: 190px; padding: 26px; transform: translateX(-50%); text-align: center; opacity: 0; }
+  .etapa-ci b { display: block; font-size: 26px; }
+  .etapa-ci small { display: block; font-size: 16px; color: var(--suave); margin-top: 8px; line-height: 1.5; }
+  .etapa-ci .ok { color: var(--verde); font-weight: 700; }
+  .seta { position: absolute; top: 525px; font-size: 40px; color: var(--ouro-texto); opacity: 0; transform: translateX(-50%); }
+  .tabela-bd { position: absolute; width: 250px; padding: 14px 18px; border-radius: 14px; background: #fff; font-family: Consolas, monospace; font-size: 18px; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(3,12,44,.08); opacity: 0; }
+  .tabela-bd::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--ouro); margin-right: 10px; }
+  .seguranca { position: absolute; top: 800px; padding: 12px 22px; border-radius: 999px; background: var(--marinho); color: #fff; font-size: 19px; font-weight: 600; opacity: 0; }
+  .seguranca::before { content: '✓ '; color: var(--ouro); }
+
+  /* Raio-X */
+  #c7 { background: radial-gradient(circle at 50% 40%, #0c1a52 0%, #030c2c 75%); }
+  #c7 .titulo-topo { color: #fff; }
+  #c7 .titulo-topo em { color: #ffd34d; }
+  #raiox-quadro { position: absolute; left: 360px; top: 150px; width: 1200px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 2px rgba(90,200,255,.5), 0 0 80px rgba(90,200,255,.35); }
+  #raiox-quadro img { display: block; width: 1200px; }
+  #varredura { position: absolute; left: 0; right: 0; height: 140px; top: -140px; background: linear-gradient(180deg, rgba(90,200,255,0) 0%, rgba(90,200,255,.6) 50%, rgba(90,200,255,0) 100%); mix-blend-mode: screen; }
+  .estacao { position: absolute; top: 440px; width: 300px; transform: translate(-50%, -50%); text-align: center; color: #fff; opacity: 0; }
+  .estacao .bola { width: 78px; height: 78px; margin: 0 auto 18px; border-radius: 50%; background: rgba(255,255,255,.08); border: 3px solid rgba(255,255,255,.3); display: grid; place-items: center;
+    font-size: 30px; font-weight: 800; color: #fff; }
+  .estacao b { display: block; font-size: 24px; }
+  .estacao small { display: block; font-size: 16px; color: rgba(255,255,255,.65); margin-top: 6px; line-height: 1.4; }
+  .dado { position: absolute; top: 620px; width: 320px; transform: translateX(-50%); text-align: center; color: #fff; opacity: 0; }
+  .troca { display: inline-flex; gap: 12px; font-size: 26px; font-weight: 700; }
+  .troca s { color: rgba(255,255,255,.5); }
+  .contador { font-size: 64px; font-weight: 800; letter-spacing: -.04em; color: #ffd34d; }
+  .dado small { color: rgba(255,255,255,.7); font-size: 16px; }
+  .barras { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .barras i { display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,.2); }
+  .checks { font-size: 22px; font-weight: 700; color: #5fe39a; line-height: 1.6; }
+  #linha-rag { position: absolute; left: 240px; top: 440px; width: 1440px; height: 4px; background: rgba(255,255,255,.15); border-radius: 2px; opacity: 0; }
+  #linha-rag i { position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--ouro); border-radius: 2px; box-shadow: 0 0 20px rgba(232,178,15,.8); }
+  #rag-faixa { position: absolute; left: 50%; top: 800px; transform: translateX(-50%); padding: 14px 30px; border-radius: 16px; background: var(--ouro); color: var(--marinho); font-size: 28px; font-weight: 800; opacity: 0; white-space: nowrap; }
+  .modelo { position: absolute; top: 450px; width: 340px; padding: 26px; transform: translate(-50%, -50%); text-align: center; opacity: 0; border-radius: 20px; background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.15); color: #fff; }
+  .modelo b { display: block; font-family: Consolas, monospace; font-size: 20px; }
+  .modelo small { display: block; font-size: 15px; color: rgba(255,255,255,.6); margin-top: 6px; }
+  .modelo .estado { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; opacity: 0; }
+  .estado.ocupado { background: rgba(255,90,70,.18); color: #ff8a78; }
+  .estado.respondeu { background: rgba(95,227,154,.18); color: #5fe39a; }
+  #placar { position: absolute; left: 0; right: 0; top: 230px; text-align: center; color: #fff; opacity: 0; }
+  #placar .numero { font-size: 230px; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+  #placar .numero em { color: #ffd34d; }
+  .criterio { position: absolute; top: 640px; width: 380px; padding: 20px 24px; transform: translateX(-50%); font-size: 20px; font-weight: 600; opacity: 0; color: #fff; border-radius: 18px; background: rgba(255,255,255,.07); }
+  .criterio::before { content: '✓'; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 12px; border-radius: 50%; background: #1f8a4c; color: #fff; font-size: 17px; }
+
+  /* Processamento */
+  .pista { position: absolute; left: 300px; width: 1320px; height: 150px; padding: 24px 30px; }
+  .pista b { font-size: 24px; }
+  .pista .trilha-corrida { position: absolute; left: 330px; right: 150px; top: 50px; height: 56px; }
+  .pista .tempo { position: absolute; right: 30px; top: 58px; font-size: 32px; font-weight: 800; color: var(--marinho); opacity: 0; }
+  .bloco { position: absolute; top: 0; height: 56px; border-radius: 10px; background: rgba(3,12,44,.14); width: 0; }
+  .bloco.paralelo { height: 8px; }
+  #rapido { position: absolute; left: 50%; top: 770px; transform: translateX(-50%); padding: 14px 30px; border-radius: 999px; background: var(--ouro); color: var(--marinho); font-size: 30px; font-weight: 800; opacity: 0; white-space: nowrap; }
+  #grade-trechos { position: absolute; left: 260px; top: 300px; width: 760px; display: flex; flex-wrap: wrap; gap: 6px; }
+  #grade-trechos i { width: 28px; height: 28px; border-radius: 6px; background: rgba(3,12,44,.16); }
+  #grade-trechos i.escolhido { background: var(--ouro); }
+  #ia-caixa { position: absolute; left: 1300px; top: 380px; width: 380px; height: 260px; padding: 36px; text-align: center; background: var(--marinho); color: #fff; }
+  #ia-caixa b { display: block; font-size: 34px; }
+  #ia-caixa small { display: block; font-size: 19px; color: rgba(255,255,255,.7); margin-top: 10px; }
+  #ia-caixa .seis { font-size: 76px; font-weight: 800; color: var(--ouro); }
+  .coluna-cuda { position: absolute; top: 300px; width: 640px; padding: 38px 40px; }
+  .coluna-cuda h3 { font-size: 30px; letter-spacing: -.02em; margin-bottom: 20px; }
+  .coluna-cuda p { font-size: 21px; line-height: 1.45; color: #333; margin-bottom: 16px; opacity: 0; padding-left: 34px; position: relative; }
+  .coluna-cuda p::before { content: ''; position: absolute; left: 0; top: 9px; width: 14px; height: 14px; border-radius: 50%; background: var(--ouro); }
+  #gpu { position: absolute; left: 50%; top: 470px; transform: translate(-50%, -50%); width: 520px; height: 220px; border-radius: 26px; background: linear-gradient(135deg, #1f2433, #0b0f1e);
+    box-shadow: 0 30px 70px rgba(3,12,44,.35); opacity: 0; color: #fff; display: flex; align-items: center; justify-content: center; gap: 26px; }
+  #gpu .ventoinha { width: 130px; height: 130px; border-radius: 50%; border: 6px solid #3b4258; background: repeating-conic-gradient(#3b4258 0 20deg, #1b2030 20deg 40deg); }
+  #gpu b { font-size: 44px; letter-spacing: -.03em; }
+  #gpu small { display: block; font-size: 18px; color: rgba(255,255,255,.6); }
+
+  /* Resultados */
+  #linha-sprints { position: absolute; left: 160px; top: 520px; width: 1600px; height: 4px; background: rgba(3,12,44,.12); }
+  #linha-sprints i { position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--ouro); }
+  .sprint { position: absolute; top: 522px; width: 150px; transform: translate(-50%, -50%); text-align: center; opacity: 0; }
+  .sprint .ponto { width: 22px; height: 22px; margin: 0 auto; border-radius: 50%; background: var(--ouro); box-shadow: 0 0 0 6px rgba(232,178,15,.25); }
+  .sprint b { display: block; font-size: 18px; margin-top: 12px; }
+  .sprint small { display: block; font-size: 14px; color: var(--suave); line-height: 1.3; margin-top: 4px; }
+  .sprint.cima b { margin-top: 0; }
+  .sprint.cima { top: 430px; }
+  .numero-res { position: absolute; width: 520px; height: 210px; padding: 34px; text-align: center; opacity: 0; }
+  .numero-res .valor { font-size: 84px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--marinho); }
+  .numero-res small { display: block; font-size: 20px; color: var(--suave); margin-top: 12px; }
+  #comparacao { left: 260px; top: 210px; width: 1400px; padding: 30px 40px; opacity: 0; }
+  #comparacao table { width: 100%; border-collapse: collapse; font-size: 23px; }
+  #comparacao th { text-align: center; font-size: 22px; padding: 14px 10px; color: var(--suave); }
+  #comparacao th.nos span { padding: 8px 18px; border-radius: 999px; background: var(--marinho); color: var(--ouro); }
+  #comparacao td { padding: 14px 10px; border-top: 1px solid #eee; text-align: center; }
+  #comparacao td:first-child { text-align: left; font-weight: 600; }
+  #comparacao tr { opacity: 0; }
+  .s { color: var(--verde); font-weight: 800; } .n { color: var(--vermelho); font-weight: 800; } .t { color: #a07a00; font-weight: 700; font-size: 18px; }
+
+  /* Final */
+  #c-final { background: #000; }
+  #c-final .logo { top: 330px; }
+  #c-final .logo svg { width: 96px; height: 96px; }
+  #c-final .logo .nome { font-size: 84px; }
+  #c-final .logo .divisor { height: 84px; }
+  #c-final .logo .complemento { font-size: 23px; }
+  #qr { position: absolute; left: 1460px; top: 610px; width: 230px; height: 230px; padding: 14px; background: #fff; border-radius: 18px; opacity: 0; }
+  #qr img { width: 100%; height: 100%; }
+  #qr-legenda { position: absolute; left: 1460px; top: 852px; width: 230px; text-align: center; color: rgba(255,255,255,.7); font-size: 16px; opacity: 0; }
+  .creditos { position: absolute; left: 230px; top: 610px; width: 1100px; color: rgba(255,255,255,.78); font-size: 21px; line-height: 1.75; opacity: 0; }
+  .creditos b { color: #fff; } .creditos .link { color: var(--ouro); font-weight: 700; }
+  #qr-boneco { position: absolute; left: 1470px; top: 330px; width: 260px; height: 260px; padding: 16px; background: #fff; border-radius: 22px; box-shadow: 0 20px 50px rgba(3,12,44,.2); opacity: 0; }
+  #qr-boneco img { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="camada" id="fundo"><div class="mancha" id="m1"></div><div class="mancha" id="m2"></div><div class="mancha" id="m3"></div><div class="mancha" id="m4"></div></div>
+  <div id="trilho"></div>
+
+  <!-- 1 · A mensagem -->
+  <div class="cena" id="c1" style="opacity:1;background:#05060a">
+    <div class="mao-celular" id="mao1" style="left:750px;top:180px;opacity:0">
+      <div class="aparelho"><div class="tela-cel" id="tela-maria">
+        <div class="hora">07:40</div><div class="data">quinta-feira, 3 de dezembro</div>
+        <div class="notificacao" id="notif" style="opacity:0"><div class="app"><span>MENSAGENS</span><span>agora</span></div><b>Supervisor</b>Maria, a partir de amanhã você não precisa mais vir.</div>
+      </div></div>
+      <svg class="mao" viewBox="0 0 440 470"></svg>
+    </div>
+    <div class="marca-previa escura" id="mp1">PRÉVIA · aqui entra a filmagem da mão com o celular</div>
+  </div>
+  <div class="cena" id="mergulho">
+    <div class="frase-escura" id="q1" style="top:380px;font-size:96px;opacity:0">E agora?</div>
+    <div class="frase-escura" id="q2" style="top:520px;font-size:40px;font-weight:600;opacity:0;color:rgba(255,255,255,.8)">O que ela tem para receber? Quanto tempo ela tem? A quem recorrer?</div>
+    <div class="frase-escura" id="q3" style="top:450px;font-size:58px;opacity:0">Muita gente já passou por isso<br><span style="color:#ffd34d">sem saber por onde começar.</span></div>
+  </div>
+
+  <!-- 2 · Quem somos -->
+  <div class="cena" id="c2">
+    <div class="cartao" id="projeto"><span class="selo">PROJETO INTEGRADOR · 8NA</span><b>Oráculo dos Direitos Trabalhistas</b>
+      <small>Fábrica de Software + Tópicos Avançados · Prof.ª Pryscilla de Barros Gonçalves e Prof. Antenor Parnaíba</small></div>
+    <div class="boneco" id="bp" style="left:520px;top:400px"><svg viewBox="0 0 300 360" data-boneco="pedro"></svg>
+      <div class="nome-boneco">Pedro Henrique Tenório Leal<small>Kaleido Void Studios</small></div></div>
+    <div class="boneco" id="bg" style="left:1040px;top:400px"><svg viewBox="0 0 300 360" data-boneco="gerson"></svg>
+      <div class="nome-boneco">Gerson Martinho Mesquita Neto<small>Kaleido Void Studios</small></div></div>
+    <div class="marca-previa" id="mp2">PRÉVIA · aqui entra a filmagem de vocês dois</div>
+  </div>
+
+  <!-- 3 · O problema -->
+  <div class="cena" id="c3">
+    <div class="mao-celular" id="mao3" style="left:120px;top:250px">
+      <div class="aparelho"><div class="tela-cel">
+        <div class="hora">07:41</div><div class="data">quinta-feira, 3 de dezembro</div>
+        <div class="chat-cel" id="chat-cel"><div class="cab">Assistente genérico</div>
+          <div class="balao eu" id="b1">Fui demitida. O que eu recebo?</div>
+          <div class="balao bot" id="b2">Com certeza! Você tem direito a vários valores, como indenização e outros benefícios, que devem ser pagos em até…</div></div>
+      </div></div>
+      <svg class="mao" viewBox="0 0 440 470"></svg>
+    </div>
+    <div id="carimbo" style="left:330px;top:560px">SEM FONTE?</div>
+    <div class="kin media dir" id="k1" style="top:300px">O problema não é<br>a falta de direitos.</div>
+    <div class="kin dir" id="k2" style="top:470px;color:var(--ouro-texto)">É entender.</div>
+    <div id="nuvem"></div>
+    <div class="kin media dir" id="k3" style="top:330px">Quem mais precisa<br>tem menos acesso:</div>
+    <div class="kin dir" id="kp1" style="top:520px;color:var(--ouro-texto)">informais</div>
+    <div class="kin dir" id="kp2" style="top:520px;color:var(--ouro-texto)">de aplicativo</div>
+    <div class="kin dir" id="kp3" style="top:520px;color:var(--ouro-texto)">domésticos</div>
+    <div class="kin dir" id="kp4" style="top:520px;color:var(--ouro-texto)">primeiro emprego</div>
+    <div class="kin dir" id="k4" style="top:420px">E se estiver<br><em>errada?</em></div>
+  </div>
+
+  <!-- 4 · A solução -->
+  <div class="cena" id="c4">
+    <div class="logo-pequeno" id="logo-peq"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#030c2c" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#f3f1ee" stroke-width="2.5"/></svg><span>Oráculo</span></div>
+    <div class="lista-chave">
+      <div class="chave" id="ch1"><i>1</i>Pergunte do seu jeito.</div>
+      <div class="chave" id="ch2"><i>2</i>Uma fonte oficial: <em>&nbsp;a cartilha do TRT4.</em></div>
+      <div class="chave" id="ch3"><i>3</i>Mostra de onde veio.</div>
+      <div class="chave" id="ch4"><i>4</i>Não sabe? <em>&nbsp;Avisa. Não inventa.</em></div>
+    </div>
+  </div>
+  <div class="cena" id="vinheta" style="background:radial-gradient(circle at 70% 80%, #1a2f86 0%, #061243 45%, #030c2c 80%)">
+    <div class="logo" id="logo-grande" style="top:46%">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#030c2c" stroke-width="2.5"/></svg>
+      <span class="nome">Oráculo</span><span class="divisor"></span><span class="complemento">DIREITOS<br>TRABALHISTAS</span>
+    </div>
+  </div>
+
+  <!-- 5 · Funcionando de verdade -->
+  <div class="cena" id="c5">
+    <div class="texto" id="d1"><div class="etiqueta"><i>NO AR</i>Consulta</div><div class="titulo">Pergunte <em>do seu jeito.</em></div></div>
+    <div class="texto" id="d2"><div class="etiqueta"><i>NO AR</i>Honestidade</div><div class="titulo">Não sabe? <em>Ele avisa.</em></div></div>
+    <div class="texto" id="d3"><div class="etiqueta"><i>NO AR</i>Saber mais</div><div class="titulo">Direto no <em>seu e-mail.</em></div></div>
+    <div class="texto" id="d4"><div class="etiqueta"><i>NO AR</i>Conta</div><div class="titulo">Acompanhe <em>seus temas.</em></div></div>
+    <div class="texto" id="d5"><div class="etiqueta"><i>NO AR</i>Painel</div><div class="titulo">A equipe <em>vê o que falta.</em></div></div>
+    <div class="texto" id="d6"><div class="etiqueta"><i>NO AR</i>Gestão</div><div class="titulo">Tudo mantido <em>pela equipe.</em></div></div>
+    <div class="texto" id="d7"><div class="etiqueta"><i>NO AR</i>Permissões</div><div class="titulo">Cada perfil, <em>seu acesso.</em></div></div>
+    <div class="texto" id="d8"><div class="etiqueta"><i>NO AR</i>Celular</div><div class="titulo">No celular <em>também.</em></div></div>
+    <div class="texto" id="d9"><div class="etiqueta"><i>NO AR</i>API</div><div class="titulo"><em>38 rotas</em> documentadas.</div></div>
+    <div id="mesa"><div id="notebook">
+      <div class="moldura"><div class="janela-note">
+        <div class="barra"><i></i><i></i><i></i><span id="url">oraculo-direitos-trabalhistas-8na.vercel.app</span></div>
+        <div class="vista" id="vista">
+          <div class="tela-grupo" id="grupoA"><div class="tela" id="telaA">
+            <img id="a01" src="../../evidencias/01-consulta-inicial.png" alt="">
+            <img id="a39" src="../../evidencias/39-resposta-com-fontes.png" alt="" style="opacity:0">
+            <img id="aAviso" src="../gravacoes/tela-fora-da-cartilha.png" alt="" style="opacity:0">
+            <img id="a40" src="../../evidencias/40-saber-mais.png" alt="" style="opacity:0">
+            <div class="digitado" id="dig-p1"></div><div class="digitado" id="dig-p2"></div>
+            <div class="digitado" id="dig-nome"></div><div class="digitado" id="dig-email"></div>
+            <div id="marca-lgpd" style="position:absolute;opacity:0"></div><div id="botao-liberado" style="position:absolute;opacity:0"></div>
+            <div class="destaque" id="h-resposta"></div><div class="destaque" id="h-fonte"></div><div class="destaque" id="h-aviso"></div>
+          </div></div>
+          <div class="tela-grupo" id="grupoB" style="opacity:0"><div class="tela" id="telaB">
+            <img id="b08" src="../../evidencias/08-temas-inscricao.png" alt="">
+            <img id="b24" src="../../evidencias/24-usuario-novidades.png" alt="" style="opacity:0">
+            <img id="b10" src="../../evidencias/10-dashboard.png" alt="" style="opacity:0">
+            <img id="b14" src="../../evidencias/14-trecho-cadastrado.png" alt="" style="opacity:0">
+            <img id="b11" src="../../evidencias/11-base-lista.png" alt="" style="opacity:0">
+            <img id="b36" src="../../evidencias/36-sinonimos.png" alt="" style="opacity:0">
+            <img id="b37" src="../../evidencias/37-sites-e-videos.png" alt="" style="opacity:0">
+            <img id="b18" src="../../evidencias/18-atualizacao-publicada.png" alt="" style="opacity:0">
+            <img id="b23" src="../../evidencias/23-relatorio-perguntas.png" alt="" style="opacity:0">
+            <img id="b19" src="../../evidencias/19-curador-sem-acesso-historico.png" alt="" style="opacity:0">
+            <img id="b41" src="../../evidencias/41-documentacao-api.png" alt="" style="opacity:0">
+            <div class="destaque" id="h-sem-resposta"></div><div class="destaque" id="h-sinonimo"></div>
+          </div></div>
+          <div id="clique2"></div>
+          <svg id="cursor2" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L9.4 21z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div></div>
+      <div class="base-note"></div>
+    </div></div>
+    <div id="costas"><svg viewBox="0 0 560 620" data-costas="1"></svg></div>
+    <div class="rotulo-tela" id="rotulo"></div>
+    <div class="mao-celular" id="mao5" style="left:1380px;top:1100px">
+      <div class="aparelho"><div class="tela-cel" style="background:#f0f1f5"><img id="img-email" src="../../evidencias/42-email-saber-mais.png" alt="" style="width:276px;display:block"></div></div>
+      <svg class="mao" viewBox="0 0 440 470"></svg>
+    </div>
+    <div class="celular" id="cel1" style="left:640px;top:1150px"><div class="visor"><img src="../../evidencias/33-celular-consulta.png" alt=""></div></div>
+    <div class="celular" id="cel2" style="left:1040px;top:1150px"><div class="visor"><img src="../../evidencias/34-celular-cadastro.png" alt=""></div></div>
+    <div class="celular" id="cel3" style="left:1440px;top:1150px"><div class="visor"><img src="../../evidencias/35-celular-painel.png" alt=""></div></div>
+    <div class="marca-previa" id="mp5">PRÉVIA · filmagem por cima do ombro</div>
+    <div class="marca-previa" id="mp5b">PRÉVIA · aqui entra o e-mail chegando num celular de verdade</div>
+  </div>
+
+  <!-- 6 · Por dentro -->
+  <div class="cena" id="c6">
+    <div class="titulo-topo" id="t-dentro" style="opacity:0">Por <em>dentro</em></div>
+    <div id="pilha">
+      <div class="camada3d" id="ly4"><div><b>Google Gemini</b><small>a IA que escreve a resposta</small></div></div>
+      <div class="camada3d" id="ly3"><div><b>PostgreSQL · Supabase</b><small>a cartilha, em 217 trechos</small></div></div>
+      <div class="camada3d" id="ly2"><div><b>API · Python + FastAPI</b><small>busca, regras e segurança</small></div></div>
+      <div class="camada3d" id="ly1"><img src="../../evidencias/39-resposta-com-fontes.png" alt=""><div class="rot"><b>React + Vite</b><small>a tela que você viu</small></div></div>
+    </div>
+    <div id="pacote3d"></div>
+    <div class="lateral" id="lt1" style="left:120px;top:250px">Gmail<small>e-mails do "Saber mais"</small></div>
+    <div class="lateral" id="lt2" style="left:120px;top:380px">Vercel<small>sistema publicado</small></div>
+    <div class="lateral" id="lt3" style="left:120px;top:510px">GitHub<small>código e testes</small></div>
+    <div class="titulo-topo" id="t-ci" style="opacity:0">A cada envio, <em>tudo se testa sozinho</em></div>
+    <div class="cartao etapa-ci" id="ci1" style="left:300px"><b>git push</b><small>o código vai para o GitHub</small></div>
+    <div class="seta" id="st1" style="left:525px">→</div>
+    <div class="cartao etapa-ci" id="ci2" style="left:750px"><b>GitHub Actions</b><small><span class="ok">✓</span> ruff · <span class="ok">✓</span> 111 testes<br><span class="ok">✓</span> ESLint · <span class="ok">✓</span> build</small></div>
+    <div class="seta" id="st2" style="left:975px">→</div>
+    <div class="cartao etapa-ci" id="ci3" style="left:1200px"><b>Vercel</b><small>publica a nova versão</small></div>
+    <div class="seta" id="st3" style="left:1425px">→</div>
+    <div class="cartao etapa-ci" id="ci4" style="left:1650px;background:var(--marinho);color:#fff"><b>No ar</b><small style="color:rgba(255,255,255,.7)">para qualquer pessoa</small></div>
+    <div class="titulo-topo" id="t-bd" style="opacity:0">Banco de dados: <em>14 tabelas</em></div>
+    <div id="tabelas-bd"></div>
+    <div class="seguranca" style="left:330px" id="sg1">senhas protegidas</div>
+    <div class="seguranca" style="left:760px" id="sg2">acesso por perfil + RLS</div>
+    <div class="seguranca" style="left:1210px" id="sg3">consentimento LGPD</div>
+  </div>
+
+  <!-- 7 · Raio-X da IA -->
+  <div class="cena" id="c7">
+    <div id="raiox-quadro" style="opacity:0"><img id="raiox-img" src="../../evidencias/39-resposta-com-fontes.png" alt=""><div id="varredura"></div></div>
+    <div class="frase-escura" id="t-raiox" style="top:470px;font-size:84px;opacity:0;text-shadow:0 6px 30px rgba(0,0,0,.5)">Raio-X de <span style="color:#ffd34d">uma pergunta</span></div>
+    <div class="titulo-topo" id="t-rag" style="opacity:0">O que acontece <em>por dentro</em></div>
+    <div id="linha-rag"><i></i></div>
+    <div class="estacao" id="e1" style="left:240px"><div class="bola">1</div><b>Entende o dia a dia</b><small>normaliza e aplica os sinônimos</small></div>
+    <div class="estacao" id="e2" style="left:600px"><div class="bola">2</div><b>Busca na cartilha</b><small>busca textual no PostgreSQL</small></div>
+    <div class="estacao" id="e3" style="left:960px"><div class="bola">3</div><b>Ordena</b><small>mais peso para palavras raras</small></div>
+    <div class="estacao" id="e4" style="left:1320px"><div class="bola">4</div><b>A IA escreve</b><small>Gemini, só com os 6 trechos</small></div>
+    <div class="estacao" id="e5" style="left:1680px"><div class="bola">5</div><b>Confere as fontes</b><small>cada citação veio da busca?</small></div>
+    <div class="dado" id="dd1" style="left:240px"><span class="troca"><s>patrão</s> → empregador</span></div>
+    <div class="dado" id="dd2" style="left:600px"><div class="contador"><span id="cont60">0</span></div><small>trechos candidatos</small></div>
+    <div class="dado" id="dd3" style="left:960px"><div class="barras" id="barras"></div></div>
+    <div class="dado" id="dd4" style="left:1320px"><div class="contador">6</div><small>de 217 trechos da cartilha</small></div>
+    <div class="dado" id="dd5" style="left:1680px"><div class="checks">✓ fonte 1<br>✓ fonte 2<br>✓ fonte 3</div></div>
+    <div id="rag-faixa">RAG · geração aumentada por recuperação</div>
+    <div class="titulo-topo" id="t-fila" style="opacity:0">Se a IA estiver ocupada, <em>a fila assume</em></div>
+    <div class="modelo" id="mo1" style="left:330px"><b>gemini-flash-latest</b><small>modelo principal</small><span class="estado ocupado" id="es1">ocupado</span></div>
+    <div class="modelo" id="mo2" style="left:750px"><b>gemini-flash-lite-latest</b><small>reserva 1</small><span class="estado respondeu" id="es2">✓ respondeu</span></div>
+    <div class="modelo" id="mo3" style="left:1170px"><b>gemini-3.1-flash-lite</b><small>reserva 2</small></div>
+    <div class="modelo" id="mo4" style="left:1590px"><b>gemini-3-flash-preview</b><small>reserva 3</small></div>
+    <div id="placar"><div class="numero">15<em>/</em>15</div><div style="font-size:30px;font-weight:600;color:rgba(255,255,255,.7);margin-top:10px">perguntas de referência aprovadas</div></div>
+    <div class="criterio" id="cr1" style="left:330px">Respondeu quando devia</div>
+    <div class="criterio" id="cr2" style="left:750px">Fonte do tema certo</div>
+    <div class="criterio" id="cr3" style="left:1170px">Sem fontes inventadas</div>
+    <div class="criterio" id="cr4" style="left:1590px">Resposta curta e clara</div>
+  </div>
+
+  <!-- 8 · Processamento, otimização, CUDA e OpenCL -->
+  <div class="cena" id="c8">
+    <div class="titulo-topo" id="t-corrida" style="opacity:0">A corrida das <em>5 consultas</em> do dashboard</div>
+    <div class="cartao pista" id="pista1" style="top:330px;opacity:0"><b>Uma depois da outra</b><div class="trilha-corrida" id="tr1"></div><div class="tempo" id="tp1">0,99 s</div></div>
+    <div class="cartao pista" id="pista2" style="top:530px;opacity:0"><b>Em paralelo (threads)</b><div class="trilha-corrida" id="tr2"></div><div class="tempo" id="tp2">0,43 s</div></div>
+    <div id="rapido">2,3× mais rápido · medido no sistema real</div>
+    <div class="titulo-topo" id="t-otimiza" style="opacity:0">A maior otimização: <em>o próprio RAG</em></div>
+    <div id="grade-trechos"></div>
+    <div class="cartao" id="ia-caixa" style="opacity:0"><b>Google Gemini</b><div class="seis">6</div><small>trechos em vez da cartilha inteira (217)<br>menos texto, resposta mais rápida</small></div>
+    <div class="titulo-topo" id="t-cuda" style="opacity:0">E <em>CUDA e OpenCL?</em></div>
+    <div id="gpu"><div class="ventoinha" id="ventoinha"></div><div><b>GPU</b><small>placa de vídeo · cálculo pesado</small></div></div>
+    <div class="cartao coluna-cuda" id="cuda1" style="left:280px;opacity:0"><h3>Por que não usamos aqui</h3>
+      <p id="cp1">No Oráculo, a IA roda na <b>nuvem do Google</b>: o nosso servidor não executa modelo nenhum.</p>
+      <p id="cp2">O que mais pesa é a <b>espera pela rede</b> (banco, IA, e-mail), não o cálculo.</p>
+      <p id="cp3">Para esperar a rede, <b>threads</b> são a escolha certa.</p></div>
+    <div class="cartao coluna-cuda" id="cuda2" style="left:1000px;opacity:0;background:var(--marinho);color:#fff"><h3 style="color:var(--ouro)">Quando usaríamos</h3>
+      <p id="cp4" style="color:#fff">Um <b>modelo próprio de busca semântica</b> rodando no nosso servidor.</p>
+      <p id="cp5" style="color:#fff">Aí sim: <b>GPU com CUDA</b> para calcular os vetores de milhares de trechos.</p>
+      <p id="cp6" style="color:rgba(255,255,255,.7)">Fica como trabalho futuro, quando a base crescer.</p></div>
+  </div>
+
+  <!-- 9 · Resultados -->
+  <div class="cena" id="c9">
+    <div class="titulo-topo" id="t-sprints" style="opacity:0">11 Sprints, <em>do planejamento à entrega</em></div>
+    <div id="linha-sprints"><i></i></div>
+    <div id="sprints"></div>
+    <div class="titulo-topo" id="t-numeros" style="opacity:0">O resultado, <em>em números</em></div>
+    <div class="cartao numero-res" id="nr1" style="left:150px;top:260px"><div class="valor" data-alvo="111">0</div><small>testes automatizados</small></div>
+    <div class="cartao numero-res" id="nr2" style="left:700px;top:260px"><div class="valor" data-alvo="38">0</div><small>rotas de API documentadas</small></div>
+    <div class="cartao numero-res" id="nr3" style="left:1250px;top:260px"><div class="valor" data-alvo="25">0</div><small>temas da cartilha, em 217 trechos</small></div>
+    <div class="cartao numero-res" id="nr4" style="left:150px;top:520px"><div class="valor" data-alvo="14">0</div><small>tabelas no banco de dados</small></div>
+    <div class="cartao numero-res" id="nr5" style="left:700px;top:520px"><div class="valor">15/15</div><small>na avaliação da IA</small></div>
+    <div class="cartao numero-res" id="nr6" style="left:1250px;top:520px"><div class="valor">R$ 0</div><small>para ficar no ar (planos gratuitos)</small></div>
+    <div class="cartao" id="comparacao"><table>
+      <tr style="opacity:1"><th></th><th class="nos"><span>Oráculo</span></th><th>Busca comum</th><th>Chat genérico</th></tr>
+      <tr><td>Fonte oficial em toda resposta</td><td class="s">✓</td><td class="t">depende do site</td><td class="n">✗</td></tr>
+      <tr><td>Não inventa quando não sabe</td><td class="s">✓</td><td class="t">—</td><td class="n">✗</td></tr>
+      <tr><td>Linguagem simples</td><td class="s">✓</td><td class="n">✗</td><td class="s">✓</td></tr>
+      <tr><td>Sem cadastro e grátis</td><td class="s">✓</td><td class="s">✓</td><td class="t">depende</td></tr>
+      <tr><td>Sites e vídeos no e-mail</td><td class="s">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
+      <tr><td>Equipe mantendo a base atualizada</td><td class="s">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
+    </table></div>
+  </div>
+
+  <!-- 10 · Encerramento -->
+  <div class="cena" id="c10">
+    <div class="mao-celular" id="mao10" style="left:750px;top:180px">
+      <div class="aparelho"><div class="tela-cel">
+        <div class="hora">08:02</div><div class="data">quinta-feira, 3 de dezembro</div>
+        <div class="notificacao" style="opacity:.5"><div class="app"><span>MENSAGENS</span><span>22 min</span></div><b>Supervisor</b>Maria, a partir de amanhã você não precisa mais vir.</div>
+        <div class="notificacao" id="notif-oraculo" style="top:350px;background:rgba(232,178,15,.28);opacity:0"><div class="app"><span>ORÁCULO · E-MAIL</span><span>agora</span></div>
+          <b>Seus direitos na dispensa sem justa causa</b>A resposta, com a fonte da cartilha do TRT4, sites e vídeos.</div>
+      </div></div>
+      <svg class="mao" viewBox="0 0 440 470"></svg>
+    </div>
+    <div class="boneco" id="bp2" style="left:330px;top:420px;opacity:0"><svg viewBox="0 0 300 360" data-boneco="pedro"></svg></div>
+    <div class="boneco" id="bg2" style="left:770px;top:420px;opacity:0"><svg viewBox="0 0 300 360" data-boneco="gerson"></svg></div>
+    <div id="qr-boneco"><img src="qrcode-site.svg" alt=""></div>
+    <div class="grande" id="obrigado" style="top:200px;opacity:0">Obrigado!</div>
+    <div class="marca-previa" id="mp10">PRÉVIA · aqui entra a filmagem de vocês dois</div>
+  </div>
+  <div class="cena" id="c-final">
+    <div class="logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#000" stroke-width="2.5"/></svg>
+      <span class="nome">Oráculo</span><span class="divisor"></span><span class="complemento">DIREITOS<br>TRABALHISTAS</span></div>
+    <div class="creditos" id="creditos"><span class="link">oraculo-direitos-trabalhistas-8na.vercel.app</span><br>github.com/PedroHTLeal/oraculo_direitos_trabalhistas_8na<br>
+      <b>Kaleido Void Studios</b> · Pedro Henrique Tenório Leal e Gerson Martinho Mesquita Neto<br>Ciência da Computação 8NA · Fábrica de Software + Tópicos Avançados<br>
+      Prof.ª Pryscilla de Barros Gonçalves · Prof. Antenor Parnaíba</div>
+    <div id="qr"><img src="qrcode-site.svg" alt=""></div><div id="qr-legenda">Aponte a câmera e pergunte</div>
+  </div>
+
+  <div id="legenda"></div>
+  <div id="grao"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="edicao-v2.js"></script>
+<script>
+  const A = window.noVideo, DURACAO = window.DURACAO_EDITADA, S = 1200 / 2049;
+  const $ = (s) => document.querySelector(s);
+  const pt = (x, y) => ({ x: x * S, y: y * S });     // ponto da captura → ponto dentro da tela do notebook
+  function caixa(id, x, y, w, h) { Object.assign($(id).style, { left: x * S + 'px', top: y * S + 'px', width: w * S + 'px', height: h * S + 'px' }); }
+  function letras(id, texto, recuo) { const el = $(id); el.style.paddingLeft = recuo + 'px'; el.innerHTML = [...texto].map((c) => `<span>${c}</span>`).join(''); return el.querySelectorAll('span'); }
+  window.SONS = [];
+  const som = (tipo, t) => window.SONS.push([tipo, Math.round(t * 1000) / 1000]);
+
+  // ---------- Desenhos (bonecos, mão, costas) ----------
+  const PELE = '#e9b98f', PELE_SOMBRA = '#d9a57a';
+  function boneco(quem) {
+    const camisa = quem === 'pedro' ? '#1d2b6b' : '#b98908', cabelo = quem === 'pedro' ? '#2b1d14' : '#1a1410';
+    const topo = quem === 'pedro'
+      ? `<path d="M92 92 C88 46 128 30 152 32 C182 30 214 46 210 94 C200 70 180 62 152 64 C124 62 104 70 92 92 Z" fill="${cabelo}"/>`
+      : `<path d="M94 96 C86 50 120 28 152 30 C186 28 218 52 208 98 C204 78 196 70 190 68 C170 58 134 58 114 68 C106 72 98 82 94 96 Z" fill="${cabelo}"/>`;
+    return `<g class="corpo">
+      <path d="M40 360 C40 270 90 240 150 240 C210 240 260 270 260 360 Z" fill="${camisa}"/>
+      <path d="M128 222 h44 v30 c0 12 -44 12 -44 0 z" fill="${PELE_SOMBRA}"/>
+      <path d="M150 248 l-22 -10 l22 34 l22 -34 z" fill="#fff" opacity=".9"/>
+      <g class="cabeca"><ellipse cx="152" cy="130" rx="60" ry="72" fill="${PELE}"/>
+        <ellipse cx="92" cy="136" rx="10" ry="16" fill="${PELE_SOMBRA}"/><ellipse cx="212" cy="136" rx="10" ry="16" fill="${PELE_SOMBRA}"/>
+        ${topo}
+        <g class="olhos"><ellipse cx="130" cy="130" rx="7" ry="8" fill="#1c1c1c"/><ellipse cx="174" cy="130" rx="7" ry="8" fill="#1c1c1c"/></g>
+        <path d="M118 112 q12 -8 24 0 M162 112 q12 -8 24 0" stroke="#2b1d14" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse class="boca" cx="152" cy="166" rx="16" ry="4" fill="#7a2e2e"/>
+      </g></g>
+      <g class="braco"><path d="M250 330 C280 300 290 250 280 214" stroke="${camisa}" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="280" cy="206" r="20" fill="${PELE}"/></g>`;
+  }
+  document.querySelectorAll('svg[data-boneco]').forEach((s) => { s.innerHTML = boneco(s.dataset.boneco); });
+  const MAO = `<path d="M120 60 C110 20 150 6 168 40 L196 120 C206 70 250 70 254 110 L262 180 C268 140 312 140 316 180 L318 250 C322 220 362 222 364 262 L360 390 C356 450 300 470 230 470 L150 470 C90 470 60 420 60 360 L56 250 C52 200 96 196 104 236 Z" fill="${PELE}"/>
+    <path d="M330 26 C346 12 372 20 374 44 L380 180 C380 200 356 206 350 188 Z" fill="${PELE}"/>`;
+  document.querySelectorAll('svg.mao').forEach((s) => { s.innerHTML = MAO; });
+  $('svg[data-costas]').innerHTML = `<path d="M30 620 C30 500 120 440 280 440 C440 440 530 500 530 620 Z" fill="#1d2b6b"/>
+    <rect x="236" y="400" width="88" height="60" rx="20" fill="${PELE_SOMBRA}"/>
+    <ellipse cx="166" cy="330" rx="16" ry="26" fill="${PELE_SOMBRA}"/><ellipse cx="394" cy="330" rx="16" ry="26" fill="${PELE_SOMBRA}"/>
+    <ellipse cx="280" cy="320" rx="114" ry="130" fill="#2b1d14"/>
+    <path d="M200 300 C230 270 330 270 360 300" stroke="#3b2a1e" stroke-width="6" fill="none" opacity=".6"/>`;
+
+  // ---------- Elementos gerados ----------
+  const SECOES = ['Equipe', 'Problema', 'Solução', 'Demonstração', 'Arquitetura', 'IA', 'Processamento', 'Resultados'];
+  $('#trilho').innerHTML = SECOES.map((s) => `<span>${s}<b></b></span>`).join('');
+  const trilho = [...document.querySelectorAll('#trilho span')];
+  const JARGOES = ['aviso prévio indenizado', 'verbas rescisórias', 'multa de 40% do FGTS', 'justa causa', 'banco de horas', '13º proporcional', 'homologação', 'seguro-desemprego'];
+  $('#nuvem').innerHTML = JARGOES.map((j) => `<div class="pilula jargao" style="left:330px;top:420px;opacity:0">${j}</div>`).join('');
+  const DESTINOS = [[760, 250], [1300, 210], [900, 380], [1420, 360], [720, 520], [1180, 520], [860, 670], [1380, 660]];
+  const TABELAS = ['temas', 'trechos', 'sinonimos', 'perguntas', 'pergunta_trechos', 'solicitacoes_conteudo', 'materiais_enviados', 'materiais_complementares', 'usuarios', 'sessoes', 'inscricoes_tema', 'atualizacoes', 'envios_atualizacao', 'historico_operacoes'];
+  $('#tabelas-bd').innerHTML = TABELAS.map((t, i) => `<div class="tabela-bd" style="left:${190 + (i % 5) * 310}px;top:${260 + Math.floor(i / 5) * 140}px;${t.length > 18 ? 'font-size:15px' : ''}">${t}</div>`).join('');
+  $('#barras').innerHTML = [220, 180, 260, 140, 240, 200, 120, 160].map((w, i) => `<i style="width:${w}px"${i < 6 ? ' data-top="1"' : ''}></i>`).join('');
+  $('#grade-trechos').innerHTML = Array.from({ length: 217 }, (_, i) => `<i${[12, 47, 48, 90, 151, 152].includes(i) ? ' class="escolhido"' : ''}></i>`).join('');
+  for (let k = 0; k < 5; k++) { $('#tr1').insertAdjacentHTML('beforeend', `<div class="bloco" style="left:${k * 20}%"></div>`); $('#tr2').insertAdjacentHTML('beforeend', `<div class="bloco paralelo" style="left:0;top:${k * 12}px"></div>`); }
+  const SPRINTS = ['Planejamento', 'Arquitetura e modelagem', 'Base funcional', 'Gestão da base', 'Acompanhamento de temas', 'Consulta e integração', 'Dashboard e relatórios', 'Consolidação', 'Verificação', 'Release Candidate', 'Preparação para entrega'];
+  $('#sprints').innerHTML = SPRINTS.map((s, i) => `<div class="sprint${i % 2 ? ' cima' : ''}" style="left:${160 + i * 160}px">${i % 2
+    ? `<b>Sprint ${String(i + 1).padStart(2, '0')}</b><small>${s}</small><div class="ponto" style="margin-top:12px"></div>` : `<div class="ponto"></div><b>Sprint ${String(i + 1).padStart(2, '0')}</b><small>${s}</small>`}</div>`).join('');
+
+  caixa('#dig-p1', 150, 510, 640, 60); caixa('#dig-p2', 150, 510, 640, 60); caixa('#dig-nome', 704, 512, 640, 62); caixa('#dig-email', 704, 648, 640, 62);
+  caixa('#marca-lgpd', 706, 738, 30, 30); caixa('#botao-liberado', 700, 852, 648, 72);
+  caixa('#h-resposta', 1085, 160, 820, 470); caixa('#h-fonte', 1092, 660, 805, 135); caixa('#h-aviso', 1090, 160, 790, 220);
+  caixa('#h-sem-resposta', 372, 283, 1312, 365); caixa('#h-sinonimo', 425, 1010, 1405, 95);
+  Object.assign($('#marca-lgpd').style, { background: '#030c2c', borderRadius: '4px', backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23e8b20f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>\")" });
+  Object.assign($('#botao-liberado').style, { background: '#030c2c', borderRadius: '8px', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '15.5px' });
+  $('#botao-liberado').textContent = 'Receber por e-mail';
+  const dig1 = letras('#dig-p1', 'O patrão me mandou embora sem justa causa. O que eu recebo?', 10);
+  const dig2 = letras('#dig-p2', 'Qual é a capital da França?', 10);
+  const digNome = letras('#dig-nome', 'Maria', 12), digEmail = letras('#dig-email', 'maria@example.com', 12);
+  gsap.set(['#dig-p1', '#dig-p2', '#dig-nome', '#dig-email'], { opacity: 0 });
+  // a captura da resposta é sobre férias; na versão final entra a resposta real da Maria
+  $('#dig-p1').style.fontSize = '13.2px';
+
+  // ---------- Linha do tempo ----------
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const de = { opacity: 0, y: 26, filter: 'blur(14px)' }, para = { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9 };
+  const fora = { opacity: 0, y: -18, filter: 'blur(14px)', duration: 0.6, ease: 'power2.in' };
+  const entra = (sel, t, extra = {}) => tl.fromTo(sel, de, { ...para, ...extra }, t);
+  const sai = (sel, t) => tl.to(sel, fora, t);
+  const trocaImg = (antes, depois, t) => tl.to(depois, { opacity: 1, duration: 0.5, ease: 'power2.out' }, t).set(antes, { opacity: 0 }, t + 0.5);
+  // Transição de câmera: a cena que sai cresce e desfoca, a que entra vem de trás
+  function camera(saiSel, entraSel, t) {
+    som('whoosh', t - 0.15);
+    if (saiSel) tl.to(saiSel, { scale: 1.25, opacity: 0, filter: 'blur(18px)', duration: 0.7, ease: 'power2.in' }, t - 0.35);
+    if (entraSel) tl.fromTo(entraSel, { scale: 0.82, opacity: 0, filter: 'blur(18px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' }, t);
+  }
+  function secao(i, t) {
+    trilho.forEach((el, k) => tl.to(el, { color: k === i ? '#030c2c' : 'rgba(3,12,44,.42)', duration: 0.4 }, t).to(el.querySelector('b'), { opacity: k === i ? 1 : 0, duration: 0.4 }, t));
+  }
+  const TEXTOS = {};
+  function texto(sel, t, valor) { (TEXTOS[sel] ||= []).push([t, valor]); }
+  function atualizarTextos(t) {
+    for (const [sel, lista] of Object.entries(TEXTOS)) {
+      let atual = ''; for (const [ini, valor] of lista) if (ini <= t) atual = valor;
+      const el = $(sel); if (el.textContent !== atual) el.textContent = atual;
+    }
+  }
+  function cursorVai(alvo, t, d = 0.8) { tl.to('#cursor2', { x: alvo.x, y: alvo.y, duration: d, ease: 'power2.inOut' }, t); }
+  function clica(alvo, t) {
+    som('clique', t);
+    tl.to('#cursor2', { scale: 0.82, duration: 0.1 }, t).to('#cursor2', { scale: 1, duration: 0.15 }, t + 0.1)
+      .fromTo('#clique2', { left: alvo.x + 4, top: alvo.y + 4, scale: 0.3, opacity: 0.9 }, { scale: 1.3, opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, t);
+  }
+  function digita(spans, t, passo) { tl.to(spans, { opacity: 1, duration: 0.01, stagger: passo }, t); spans.forEach((_, i) => { if (i % 2 === 0) som('tecla', t + i * passo); }); }
+  function fala(boneco, ini, fim) {
+    const boca = `${boneco} .boca`, n = Math.max(1, Math.floor((fim - ini) / 0.2));
+    tl.to(boca, { attr: { ry: 11 }, duration: 0.1, repeat: n * 2 - 1, yoyo: true, ease: 'sine.inOut' }, ini).set(boca, { attr: { ry: 4 } }, ini + n * 0.2);
+    tl.to(`${boneco} .cabeca`, { rotation: 3, transformOrigin: '50% 90%', duration: 0.6, yoyo: true, repeat: Math.max(1, Math.floor((fim - ini) / 0.6)), ease: 'sine.inOut' }, ini);
+  }
+  function piscar(boneco, inicio, fim) { for (let t = inicio + 1.3; t < fim; t += 3.1) tl.to(`${boneco} .olhos`, { scaleY: 0.1, transformOrigin: '50% 50%', duration: 0.07, yoyo: true, repeat: 1 }, t); }
+  gsap.set(['#cursor2'], { transformOrigin: '4px 2px' });
+
+  // Fundo e legendas
+  ['#m1', '#m2', '#m3', '#m4'].forEach((m, i) => tl.to(m, { x: [260, -320, -260, 300][i], y: [180, 220, -200, -160][i], duration: DURACAO / 2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0));
+  window.LEGENDAS.forEach(([a, b, frase]) => {
+    const ini = A(a), fim = A(b);
+    texto('#legenda', ini - 0.01, frase);
+    tl.fromTo('#legenda', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', immediateRender: false }, ini).to('#legenda', { opacity: 0, duration: 0.2 }, Math.max(ini + 0.4, fim - 0.05));
+  });
+  window.FALAS_BONECOS.forEach(([quem, a, b]) => {
+    if (a < 100) fala(quem === 'pedro' ? '#bp' : '#bg', A(a), A(b));
+    else fala(quem === 'pedro' ? '#bp2' : '#bg2', A(a), A(b));
+  });
+
+  // ===== 1 · A mensagem =====
+  tl.fromTo('#mao1', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 1.4, ease: 'power2.out' }, 0.2)
+    .to('#mp1', { opacity: 1, duration: 0.5 }, 0.8);
+  const tNotif = A(3.6);
+  som('vibra', tNotif - 0.4); som('ding', tNotif);
+  tl.to('#mao1', { x: 6, duration: 0.05, repeat: 9, yoyo: true, ease: 'none' }, tNotif - 0.45)
+    .fromTo('#notif', { opacity: 0, y: -24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.7)' }, tNotif)
+    .to('#mao1', { scale: 1.12, duration: 3.6, ease: 'sine.inOut' }, tNotif);
+  // mergulho na tela do celular
+  const tMerg = A(7.6);
+  som('whoosh', tMerg);
+  tl.to('#mp1', { opacity: 0, duration: 0.3 }, tMerg - 0.2)
+    .to('#mao1', { scale: 7, y: 600, opacity: 0, duration: 1.0, ease: 'power3.in' }, tMerg)
+    .to('#mergulho', { opacity: 1, duration: 0.6 }, tMerg + 0.5)
+    .set('#c1', { opacity: 0 }, tMerg + 1.1);
+  entra('#q1', A(8.0)); entra('#q2', A(9.2));
+  tl.to(['#q1', '#q2'], { opacity: 0, filter: 'blur(14px)', duration: 0.5 }, A(14.0));
+  entra('#q3', A(14.3));
+
+  // ===== 2 · Quem somos =====
+  const t2 = A(18.0) - 0.4;
+  tl.to('#mergulho', { opacity: 0, scale: 1.2, filter: 'blur(16px)', duration: 0.7, ease: 'power2.in' }, t2 - 0.3);
+  som('whoosh', t2);
+  tl.to('#trilho', { opacity: 1, duration: 0.5 }, t2 + 0.3); secao(0, t2 + 0.3);
+  tl.to('#c2', { opacity: 1, duration: 0.4 }, t2);
+  tl.fromTo('#bp', { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.9, ease: 'back.out(1.3)' }, t2 + 0.1)
+    .fromTo('#bg', { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.9, ease: 'back.out(1.3)' }, t2 + 0.3)
+    .to('#mp2', { opacity: 1, duration: 0.5 }, t2 + 0.8)
+    .fromTo('#bp .nome-boneco', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, A(18.8))
+    .fromTo('#bg .nome-boneco', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, A(19.9))
+    .fromTo('#bg .braco', { rotation: 0 }, { rotation: 14, svgOrigin: '250 330', duration: 0.3, yoyo: true, repeat: 3, ease: 'sine.inOut' }, A(19.7))
+    .fromTo('#bp .braco', { rotation: 0 }, { rotation: 14, svgOrigin: '250 330', duration: 0.3, yoyo: true, repeat: 3, ease: 'sine.inOut' }, A(18.3));
+  piscar('#bp', t2, A(32.4)); piscar('#bg', t2 + 0.7, A(32.4));
+  tl.to(['#bp', '#bg'], { y: 40, scale: 0.92, duration: 0.8, ease: 'power2.inOut' }, A(25.0));
+  entra('#projeto', A(25.3));
+
+  // ===== 3 · O problema =====
+  const t3 = A(33.2);
+  camera('#c2', '#c3', t3); secao(1, t3);
+  tl.set('#mp2', { opacity: 0 }, t3);
+  entra('#k1', A(33.5)); tl.fromTo('#k2', { opacity: 0, scale: 1.4, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.6 }, A(36.3));
+  tl.to(['#k1', '#k2'], { opacity: 0, filter: 'blur(14px)', duration: 0.5 }, A(38.2));
+  document.querySelectorAll('.jargao').forEach((el, i) => {
+    const t = A(38.5) + i * 0.38;
+    tl.fromTo(el, { opacity: 0, x: 0, y: 0, scale: 0.4 }, { opacity: 1, x: DESTINOS[i][0] - 330, y: DESTINOS[i][1] - 420, scale: 1, duration: 0.8, ease: 'power3.out' }, t)
+      .to(el, { y: `+=${(i % 3 - 1) * 24}`, rotation: (i % 2 ? 3 : -3), duration: 4, ease: 'sine.inOut' }, t + 0.8);
+    som('pop', t);
+  });
+  tl.to('.jargao', { opacity: 0, filter: 'blur(10px)', duration: 0.6 }, A(45.6));
+  entra('#k3', A(46.0));
+  [['#kp1', 49.6], ['#kp2', 51.3], ['#kp3', 52.6], ['#kp4', 53.6]].forEach(([s, t], i, arr) => {
+    tl.fromTo(s, { opacity: 0, y: 40, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4 }, A(t));
+    const prox = arr[i + 1] ? A(arr[i + 1][1]) : A(55.2);
+    tl.to(s, { opacity: 0, y: -40, filter: 'blur(12px)', duration: 0.3, ease: 'power2.in' }, prox - 0.25);
+  });
+  tl.to('#k3', { opacity: 0, filter: 'blur(14px)', duration: 0.4 }, A(55.2));
+  tl.to('#chat-cel', { opacity: 1, duration: 0.5 }, A(71.6)).fromTo('#b1', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, A(72.3))
+    .fromTo('#b2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, A(75.2)).to('#mao3', { x: 360, scale: 1.08, duration: 1.4, ease: 'power2.inOut' }, A(71.6));
+  som('ding', A(72.3)); som('ding', A(75.2));
+  tl.fromTo('#carimbo', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power4.in' }, A(77.0)).set('#carimbo', { left: 700 }, 0);
+  som('carimbo', A(77.3));
+  entra('#k4', A(78.6));
+  tl.set('#k4', { left: 1060 }, 0);
+
+  // ===== 4 · A solução (vinheta + princípios) =====
+  const t4 = A(80.4) - 1.6;
+  tl.to('#c3', { scale: 1.3, opacity: 0, filter: 'blur(18px)', duration: 0.8, ease: 'power2.in' }, t4);
+  som('whoosh', t4 + 0.4);
+  tl.to('#trilho', { opacity: 0, duration: 0.3 }, t4);
+  tl.to('#vinheta', { opacity: 1, duration: 0.5 }, t4 + 0.6)
+    .fromTo('#logo-grande', { opacity: 0, scale: 0.85, filter: 'blur(20px)', xPercent: -50, yPercent: -50 }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.3 }, t4 + 0.8)
+    .to('#logo-grande', { scale: 1.05, duration: 3, ease: 'none' }, t4 + 2.1);
+  const t4b = A(83.2);
+  tl.to('#vinheta', { opacity: 0, duration: 0.6 }, t4b - 0.2).to('#trilho', { opacity: 1, duration: 0.4 }, t4b); secao(2, t4b);
+  tl.to('#c4', { opacity: 1, duration: 0.4 }, t4b - 0.2).fromTo('#logo-peq', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6 }, t4b);
+  [['#ch1', 83.4], ['#ch2', 88.2], ['#ch3', 94.0], ['#ch4', 96.6]].forEach(([s, t]) => { tl.fromTo(s, { opacity: 0, x: -60, filter: 'blur(12px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.7 }, A(t)); som('pop', A(t)); });
+
+  // ===== 5 · Funcionando de verdade =====
+  const t5 = A(100.7);
+  camera('#c4', '#c5', t5); secao(3, t5);
+  // filmagem 3 (por cima do ombro): notebook pequeno e o boneco de costas
+  tl.set('#notebook', { x: -40, y: 140, scale: 0.62, rotationX: 8 }, t5)
+    .to('#notebook', { opacity: 1, duration: 0.6 }, t5)
+    .fromTo('#costas', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8 }, t5 + 0.1)
+    .to('#mp5', { opacity: 1, duration: 0.4 }, t5 + 0.5)
+    .to('#costas', { x: -8, duration: 0.4, yoyo: true, repeat: 7, ease: 'sine.inOut' }, t5 + 1.5);
+  // a câmera entra na tela
+  const tEntra = A(103.8);
+  som('whoosh', tEntra);
+  tl.to('#costas', { opacity: 0, y: 200, scale: 1.4, duration: 0.8, ease: 'power2.in' }, tEntra)
+    .to('#mp5', { opacity: 0, duration: 0.3 }, tEntra)
+    .to('#notebook', { x: 0, y: 0, scale: 1, rotationX: 0, duration: 1.2, ease: 'power3.inOut' }, tEntra)
+    .to('#notebook', { rotationY: -2.5, duration: 12, ease: 'sine.inOut', yoyo: true, repeat: 5 }, tEntra + 1.2);
+  entra('#d1', tEntra + 0.6);
+  tl.set('#cursor2', { x: 900, y: 650 }, tEntra + 0.9).to('#cursor2', { opacity: 1, duration: 0.3 }, tEntra + 1.0);
+  cursorVai(pt(400, 600), tEntra + 1.1, 0.8); clica(pt(400, 600), A(106.9) - 0.3);
+  const tDig = A(107.0);
+  tl.set('#dig-p1', { opacity: 1 }, tDig); digita(dig1, tDig, 0.055);
+  const perguntar = pt(695, 687);
+  cursorVai(perguntar, A(110.4) - 0.2, 0.5); clica(perguntar, A(110.4) + 0.4);
+  trocaImg('#a01', '#a39', A(110.4) + 1.6); tl.set('#dig-p1', { opacity: 0 }, A(110.4) + 2.1);
+  cursorVai(pt(1500, 1150), A(110.4) + 2.0, 0.9);
+  tl.to('#h-resposta', { opacity: 1, duration: 0.4 }, A(111.2)).to('#h-resposta', { opacity: 0, duration: 0.3 }, A(114.2))
+    .to('#telaA', { scale: 1.7, x: -840, y: -150, duration: 1.4, ease: 'power3.inOut' }, A(114.5))
+    .to('#h-fonte', { opacity: 1, duration: 0.4 }, A(115.8))
+    .to('#telaA', { y: -330, duration: 2.6, ease: 'sine.inOut' }, A(116.0))
+    .to('#h-fonte', { opacity: 0, duration: 0.3 }, A(120.4))
+    .to('#telaA', { scale: 1, x: 0, y: 0, duration: 1.0, ease: 'power3.inOut' }, A(120.5));
+  // fora da cartilha
+  sai('#d1', A(121.5)); entra('#d2', A(121.9));
+  trocaImg('#a39', '#a01', A(121.5));
+  cursorVai(pt(400, 600), A(122.0), 0.7); clica(pt(400, 600), A(123.9));
+  tl.set('#dig-p2', { opacity: 1 }, A(124.3)); digita(dig2, A(124.3), 0.05);
+  cursorVai(perguntar, A(125.9), 0.5); clica(perguntar, A(125.9) + 0.6);
+  trocaImg('#a01', '#aAviso', A(125.9) + 1.4); tl.set('#dig-p2', { opacity: 0 }, A(125.9) + 1.9);
+  tl.to('#h-aviso', { opacity: 1, duration: 0.4 }, A(126.5)).to('#h-aviso', { opacity: 0, duration: 0.3 }, A(129.4));
+  // saber mais
+  sai('#d2', A(133.4)); entra('#d3', A(133.8));
+  trocaImg('#aAviso', '#a39', A(133.5));
+  const sim = pt(1765, 883);
+  cursorVai(sim, A(134.0), 0.8); clica(sim, A(135.6));
+  trocaImg('#a39', '#a40', A(135.8));
+  tl.set(['#dig-nome', '#dig-email'], { opacity: 1 }, A(137.0)); digita(digNome, A(137.0), 0.08); digita(digEmail, A(137.6), 0.05);
+  cursorVai(pt(720, 752), A(139.2), 0.5); clica(pt(720, 752), A(140.1));
+  tl.to('#marca-lgpd', { opacity: 1, duration: 0.12 }, A(140.15)).to('#botao-liberado', { opacity: 1, duration: 0.3 }, A(140.3));
+  cursorVai(pt(1024, 888), A(140.6), 0.5); clica(pt(1024, 888), A(141.4));
+  tl.to('#cursor2', { opacity: 0, duration: 0.3 }, A(141.8));
+  // filmagem 4: o e-mail chega num celular
+  const tMail = A(144.0);
+  som('ding', tMail + 0.6);
+  tl.to('#mao5', { top: 230, duration: 1.0, ease: 'power3.out' }, tMail)
+    .to('#notebook', { filter: 'blur(4px)', opacity: 0.5, duration: 0.7 }, tMail)
+    .to('#mp5b', { opacity: 1, duration: 0.4 }, tMail + 0.4)
+    .to('#img-email', { y: -300, duration: 2.0, ease: 'sine.inOut' }, tMail + 1.2)
+    .to('#mao5', { top: 1100, duration: 0.7, ease: 'power3.in' }, A(145.6))
+    .to('#mp5b', { opacity: 0, duration: 0.3 }, A(145.6))
+    .to('#notebook', { filter: 'blur(0px)', opacity: 1, duration: 0.6 }, A(145.7));
+  // conta e temas
+  sai('#d3', A(145.6)); entra('#d4', A(146.0));
+  texto('#url', 0, 'oraculo-direitos-trabalhistas-8na.vercel.app'); texto('#url', A(145.9), 'oraculo-direitos-trabalhistas-8na.vercel.app/temas');
+  tl.to('#grupoB', { opacity: 1, duration: 0.5 }, A(145.9)).set('#grupoA', { opacity: 0 }, A(146.4));
+  trocaImg('#b08', '#b24', A(149.4)); tl.to('#b24', { y: -284, duration: 2.4, ease: 'sine.inOut' }, A(150.0));
+  // painel
+  sai('#d4', A(152.6)); entra('#d5', A(153.0));
+  texto('#url', A(152.8), 'oraculo-direitos-trabalhistas-8na.vercel.app/painel/dashboard');
+  trocaImg('#b24', '#b10', A(152.8));
+  tl.to('#b10', { y: -575, duration: 2.2, ease: 'power2.inOut' }, A(156.5)).to('#h-sem-resposta', { opacity: 1, duration: 0.4 }, A(158.6));
+  tl.set('#cursor2', { x: 900, y: 600 }, A(159.5)).to('#cursor2', { opacity: 1, duration: 0.3 }, A(159.6));
+  const incluir = pt(1540, 481); cursorVai(incluir, A(159.9), 0.9); clica(incluir, A(161.6));
+  tl.to('#h-sem-resposta', { opacity: 0, duration: 0.2 }, A(161.8));
+  trocaImg('#b10', '#b14', A(162.0)); texto('#url', A(162.0), 'oraculo-direitos-trabalhistas-8na.vercel.app/painel/base');
+  tl.to('#cursor2', { opacity: 0, duration: 0.3 }, A(163.6));
+  // gestão
+  sai('#d5', A(164.8)); entra('#d6', A(165.2));
+  [[165.0, '#b14', '#b11', 'Base de conhecimento', 'base'], [167.0, '#b11', '#b36', 'Sinônimos da busca', 'sinonimos'], [168.7, '#b36', '#b37', 'Sites e vídeos', 'materiais'],
+    [170.0, '#b37', '#b18', 'Atualizações', 'atualizacoes'], [171.2, '#b18', '#b23', 'Relatórios', 'relatorios']].forEach(([t, a1, b1, rot, url]) => {
+    trocaImg(a1, b1, A(t)); texto('#url', A(t) + 0.2, 'oraculo-direitos-trabalhistas-8na.vercel.app/painel/' + url); texto('#rotulo', A(t) + 0.2, rot);
+    tl.fromTo('#rotulo', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, A(t) + 0.2); som('clique', A(t));
+  });
+  tl.to('#h-sinonimo', { opacity: 1, duration: 0.3 }, A(167.4)).to('#h-sinonimo', { opacity: 0, duration: 0.2 }, A(168.5));
+  // permissões
+  sai('#d6', A(172.2)); entra('#d7', A(172.5)); tl.to('#rotulo', { opacity: 0, duration: 0.2 }, A(172.2));
+  trocaImg('#b23', '#b19', A(172.4)); texto('#url', A(172.4), 'oraculo-direitos-trabalhistas-8na.vercel.app/painel/historico');
+  // celular
+  sai('#d7', A(175.6)); entra('#d8', A(176.0));
+  tl.to('#notebook', { opacity: 0, y: -40, duration: 0.5 }, A(175.6));
+  tl.to('#cel1', { opacity: 1, top: 170, duration: 0.9, ease: 'power3.out' }, A(175.9)).to('#cel2', { opacity: 1, top: 200, duration: 0.9, ease: 'power3.out' }, A(176.1))
+    .to('#cel3', { opacity: 1, top: 230, duration: 0.9, ease: 'power3.out' }, A(176.3));
+  // API
+  sai('#d8', A(177.4)); entra('#d9', A(177.8));
+  tl.to(['#cel1', '#cel2', '#cel3'], { top: 1150, duration: 0.6, ease: 'power3.in', stagger: 0.08 }, A(177.4));
+  texto('#url', A(177.6), 'oraculo-direitos-trabalhistas-8na.vercel.app/api/docs'); tl.set('#b41', { opacity: 1 }, A(177.6));
+  tl.to('#notebook', { opacity: 1, y: 0, duration: 0.7 }, A(177.7));
+
+  // ===== 6 · Por dentro: o notebook se desmonta em camadas =====
+  const t6 = A(183.8);
+  camera('#c5', '#c6', t6); secao(4, t6);
+  entra('#t-dentro', A(184.0));
+  const camadas = [['#ly1', 187.0, 0], ['#ly2', 189.5, 150], ['#ly3', 197.4, 300], ['#ly4', 203.2, 450]];
+  camadas.forEach(([s, t, z]) => { tl.fromTo(s, { opacity: 0, z: z + 260 }, { opacity: 1, z, duration: 1.0, ease: 'power3.out' }, A(t)); som('pop', A(t)); });
+  // o pacote da pergunta sobe e desce pelas camadas
+  const yCam = (z) => 700 - z * 0.75;
+  tl.set('#pacote3d', { left: 960, top: yCam(0), opacity: 0 }, A(191.0))
+    .to('#pacote3d', { opacity: 1, duration: 0.2 }, A(191.0))
+    .to('#pacote3d', { top: yCam(150), duration: 0.9, ease: 'power1.inOut' }, A(191.2))
+    .to('#pacote3d', { top: yCam(300), duration: 0.9, ease: 'power1.inOut' }, A(198.0))
+    .to('#pacote3d', { top: yCam(450), duration: 0.9, ease: 'power1.inOut' }, A(203.8))
+    .to('#pacote3d', { top: yCam(0), duration: 1.4, ease: 'power1.inOut' }, A(205.2))
+    .to('#pacote3d', { opacity: 0, scale: 2.4, duration: 0.4 }, A(206.6));
+  tl.to('#pilha', { rotationZ: -30, duration: 22, ease: 'sine.inOut' }, A(186.0));
+  [['#lt1', 207.2], ['#lt2', 209.3], ['#lt3', 210.7]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5 }, A(t)));
+  sai(['#t-dentro', '#pilha', '.lateral'], A(212.3));
+  entra('#t-ci', A(212.6));
+  [['#ci1', 212.8], ['#st1', 213.3], ['#ci2', 213.7], ['#st2', 215.6], ['#ci3', 216.0], ['#st3', 217.2], ['#ci4', 217.6]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, A(t)));
+  [0, 1, 2, 3].forEach((k) => som('check', A(214.6) + k * 0.35));
+  sai(['#t-ci', '.etapa-ci', '.seta'], A(219.0));
+  entra('#t-bd', A(219.3));
+  tl.fromTo('.tabela-bd', { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.09 }, A(219.5));
+  [['#sg1', 221.3], ['#sg2', 222.2], ['#sg3', 223.0]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, A(t)));
+
+  // ===== 7 · Raio-X da IA =====
+  const t7 = A(225.9);
+  camera('#c6', '#c7', t7); secao(5, t7);
+  tl.to('#trilho', { opacity: 0.35, duration: 0.4 }, t7);
+  tl.fromTo('#raiox-quadro', { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.8 }, t7 + 0.1)
+    .to('#raiox-img', { filter: 'invert(1) hue-rotate(185deg) saturate(1.6)', duration: 1.0 }, A(228.9))
+    .to('#varredura', { top: 720, duration: 1.4, ease: 'none', repeat: 1 }, A(228.9));
+  som('scan', A(228.9));
+  tl.fromTo('#t-raiox', { opacity: 0, scale: 1.2, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.8 }, A(229.2))
+    .to(['#raiox-quadro', '#t-raiox'], { opacity: 0, scale: 1.15, filter: 'blur(16px)', duration: 0.6, ease: 'power2.in' }, A(230.6));
+  entra('#t-rag', A(231.2)); tl.to('#linha-rag', { opacity: 1, duration: 0.4 }, A(231.2));
+  [[231.2, 1, 0], [237.4, 2, 0.25], [242.9, 3, 0.5], [249.6, 4, 0.75], [256.9, 5, 1]].forEach(([t, n, f]) => {
+    entra('#e' + n, A(t)); tl.fromTo('#dd' + n, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, A(t) + 0.5)
+      .to('#linha-rag i', { width: 1440 * f, duration: 0.8, ease: 'power2.inOut' }, A(t) - 0.2)
+      .to(`#e${n} .bola`, { backgroundColor: '#e8b20f', borderColor: '#e8b20f', color: '#030c2c', duration: 0.4 }, A(t));
+    som('pop', A(t));
+  });
+  const cont = { v: 0 };
+  tl.to(cont, { v: 60, duration: 1.6, ease: 'power2.out', onUpdate: () => { $('#cont60').textContent = Math.round(cont.v); } }, A(238.4));
+  tl.to('#barras i[data-top]', { backgroundColor: '#e8b20f', duration: 0.4, stagger: 0.1 }, A(246.7));
+  tl.fromTo('#rag-faixa', { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.6 }, A(252.1));
+  [0, 1, 2].forEach((k) => som('check', A(258.0) + k * 0.4));
+  sai(['#t-rag', '#linha-rag', '.estacao', '.dado', '#rag-faixa'], A(262.7));
+  entra('#t-fila', A(263.0));
+  ['#mo1', '#mo2', '#mo3', '#mo4'].forEach((s, i) => entra(s, A(263.3) + i * 0.2));
+  tl.fromTo('#es1', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 }, A(264.6)).to('#mo1', { opacity: 0.45, duration: 0.4 }, A(265.3))
+    .fromTo('#es2', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 }, A(266.6)).to('#mo2', { borderColor: '#5fe39a', duration: 0.4 }, A(266.6));
+  som('check', A(266.6));
+  sai(['#t-fila', '.modelo'], A(269.0));
+  tl.fromTo('#placar', { opacity: 0, scale: 0.9, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.9 }, A(269.3));
+  ['#cr1', '#cr2', '#cr3', '#cr4'].forEach((s, i) => { entra(s, A(273.0) + i * 0.35); som('check', A(273.0) + i * 0.35); });
+
+  // ===== 8 · Processamento =====
+  const t8 = A(277.3);
+  camera('#c7', '#c8', t8); secao(6, t8); tl.to('#trilho', { opacity: 1, duration: 0.4 }, t8);
+  entra('#t-corrida', A(277.6)); entra('#pista1', A(280.0)); entra('#pista2', A(280.3));
+  const t0 = A(282.4);
+  document.querySelectorAll('#tr1 .bloco').forEach((b, k) => tl.to(b, { width: '19.4%', backgroundColor: '#030c2c', duration: 0.5, ease: 'none' }, t0 + k * 0.5));
+  document.querySelectorAll('#tr2 .bloco').forEach((b) => tl.to(b, { width: '43%', backgroundColor: '#e8b20f', duration: 1.1, ease: 'none' }, A(285.1)));
+  tl.fromTo('#tp1', { opacity: 0 }, { opacity: 1, duration: 0.4 }, t0 + 2.5).fromTo('#tp2', { opacity: 0 }, { opacity: 1, duration: 0.4 }, A(285.1) + 1.2)
+    .fromTo('#rapido', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, A(297.2));
+  sai(['#t-corrida', '.pista', '#rapido'], A(302.5));
+  entra('#t-otimiza', A(302.8));
+  tl.fromTo('#grade-trechos i', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.004 }, A(305.1))
+    .to('#grade-trechos i:not(.escolhido)', { opacity: 0.12, duration: 0.6 }, A(307.5))
+    .to('#grade-trechos i.escolhido', { scale: 1.35, duration: 0.4 }, A(307.7))
+    .fromTo('#ia-caixa', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.7 }, A(308.9));
+  sai(['#t-otimiza', '#grade-trechos', '#ia-caixa'], A(313.0));
+  entra('#t-cuda', A(313.6));
+  tl.fromTo('#gpu', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.7 }, A(316.4)).to('#ventoinha', { rotation: 1440, duration: 4.5, ease: 'power1.in' }, A(316.6))
+    .to('#gpu', { opacity: 0, scale: 0.8, filter: 'blur(10px)', duration: 0.5 }, A(320.6));
+  tl.fromTo('#cuda1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7 }, A(321.0));
+  [['#cp1', 321.2], ['#cp2', 323.9], ['#cp3', 327.0]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, A(t)));
+  tl.fromTo('#cuda2', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7 }, A(329.4));
+  [['#cp4', 329.6], ['#cp5', 333.3], ['#cp6', 335.2]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, A(t)));
+
+  // ===== 9 · Resultados =====
+  const t9 = A(353.2);
+  camera('#c8', '#c9', t9); secao(7, t9);
+  entra('#t-sprints', A(353.4));
+  tl.to('#linha-sprints i', { width: 1600, duration: 5, ease: 'power1.inOut' }, A(353.8));
+  document.querySelectorAll('.sprint').forEach((el, i) => tl.fromTo(el, { opacity: 0, y: i % 2 ? -14 : 14 }, { opacity: 1, y: 0, duration: 0.45 }, A(353.8) + i * 0.45));
+  sai(['#t-sprints', '#linha-sprints', '.sprint'], A(360.0));
+  entra('#t-numeros', A(360.4));
+  document.querySelectorAll('.numero-res').forEach((el, i) => {
+    const t = A(364.5) + i * 0.45; entra(el, t);
+    const v = el.querySelector('.valor'), alvo = Number(v.dataset.alvo);
+    if (alvo) { const o = { v: 0 }; tl.to(o, { v: alvo, duration: 1.3, ease: 'power2.out', onUpdate: () => { v.textContent = Math.round(o.v); } }, t); }
+  });
+  sai(['#t-numeros', '.numero-res'], A(370.3));
+  tl.fromTo('#comparacao', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8 }, A(370.6)).to('#comparacao tr', { opacity: 1, duration: 0.4, stagger: 0.4 }, A(371.0));
+
+  // ===== 10 · Encerramento =====
+  const t10 = A(379.0) - 0.6;
+  camera('#c9', '#c10', t10); tl.to('#trilho', { opacity: 0, duration: 0.4 }, t10);
+  som('ding', A(379.6));
+  tl.fromTo('#notif-oraculo', { opacity: 0, y: -24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.7)' }, A(379.6))
+    .to('#mao10', { x: -520, scale: 0.8, opacity: 0, duration: 0.8, ease: 'power2.in' }, A(381.0))
+    .fromTo('#bp2', { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.8, ease: 'back.out(1.3)' }, A(381.2))
+    .fromTo('#bg2', { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.8, ease: 'back.out(1.3)' }, A(381.4))
+    .to('#mp10', { opacity: 1, duration: 0.4 }, A(381.6))
+    .fromTo('#qr-boneco', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, A(383.3))
+    .fromTo('#bp2 .braco', { rotation: 0 }, { rotation: 16, svgOrigin: '250 330', duration: 0.3, yoyo: true, repeat: 5 }, A(386.7))
+    .fromTo('#bg2 .braco', { rotation: 0 }, { rotation: 16, svgOrigin: '250 330', duration: 0.3, yoyo: true, repeat: 5 }, A(386.7));
+  entra('#obrigado', A(386.8));
+  piscar('#bp2', A(381.2), A(388)); piscar('#bg2', A(381.6), A(388));
+  const tFim = A(387.6) + 1.2;
+  tl.to('#mp10', { opacity: 0, duration: 0.3 }, tFim).to('#c-final', { opacity: 1, duration: 0.8 }, tFim)
+    .set(['#c10', '#legenda'], { opacity: 0 }, tFim + 0.85)
+    .fromTo('#c-final .logo', { opacity: 0, scale: 0.92, filter: 'blur(18px)', xPercent: -50, yPercent: -50 }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.2 }, tFim + 0.3)
+    .fromTo('#creditos', de, para, tFim + 1.3).fromTo('#qr', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)' }, tFim + 1.8)
+    .fromTo('#qr-legenda', de, para, tFim + 2.1).to(['#c-final .logo', '#creditos', '#qr', '#qr-legenda'], { opacity: 0, duration: 1.0 }, DURACAO - 1.1);
+  tl.set({}, {}, DURACAO);
+
+  // ---------- Execução ----------
+  window.irPara = (t) => { tl.seek(t, false); atualizarTextos(t); };
+  tl.eventCallback('onUpdate', () => atualizarTextos(tl.time()));
+  window.duracao = DURACAO;
+  const render = new URLSearchParams(location.search).has('render');
+  function ajustar() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $('#palco').style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; }
+  Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => {
+    window.pronto = true;
+    if (!render) { ajustar(); addEventListener('resize', ajustar); tl.play(0); }
+  });
+</script>
+</body>
+</html>

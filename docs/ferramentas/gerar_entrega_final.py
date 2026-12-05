@@ -36,7 +36,7 @@ def montar_html(pasta):
   <div class="curso">Ciência da Computação 8NA</div>
   <h1 class="titulo">Oráculo dos Direitos<br>Trabalhistas</h1>
   <div class="subtitulo">{titulo}</div>
-  <table class="creditos"><tr><td>Apresentado para</td><td>Pryscilla de Barros Gonçalves</td></tr>
+  <table class="creditos"><tr><td>Apresentado para</td><td>Pryscilla de Barros Gonçalves e Antenor Parnaíba</td></tr>
   <tr><td>Preparado pela equipe</td><td>Kaleido Void Studios: Pedro Henrique Tenório Leal e Gerson Martinho Mesquita Neto</td></tr></table>
 </section>
 <section><h1 class="capitulo">{titulo}</h1>{corpo}</section>

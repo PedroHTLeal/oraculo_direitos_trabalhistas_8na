@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oráculo · Vídeo vertical (prévia)</title>
+<!--
+  Prévia do vídeo vertical (Instagram, 1080×1920, cerca de 42 s): anúncio de produto, com trechos da narração do Pedro.
+  Renderizada por docs/ferramentas/renderizar_video.py (lê window.TAMANHO para o formato vertical).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+  #palco { width: 1080px; height: 1920px; }
+  #m1 { left: -500px; top: -300px; } #m2 { left: 300px; top: -500px; } #m3 { left: 200px; top: 1000px; } #m4 { left: -600px; top: 900px; }
+  #legenda { bottom: 230px; max-width: 940px; white-space: normal; font-size: 40px; padding: 16px 30px; border-radius: 20px; }
+  .kin { position: absolute; left: 60px; right: 60px; text-align: center; font-size: 120px; font-weight: 800; letter-spacing: -.05em; line-height: 1; opacity: 0; }
+  .kin.media { font-size: 84px; }
+
+  /* Celular com a mensagem */
+  #c1 { background: #05060a; }
+  .aparelho { position: absolute; width: 640px; height: 1300px; border-radius: 88px; background: #0b0f1e; padding: 22px; box-shadow: 0 60px 120px rgba(0,0,0,.45); }
+  .tela-cel { position: relative; width: 596px; height: 1256px; border-radius: 68px; overflow: hidden; background: linear-gradient(160deg, #1b2340 0%, #0b0f1e 70%); color: #fff; }
+  .hora { position: absolute; top: 190px; left: 0; right: 0; text-align: center; font-size: 140px; font-weight: 600; letter-spacing: -.02em; }
+  .data { position: absolute; top: 350px; left: 0; right: 0; text-align: center; font-size: 30px; opacity: .8; }
+  .notificacao { position: absolute; left: 26px; right: 26px; top: 480px; padding: 26px 28px; border-radius: 40px; background: rgba(255,255,255,.17); font-size: 32px; line-height: 1.3; }
+  .notificacao .app { display: flex; justify-content: space-between; font-size: 22px; opacity: .75; margin-bottom: 8px; }
+  .notificacao b { display: block; font-size: 32px; margin-bottom: 4px; }
+
+  .pilula { position: absolute; padding: 18px 32px; border-radius: 999px; background: #fff; font-size: 38px; font-weight: 700; white-space: nowrap; box-shadow: 0 14px 40px rgba(3,12,44,.12); }
+
+  /* Vinheta */
+  #c3 { background: radial-gradient(circle at 50% 70%, #1a2f86 0%, #061243 45%, #030c2c 80%); }
+  .logo-v { position: absolute; left: 0; right: 0; top: 700px; text-align: center; color: #fff; }
+  .logo-v svg { width: 240px; height: 240px; }
+  .logo-v .nome { display: block; font-size: 170px; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: 30px; }
+  .logo-v .complemento { display: block; font-size: 46px; font-weight: 700; letter-spacing: .2em; margin-top: 24px; color: rgba(255,255,255,.85); }
+
+  /* Produto */
+  #cel { left: 220px; top: 470px; }
+  #cel .tela-cel { background: #030c2c; }
+  .tela-cel img { position: absolute; }
+  .balao { position: absolute; left: 90px; right: 90px; top: 250px; padding: 26px 32px; border-radius: 34px 34px 8px 34px; background: var(--marinho); color: #fff; font-size: 40px; font-weight: 600;
+    line-height: 1.25; text-align: right; box-shadow: 0 20px 50px rgba(3,12,44,.3); opacity: 0; z-index: 5; }
+  .selo { position: absolute; padding: 18px 32px; border-radius: 999px; font-size: 38px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 6; box-shadow: 0 16px 40px rgba(3,12,44,.2); }
+  .selo.ouro { background: var(--ouro); color: var(--marinho); }
+  .selo.verde { background: #1f8a4c; color: #fff; }
+  #anel-fonte { position: absolute; border: 4px solid var(--ouro); border-radius: 16px; box-shadow: 0 0 0 10px rgba(232,178,15,.25); opacity: 0; }
+
+  /* Diferenciais */
+  .dif { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -.05em; line-height: 1; opacity: 0; }
+  .dif small { display: block; font-size: 44px; font-weight: 600; letter-spacing: -.01em; color: var(--suave); margin-top: 26px; }
+
+  /* QR e final */
+  #qr { position: absolute; left: 290px; top: 620px; width: 500px; height: 500px; padding: 30px; border-radius: 44px; background: #fff; box-shadow: 0 30px 80px rgba(3,12,44,.25); opacity: 0; }
+  #qr img { width: 100%; height: 100%; }
+  #c8 { background: radial-gradient(circle at 50% 30%, #1a2f86 0%, #061243 45%, #030c2c 80%); }
+  .final-txt { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="camada" id="fundo"><div class="mancha" id="m1"></div><div class="mancha" id="m2"></div><div class="mancha" id="m3"></div><div class="mancha" id="m4"></div></div>
+
+  <!-- 1 · A mensagem -->
+  <div class="cena" id="c1" style="opacity:1">
+    <div class="aparelho" id="cel-maria" style="left:220px;top:420px;opacity:0"><div class="tela-cel">
+      <div class="hora">07:40</div><div class="data">quinta-feira, 3 de dezembro</div>
+      <div class="notificacao" id="notif" style="opacity:0"><div class="app"><span>MENSAGENS</span><span>agora</span></div><b>Supervisor</b>Maria, a partir de amanhã você não precisa mais vir.</div>
+    </div></div>
+    <div class="kin" id="k-demitida" style="top:170px;color:#fff;font-size:96px">Fui demitida.</div>
+    <div class="kin" id="k-agora" style="top:290px;color:#ffd34d">E agora?</div>
+  </div>
+
+  <!-- 2 · O problema -->
+  <div class="cena" id="c2">
+    <div id="nuvem"></div>
+    <div class="kin media" id="k-nao" style="top:720px">Não é falta<br>de direito.</div>
+    <div class="kin" id="k-entender" style="top:980px;color:var(--ouro-texto)">É entender.</div>
+  </div>
+
+  <!-- 3 · Vinheta -->
+  <div class="cena" id="c3">
+    <div class="logo-v" id="logo-v">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#030c2c" stroke-width="2.5"/></svg>
+      <span class="nome">Oráculo</span><span class="complemento">DIREITOS TRABALHISTAS</span>
+    </div>
+  </div>
+
+  <!-- 4 e 5 · O produto -->
+  <div class="cena" id="c4">
+    <div class="kin media" id="k-pergunte" style="top:110px;font-size:76px">Pergunte <em>do seu jeito.</em></div>
+    <div class="kin media" id="k-fonte" style="top:110px;font-size:76px">Sempre <em>com a fonte.</em></div>
+    <div class="kin media" id="k-avisa" style="top:110px;font-size:76px">Não sabe? <em>Avisa.</em></div>
+    <div class="aparelho" id="cel"><div class="tela-cel" id="tela">
+      <img id="v-home" src="../../evidencias/33-celular-consulta.png" alt="" style="left:0;top:0;width:596px">
+      <img id="v-resp" src="../gravacoes/demo/resposta-maria.png" alt="" style="opacity:0;left:-858px;top:40px;width:1598px">
+      <img id="v-aviso" src="../gravacoes/demo/resposta-fora.png" alt="" style="opacity:0;left:-858px;top:40px;width:1598px">
+      <div id="anel-fonte" style="left:8px;top:616px;width:580px;height:190px"></div>
+    </div></div>
+    <div class="balao" id="bal1">O patrão me mandou embora sem justa causa. O que eu recebo?</div>
+    <div class="balao" id="bal2">Qual é a capital da França?</div>
+    <div class="selo ouro" id="selo-fonte" style="left:540px;top:1330px">Fonte oficial: TRT4 ✓</div>
+    <div class="selo verde" id="selo-inventa" style="left:540px;top:1330px">Não inventa. Avisa. ✓</div>
+  </div>
+
+  <!-- 6 · Diferenciais -->
+  <div class="cena" id="c6">
+    <div class="dif" id="df1">Grátis.<small>sem pagar nada</small></div>
+    <div class="dif" id="df2">Sem<br>cadastro.<small>é só perguntar</small></div>
+    <div class="dif" id="df3">Com <em>fonte</em><br><em>oficial.</em><small>Cartilha do TRT4</small></div>
+    <div class="dif" id="df4" style="font-size:104px">Sites e vídeos<br>no seu <em>e-mail.</em><small>em "Quer saber mais?"</small></div>
+    <div class="dif" id="df5">No seu<br><em>celular.</em><small>a qualquer hora</small></div>
+  </div>
+
+  <!-- 7 · QR -->
+  <div class="cena" id="c7">
+    <div class="kin media" id="k-voce" style="top:260px">Você também<br><em>pode saber.</em></div>
+    <div id="qr"><img src="qrcode-site.svg" alt=""></div>
+    <div class="kin" id="k-url" style="top:1200px;font-size:40px;font-weight:700;letter-spacing:0;color:var(--marinho)">oraculo-direitos-trabalhistas-8na.vercel.app</div>
+  </div>
+
+  <!-- 8 · Final -->
+  <div class="cena" id="c8">
+    <div class="logo-v" style="top:520px">
+      <svg viewBox="0 0 40 40" style="width:180px;height:180px"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#030c2c" stroke-width="2.5"/></svg>
+      <span class="nome" style="font-size:130px">Oráculo</span><span class="complemento" style="font-size:36px">DIREITOS TRABALHISTAS</span>
+    </div>
+    <div class="final-txt" id="f1" style="top:1060px;font-size:38px;font-style:italic;color:rgba(255,255,255,.85)">“Seus direitos no trabalho,<br>explicados em linguagem simples.”</div>
+    <div class="final-txt" id="f2" style="top:1260px;font-size:32px;color:rgba(255,255,255,.75)"><b style="color:#fff">Kaleido Void Studios</b><br>Ciência da Computação · 8NA</div>
+    <div class="final-txt" id="f3" style="top:1420px;font-size:36px;font-weight:700;color:#ffd34d">@pryscillabgoncalves &nbsp; @antenorparnaiba</div>
+  </div>
+
+  <div id="legenda"></div>
+  <div id="grao"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="edicao-vertical.js"></script>
+<script>
+  window.TAMANHO = [1080, 1920];
+  const A = window.noVideo, DURACAO = window.DURACAO_EDITADA;
+  const $ = (s) => document.querySelector(s);
+  window.SONS = [];
+  const som = (tipo, t) => window.SONS.push([tipo, Math.round(t * 1000) / 1000]);
+
+  const JARGOES = ['aviso prévio indenizado', 'verbas rescisórias', 'multa do FGTS', 'justa causa', 'banco de horas', '13º proporcional', 'homologação', 'seguro-desemprego'];
+  const DESTINOS = [[90, 260], [520, 380], [60, 520], [560, 1300], [80, 1440], [520, 1580], [140, 1720], [600, 160]];
+  $('#nuvem').innerHTML = JARGOES.map((j) => `<div class="pilula jargao" style="left:360px;top:900px;opacity:0">${j}</div>`).join('');
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const de = { opacity: 0, y: 40, filter: 'blur(16px)' }, para = { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7 };
+  const entra = (sel, t, extra = {}) => tl.fromTo(sel, de, { ...para, ...extra }, t);
+  const pancada = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.5, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'power3.out' }, t);
+  function camera(saiSel, entraSel, t) {
+    som('whoosh', t - 0.15);
+    if (saiSel) tl.to(saiSel, { scale: 1.25, opacity: 0, filter: 'blur(18px)', duration: 0.5, ease: 'power2.in' }, t - 0.3);
+    if (entraSel) tl.fromTo(entraSel, { scale: 0.8, opacity: 0, filter: 'blur(18px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.7 }, t);
+  }
+  const TEXTOS = {};
+  function texto(sel, t, valor) { (TEXTOS[sel] ||= []).push([t, valor]); }
+  function atualizarTextos(t) {
+    for (const [sel, lista] of Object.entries(TEXTOS)) {
+      let atual = ''; for (const [ini, valor] of lista) if (ini <= t) atual = valor;
+      const el = $(sel); if (el.textContent !== atual) el.textContent = atual;
+    }
+  }
+  ['#m1', '#m2', '#m3', '#m4'].forEach((m, i) => tl.to(m, { x: [200, -260, -200, 260][i], y: [260, 200, -260, -200][i], duration: DURACAO, ease: 'sine.inOut' }, 0));
+  window.LEGENDAS.forEach(([a, b, frase]) => {
+    const ini = A(a), fim = A(b);
+    texto('#legenda', ini - 0.01, frase);
+    tl.fromTo('#legenda', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, ini).to('#legenda', { opacity: 0, duration: 0.15 }, Math.max(ini + 0.4, fim - 0.05));
+  });
+
+  // 1 · A mensagem (gancho nos primeiros segundos)
+  tl.fromTo('#cel-maria', { opacity: 0, y: 120, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.6 }, 0);
+  som('vibra', 0.15); som('ding', 0.55);
+  tl.to('#cel-maria', { x: 8, duration: 0.05, repeat: 7, yoyo: true, ease: 'none' }, 0.15)
+    .fromTo('#notif', { opacity: 0, y: -40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, 0.55)
+    .to('#cel-maria', { scale: 1.08, y: 80, duration: 6, ease: 'sine.inOut' }, 0.6);
+  pancada('#k-demitida', 1.4); pancada('#k-agora', A(8.0));
+  som('pop', 1.4); som('pop', A(8.0));
+
+  // 2 · O problema
+  const t2 = A(33.3) - 0.2;
+  camera('#c1', '#c2', t2);
+  document.querySelectorAll('.jargao').forEach((el, i) => {
+    const t = t2 + 0.1 + i * 0.22;
+    tl.fromTo(el, { opacity: 0, x: 0, y: 0, scale: 0.3 }, { opacity: 1, x: DESTINOS[i][0] - 360, y: DESTINOS[i][1] - 900, scale: 1, rotation: (i % 2 ? 4 : -4), duration: 0.7 }, t)
+      .to(el, { y: `+=${(i % 3 - 1) * 30}`, duration: 3.5, ease: 'sine.inOut' }, t + 0.7);
+    som('pop', t);
+  });
+  pancada('#k-nao', A(33.6)); pancada('#k-entender', A(35.7)); som('carimbo', A(35.8));
+
+  // 3 · Vinheta
+  const t3 = A(37.7) + 0.2;
+  camera('#c2', '#c3', t3);
+  tl.fromTo('#logo-v', { opacity: 0, scale: 0.85, filter: 'blur(20px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.9 }, t3 + 0.2)
+    .to('#logo-v', { scale: 1.06, duration: 2, ease: 'none' }, t3 + 1.1);
+
+  // 4 · Pergunte do seu jeito → resposta com fonte
+  const t4 = A(83.3) - 0.1;
+  camera('#c3', '#c4', t4);
+  pancada('#k-pergunte', A(83.4));
+  tl.fromTo('#bal1', { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, A(83.6));
+  som('pop', A(83.6));
+  tl.to('#v-resp', { opacity: 1, duration: 0.5 }, A(85.6)).set('#v-home', { opacity: 0 }, A(86.1))
+    .to('#bal1', { opacity: 0, y: -20, duration: 0.4 }, A(87.5))
+    .to('#anel-fonte', { opacity: 1, duration: 0.3 }, A(88.0))
+    .fromTo("#selo-fonte", { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, xPercent: -50, duration: 0.4, ease: 'back.out(1.8)' }, A(88.2));
+  som('check', A(88.2));
+  tl.to('#cel', { scale: 1.05, duration: 5, ease: 'sine.inOut' }, A(85.6));
+  // 5 · Mostra de onde veio → não inventa
+  tl.to('#k-pergunte', { opacity: 0, duration: 0.25 }, A(93.7));
+  pancada('#k-fonte', A(94.0));
+  tl.to('#k-fonte', { opacity: 0, duration: 0.25 }, A(95.9));
+  pancada('#k-avisa', A(96.2));
+  tl.to(['#selo-fonte', '#anel-fonte'], { opacity: 0, duration: 0.3 }, A(95.9))
+    .fromTo('#bal2', { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, A(96.1))
+    .to('#v-aviso', { opacity: 1, duration: 0.4 }, A(97.2))
+    .to('#bal2', { opacity: 0, duration: 0.3 }, A(97.9))
+    .fromTo("#selo-inventa", { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, xPercent: -50, duration: 0.4, ease: 'back.out(1.8)' }, A(98.2));
+  som('pop', A(96.1)); som('check', A(98.2));
+
+  // 6 · Diferenciais, no ritmo da música
+  const t6 = A(99.5) + 0.3;
+  camera('#c4', '#c6', t6);
+  ['#df1', '#df2', '#df3', '#df4', '#df5'].forEach((s, i) => {
+    const t = t6 + 0.2 + i * 1.12;
+    pancada(s, t); som('pop', t);
+    if (i < 4) tl.to(s, { opacity: 0, scale: 0.9, filter: 'blur(12px)', duration: 0.2, ease: 'power2.in' }, t + 0.92);
+  });
+
+  // 7 · QR Code
+  const t7 = A(381.95) - 0.25;
+  camera('#c6', '#c7', t7);
+  pancada('#k-voce', A(382.0));
+  tl.fromTo('#qr', { opacity: 0, scale: 0.7, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(1.6)' }, A(383.3));
+  entra('#k-url', A(384.2));
+  som('check', A(383.3));
+
+  // 8 · Final
+  const t8 = A(385.6) + 0.2;
+  camera('#c7', '#c8', t8);
+  entra('#f1', t8 + 0.6); entra('#f2', t8 + 1.3); entra('#f3', t8 + 1.9);
+  tl.to('#c8', { opacity: 0, duration: 0.8 }, DURACAO - 0.8);
+  tl.set({}, {}, DURACAO);
+
+  window.irPara = (t) => { tl.seek(t, false); atualizarTextos(t); };
+  tl.eventCallback('onUpdate', () => atualizarTextos(tl.time()));
+  window.duracao = DURACAO;
+  const render = new URLSearchParams(location.search).has('render');
+  function ajustar() { const k = Math.min(innerWidth / 1080, innerHeight / 1920); $('#palco').style.transform = `translate(${(innerWidth - 1080 * k) / 2}px, ${(innerHeight - 1920 * k) / 2}px) scale(${k})`; }
+  Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => {
+    window.pronto = true;
+    if (!render) { ajustar(); addEventListener('resize', ajustar); tl.play(0); }
+  });
+</script>
+</body>
+</html>

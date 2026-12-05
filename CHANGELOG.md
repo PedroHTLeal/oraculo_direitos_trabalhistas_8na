@@ -4,6 +4,23 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Vídeos de apresentação e link do YouTube na entrega
+
+**Data:** 05/12/2026 · **Branch:** `main`
+
+**Objetivo:** produzir os dois vídeos pedidos na Entrega Final e colocar o link do YouTube na documentação.
+
+**O que foi feito:**
+- Vídeo horizontal (6 min 12 s), publicado em https://youtu.be/K-E71Mf6IAs: apresentação da equipe com os vídeos do Pedro e do Gerson, problema, solução, demonstração gravada no sistema publicado, arquitetura em camadas, raio-X da IA com os dados reais da pergunta, processamento e CUDA/OpenCL, resultados e diferenciais.
+- Vídeo vertical para o Instagram (52 s), no estilo de anúncio de produto.
+- Ferramentas novas em `docs/ferramentas/`: `gravar_demo.py` (grava o sistema publicado quadro a quadro, com cursor e marcas de tempo), `montar_audio.py` (corta, limpa e mistura a narração com a trilha e os efeitos sonoros) e `renderizar_video.py` (gera o MP4 a partir das animações em `docs/apresentacao/video/`).
+- Roteiro da narração dividido entre Pedro e Gerson (`docs/apresentacao/roteiro-narracao.md`).
+- Documento de entrega, README e índice da documentação com o link do YouTube e a contagem atual de 113 testes; PDFs gerados de novo.
+
+**Como agrega:** cumpre a apresentação final (20% da nota) com demonstração real do sistema, e deixa a produção dos vídeos reproduzível.
+
+---
+
 ## Busca diferencia "sem justa causa" de "por justa causa"
 
 **Data:** 03/12/2026 · **Branch:** `main`

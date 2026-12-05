@@ -1,0 +1,116 @@
+// Edição da narração de teste do Pedro (02/12): trechos do áudio original, em segundos, na ordem do vídeo.
+// ["s", n] = n segundos sem fala (cenas só com imagem e música). Lido pela página e pelo montar_audio.py.
+window.EDICAO = [
+  ['s', 7.0],
+  [6.4, 11.3],
+  ['s', 4.6],
+  [11.5, 112.6],
+  ['s', 0.6],
+  [112.9, 114.5],
+  ['s', 6.5],
+  [115.9, 121.7],
+  ['s', 0.8],
+  [124.0, 126.4],
+  ['s', 4.5],
+  [126.5, 138.7],
+  ['s', 1.0],
+  [139.3, 144.2],
+  ['s', 1.0],
+  [146.3, 169.7],
+  ['s', 1.2],
+  [170.5, 206.9],
+  [211.6, 235.2],
+  ['s', 1.0],
+  [238.5, 255.3],
+  ['s', 0.6],
+  [255.5, 269.4],
+  ['s', 0.6],
+  [269.6, 274.65],
+  ['s', 9.0],
+];
+
+// Legendas: [início, fim] no áudio original e o texto revisado.
+window.LEGENDAS = [
+  [6.7, 10.8, 'Todo dia, alguém recebe uma mensagem assim e não sabe quais são os próprios direitos.'],
+  [11.7, 14.2, 'Olá! Eu sou o Pedro… e eu sou o Gerson.'],
+  [14.7, 18.4, 'Somos a Kaleido Void Studios, da turma 8NA de Ciência da Computação.'],
+  [19.0, 20.9, 'Este é o Oráculo dos Direitos Trabalhistas,'],
+  [21.2, 24.7, 'o nosso projeto integrador de Fábrica de Software e Tópicos Avançados.'],
+  [25.9, 30.0, 'Aviso prévio indenizado, verbas rescisórias, multa do FGTS…'],
+  [30.6, 34.0, 'Os direitos existem, mas a linguagem afasta quem mais precisa deles.'],
+  [34.9, 37.8, 'Pensamos principalmente em quem tem menos acesso:'],
+  [38.4, 42.8, 'trabalhadores informais, de aplicativo, domésticos, jovens e estagiários.'],
+  [43.6, 47.5, 'E buscar na internet ou perguntar a um assistente genérico tem outro risco:'],
+  [47.9, 51.3, 'uma resposta convincente, mas sem fonte, que pode estar errada.'],
+  [52.2, 55.4, 'O Oráculo responde dúvidas trabalhistas em linguagem simples,'],
+  [55.7, 61.1, 'usando só a Cartilha de Direitos e Obrigações no Trabalho do TRT4, sempre mostrando a fonte.'],
+  [61.8, 65.2, 'E, se a cartilha não trata do assunto, ele avisa em vez de inventar.'],
+  [65.7, 69.9, 'São três módulos: a consulta, aberta a qualquer pessoa;'],
+  [70.4, 72.5, 'o acompanhamento de temas, com novidades por e-mail;'],
+  [72.5, 75.2, 'e o painel em que a equipe mantém tudo atualizado.'],
+  [76.0, 79.5, 'Por dentro: o frontend é em React, com Vite.'],
+  [79.5, 82.1, 'A pergunta vai para a nossa API em Python,'],
+  [82.4, 86.5, 'com FastAPI, que busca os trechos no PostgreSQL do Supabase'],
+  [86.5, 88.6, 'e só então chama a IA do Google Gemini.'],
+  [89.2, 90.4, 'Os e-mails saem pelo Gmail.'],
+  [92.0, 96.2, 'Escolhemos serviços com plano gratuito, para o projeto poder ficar no ar sem custo.'],
+  [96.8, 100.7, 'São 14 tabelas, com senhas protegidas, controle de acesso por perfil'],
+  [100.7, 105.3, 'e consentimento pela LGPD antes de qualquer e-mail ser guardado.'],
+  [106.2, 109.6, 'A cada envio ao GitHub, 111 testes rodam sozinhos,'],
+  [109.6, 112.0, 'e a nova versão é publicada automaticamente.'],
+  [113.1, 114.4, 'Vamos fazer a pergunta da Maria.'],
+  [116.2, 117.6, 'A resposta vem em linguagem simples,'],
+  [118.0, 121.4, 'com o trecho da cartilha usado e o link para a página oficial do TRT4.'],
+  [124.3, 126.2, 'E se a pergunta não tem nada a ver com a cartilha?'],
+  [126.6, 128.1, 'Ele não inventa: avisa.'],
+  [129.1, 134.7, 'Quem quiser se aprofundar recebe por e-mail a resposta,'],
+  [134.7, 138.1, 'sites e vídeos sobre o assunto, sempre com autorização.'],
+  [139.7, 143.7, 'Com uma conta, a pessoa escolhe os temas que quer acompanhar e recebe as novidades.'],
+  [146.6, 150.5, 'No painel, a equipe vê o uso real e as perguntas que a cartilha não cobre,'],
+  [150.5, 152.5, 'e pode incluir esse conteúdo na base.'],
+  [153.3, 157.7, 'A equipe cuida dos trechos, dos sinônimos da busca, dos vídeos do e-mail,'],
+  [158.3, 161.6, 'publica novidades e acompanha tudo em relatórios e no histórico.'],
+  [162.3, 164.3, 'E cada perfil só acessa o que pode.'],
+  [164.3, 166.6, 'Tudo funciona no celular,'],
+  [166.6, 169.4, 'e a API está documentada, com as 38 rotas.'],
+  [170.8, 172.8, 'Agora, o coração do projeto.'],
+  [173.5, 175.7, 'O que aconteceu por dentro quando a Maria perguntou?'],
+  [176.4, 179.8, 'Primeiro, traduzimos a linguagem do dia a dia para os termos da cartilha.'],
+  [180.4, 183.3, 'A busca encontra até 60 trechos candidatos,'],
+  [184.2, 188.2, 'e reordenamos por relevância, dando mais peso para as palavras raras.'],
+  [188.7, 190.2, 'Só os 6 melhores vão para a IA.'],
+  [190.2, 193.7, 'A IA escreve a resposta usando apenas esses trechos.'],
+  [194.2, 196.8, 'Isso é RAG: geração aumentada por recuperação.'],
+  [197.5, 201.7, 'E, antes de mostrar, o sistema confere se cada fonte citada realmente veio da busca.'],
+  [202.6, 206.5, 'Se o modelo principal estiver sobrecarregado, uma fila de modelos reserva assume.'],
+  [211.9, 216.6, 'Avaliamos com 15 perguntas de referência, e as 15 foram aprovadas em todos os critérios.'],
+  [217.4, 219.9, 'No processamento, usamos threads em Python:'],
+  [220.3, 225.7, 'as consultas do dashboard rodam em paralelo, 2,3 vezes mais rápido,'],
+  [226.2, 228.4, 'e os e-mails das novidades saem ao mesmo tempo.'],
+  [229.4, 231.3, 'A grande otimização é o próprio RAG:'],
+  [231.8, 234.6, 'em vez da cartilha inteira, a IA recebe só 6 trechos.'],
+  [238.5, 242.3, 'CUDA e OpenCL servem para acelerar cálculos em GPU.'],
+  [242.3, 245.3, 'No Oráculo, a IA roda na nuvem do Google,'],
+  [245.6, 248.1, 'e o nosso gargalo é a espera da rede, não o cálculo.'],
+  [248.3, 249.9, 'Por isso, threads foram a escolha certa.'],
+  [250.5, 254.9, 'Se no futuro rodarmos um modelo próprio de busca semântica, aí sim a GPU faria diferença.'],
+  [255.6, 260.8, 'Foram 11 Sprints, cada uma documentada, com versões publicadas e revisão de código.'],
+  [261.4, 264.6, 'O resultado: um sistema no ar, testado e documentado.'],
+  [265.2, 268.8, 'E o nosso diferencial: linguagem simples com a segurança de uma fonte oficial.'],
+  [269.9, 273.4, 'Agora a Maria sabe os direitos dela, e qualquer pessoa também pode saber.'],
+  [273.9, 274.6, 'Obrigado!'],
+];
+
+// Converte um instante do áudio original para o instante no vídeo editado
+window.noVideo = function (original) {
+  let saida = 0;
+  for (const parte of window.EDICAO) {
+    if (parte[0] === 's') { saida += parte[1]; continue; }
+    const [a, b] = parte;
+    if (original < a) return saida;
+    if (original <= b) return saida + (original - a);
+    saida += b - a;
+  }
+  return saida;
+};
+window.DURACAO_EDITADA = window.EDICAO.reduce((t, p) => t + (p[0] === 's' ? p[1] : p[1] - p[0]), 0);
