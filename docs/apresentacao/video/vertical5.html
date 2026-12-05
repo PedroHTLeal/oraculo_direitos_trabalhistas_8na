@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oráculo · Vídeo vertical (versão 5)</title>
+<!--
+  Vídeo vertical (Instagram, 1080×1920, 54,8 s), narrado do começo ao fim: a mensagem da Maria, o Oráculo,
+  vocês dois, a pergunta no sistema publicado, as camadas do sistema, os diferenciais e o QR Code.
+  Renderizado por docs/ferramentas/renderizar_video.py.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+  #palco { width: 1080px; height: 1920px; }
+  #m1 { left: -500px; top: -300px; } #m2 { left: 300px; top: -500px; } #m3 { left: 200px; top: 1000px; } #m4 { left: -600px; top: 900px; }
+  #legenda { bottom: 200px; width: max-content; max-width: 960px; font-size: 42px; padding: 16px 30px; border-radius: 22px; }
+  .kin { position: absolute; left: 60px; right: 60px; text-align: center; font-size: 110px; font-weight: 800; letter-spacing: -.05em; line-height: 1; opacity: 0; }
+  .kin.media { font-size: 78px; }
+
+  .mesa { position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 45% at 50% 45%, rgba(255,214,150,.30) 0%, rgba(255,214,150,0) 70%),
+      repeating-linear-gradient(94deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 42px), linear-gradient(180deg, #4a3527 0%, #2c1f16 55%, #18110c 100%); }
+  .palco3d { position: absolute; inset: 0; perspective: 2200px; }
+  .aparelho { position: absolute; width: 640px; height: 1300px; border-radius: 88px; background: #0b0f1e; padding: 22px; box-shadow: 0 60px 120px rgba(0,0,0,.45); }
+  .tela-cel { position: relative; width: 596px; height: 1256px; border-radius: 68px; overflow: hidden; background: linear-gradient(160deg, #1b2340 0%, #0b0f1e 70%); color: #fff; }
+  .hora { position: absolute; top: 190px; left: 0; right: 0; text-align: center; font-size: 140px; font-weight: 600; letter-spacing: -.02em; }
+  .data { position: absolute; top: 350px; left: 0; right: 0; text-align: center; font-size: 30px; opacity: .8; }
+  .notificacao { position: absolute; left: 26px; right: 26px; top: 480px; padding: 26px 28px; border-radius: 40px; background: rgba(255,255,255,.17); font-size: 32px; line-height: 1.3; }
+  .notificacao .app { display: flex; justify-content: space-between; font-size: 22px; opacity: .75; margin-bottom: 8px; }
+  .notificacao b { display: block; font-size: 32px; margin-bottom: 4px; }
+
+  #c2 { background: radial-gradient(circle at 50% 70%, #1a2f86 0%, #061243 45%, #030c2c 80%); }
+  .logo-v { position: absolute; left: 0; right: 0; top: 640px; text-align: center; color: #fff; }
+  .logo-v svg { width: 240px; height: 240px; }
+  .logo-v .nome { display: block; font-size: 170px; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: 30px; }
+  .logo-v .complemento { display: block; font-size: 46px; font-weight: 700; letter-spacing: .2em; margin-top: 24px; color: rgba(255,255,255,.85); }
+
+  #c3 { background: #0b0f1e; }
+  .rosto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; }
+  .nome-tela { position: absolute; left: 60px; top: 1280px; padding: 18px 28px; border-radius: 22px; background: rgba(3,12,44,.88); color: #fff; opacity: 0; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+  .nome-tela b { display: block; font-size: 40px; letter-spacing: -.02em; }
+  .nome-tela small { display: block; font-size: 26px; color: var(--ouro); font-weight: 700; margin-top: 4px; }
+
+  #cel { left: 220px; top: 430px; }
+  #cel .tela-cel { background: #fff; }
+  .clipe-cel { position: absolute; left: 0; top: 210px; width: 1503px; height: 880px; }
+  .barra-cel { position: absolute; left: 0; right: 0; top: 0; height: 200px; background: #f4f4f6; z-index: 2; }
+  .barra-cel span { position: absolute; left: 40px; right: 40px; top: 120px; padding: 14px 20px; border-radius: 20px; background: #fff; border: 1px solid #e3e3e8; font-size: 22px; color: #77798a; text-align: center; }
+  #anel-fonte { position: absolute; border: 5px solid var(--ouro); border-radius: 18px; box-shadow: 0 0 0 12px rgba(232,178,15,.25); opacity: 0; z-index: 3; }
+  #acelerado { position: absolute; right: 26px; top: 230px; z-index: 4; padding: 10px 18px; border-radius: 999px; background: rgba(3,12,44,.9); color: #ffd34d; font-size: 22px; font-weight: 700; opacity: 0; }
+  .selo { position: absolute; left: 540px; top: 1300px; padding: 18px 32px; border-radius: 999px; font-size: 40px; font-weight: 800; white-space: nowrap; opacity: 0; z-index: 6; box-shadow: 0 16px 40px rgba(3,12,44,.2); }
+  .selo.ouro { background: var(--ouro); color: var(--marinho); }
+
+  /* Camadas do sistema */
+  #c5 { background: radial-gradient(circle at 50% 40%, #fbf7f0 0%, #efe9df 70%); }
+  #pilha { position: absolute; left: 540px; top: 1010px; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg) scale(.92); }
+  .camada3d { position: absolute; left: -380px; top: -230px; width: 760px; height: 460px; border-radius: 26px; opacity: 0; box-shadow: 0 30px 60px rgba(3,12,44,.18);
+    display: flex; align-items: flex-end; padding: 28px 34px; }
+  .camada3d b { font-size: 44px; letter-spacing: -.03em; }
+  .camada3d small { display: block; font-size: 24px; opacity: .75; margin-top: 4px; }
+  #ly1 { background: rgba(255,255,255,.97); }
+  #ly1 img { position: absolute; left: 20px; top: 20px; width: 720px; border-radius: 12px; }
+  #ly1 .rot { position: absolute; left: 34px; bottom: 26px; padding: 10px 18px; border-radius: 14px; background: rgba(255,255,255,.95); }
+  #ly2 { background: #030c2c; color: #fff; }
+  #ly3 { background: #e9e3ff; }
+  #ly4 { background: linear-gradient(135deg, #e8b20f, #f6d36b); color: var(--marinho); }
+  #pacote { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--ouro);
+    box-shadow: 0 0 0 10px rgba(232,178,15,.3), 0 0 50px rgba(232,178,15,.9); opacity: 0; z-index: 9; }
+
+  /* Diferenciais com voz */
+  .chip { position: absolute; padding: 20px 34px; border-radius: 999px; background: #fff; font-size: 42px; font-weight: 800; white-space: nowrap; box-shadow: 0 14px 40px rgba(3,12,44,.12); opacity: 0; }
+  .chip::before { content: '✓ '; color: var(--verde); }
+  #qr { position: absolute; left: 290px; top: 640px; width: 500px; height: 500px; padding: 30px; border-radius: 44px; background: #fff; box-shadow: 0 30px 80px rgba(3,12,44,.25); opacity: 0; }
+  #qr img { width: 100%; height: 100%; }
+  #c8 { background: radial-gradient(circle at 50% 30%, #1a2f86 0%, #061243 45%, #030c2c 80%); }
+  .final-txt { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="camada" id="fundo"><div class="mancha" id="m1"></div><div class="mancha" id="m2"></div><div class="mancha" id="m3"></div><div class="mancha" id="m4"></div></div>
+
+  <!-- 1 · A mensagem -->
+  <div class="cena" id="c1" style="opacity:1;background:#05060a">
+    <div class="mesa" id="mesa1"></div>
+    <div class="palco3d"><div class="aparelho" id="cel-maria" style="left:220px;top:420px;opacity:0"><div class="tela-cel" id="tela-maria">
+      <div class="hora">07:40</div><div class="data">quinta-feira, 3 de dezembro</div>
+      <div class="notificacao" id="notif" style="opacity:0"><div class="app"><span>MENSAGENS</span><span>agora</span></div><b>Supervisor</b>Maria, a partir de amanhã você não precisa mais vir.</div>
+    </div></div></div>
+    <div class="kin" id="k-agora" style="top:180px;color:#ffd34d">E agora?</div>
+  </div>
+
+  <!-- 2 · O Oráculo -->
+  <div class="cena" id="c2">
+    <div class="logo-v" id="logo-v">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#030c2c" stroke-width="2.5"/></svg>
+      <span class="nome">Oráculo</span><span class="complemento">DIREITOS TRABALHISTAS</span>
+    </div>
+  </div>
+
+  <!-- 3 · Vocês dois -->
+  <div class="cena" id="c3">
+    <video class="rosto" id="v-pedro_eq" src="../gravacoes/equipe/pedro.mp4" muted preload="auto" playsinline></video>
+    <video class="rosto" id="v-gerson_eq" src="../gravacoes/equipe/gerson.mp4" muted preload="auto" playsinline></video>
+    <div class="nome-tela" id="nome-pedro"><b>Pedro Henrique Tenório Leal</b><small>Kaleido Void Studios · 8NA</small></div>
+    <div class="nome-tela" id="nome-gerson"><b>Gerson Martinho Mesquita Neto</b><small>Kaleido Void Studios · 8NA</small></div>
+  </div>
+
+  <!-- 4 · A pergunta da Maria, no sistema publicado -->
+  <div class="cena" id="c4">
+    <div class="kin media" id="k-pergunta" style="top:120px;font-size:72px">A pergunta <em>da Maria</em></div>
+    <div class="kin media" id="k-resposta" style="top:120px;font-size:72px">Resposta <em>com a fonte</em></div>
+    <div class="aparelho" id="cel"><div class="tela-cel">
+      <div class="barra-cel"><span>oraculo-direitos-trabalhistas-8na.vercel.app</span></div>
+      <video class="clipe-cel" id="v-consulta" src="../gravacoes/demo/consulta.mp4" muted preload="auto" playsinline></video>
+      <div id="anel-fonte" style="left:10px;top:420px;width:566px;height:185px"></div>
+      <div id="acelerado">⏩ espera acelerada</div>
+    </div></div>
+    <div class="selo ouro" id="selo-fonte">Fonte oficial: TRT4 ✓</div>
+  </div>
+
+  <!-- 5 · Por dentro: as camadas -->
+  <div class="cena" id="c5">
+    <div class="kin media" id="k-dentro" style="top:150px">Por <em>dentro</em></div>
+    <div id="pilha">
+      <div class="camada3d" id="ly4"><div><b>Google Gemini</b><small>a IA escreve a resposta</small></div></div>
+      <div class="camada3d" id="ly3"><div><b>PostgreSQL · Supabase</b><small>a cartilha, em 217 trechos</small></div></div>
+      <div class="camada3d" id="ly2"><div><b>API · Python + FastAPI</b><small>busca, regras e segurança</small></div></div>
+      <div class="camada3d" id="ly1"><img src="../gravacoes/demo/resposta-maria.png" alt=""><div class="rot"><b>React</b><small>a tela que você viu</small></div></div>
+    </div>
+    <div id="pacote"></div>
+  </div>
+
+  <!-- 6 · Diferenciais, com voz -->
+  <div class="cena" id="c6">
+    <div class="kin media" id="k-dif" style="top:170px">O nosso <em>diferencial</em></div>
+    <div class="chip" id="ch1" style="left:110px;top:520px">Grátis</div>
+    <div class="chip" id="ch2" style="left:520px;top:640px">Sem cadastro</div>
+    <div class="chip" id="ch3" style="left:150px;top:780px">Não inventa</div>
+    <div class="chip" id="ch4" style="left:420px;top:910px">Vídeos no e-mail</div>
+    <div class="kin" id="k-simples" style="top:1080px;font-size:96px">Linguagem<br>simples</div>
+    <div class="kin" id="k-oficial" style="top:1300px;font-size:96px;color:var(--ouro-texto)">+ fonte oficial</div>
+  </div>
+
+  <!-- 7 · QR -->
+  <div class="cena" id="c7">
+    <div class="aparelho" id="cel-final" style="left:220px;top:380px;opacity:0"><div class="tela-cel">
+      <div class="hora">08:02</div><div class="data">quinta-feira, 3 de dezembro</div>
+      <div class="notificacao" style="opacity:.45"><div class="app"><span>MENSAGENS</span><span>22 min</span></div><b>Supervisor</b>Maria, a partir de amanhã você não precisa mais vir.</div>
+      <div class="notificacao" id="notif-oraculo" style="top:700px;background:rgba(232,178,15,.3);opacity:0"><div class="app"><span>ORÁCULO · E-MAIL</span><span>agora</span></div>
+        <b>Seus direitos na dispensa sem justa causa</b>Saldo de salário, aviso prévio, férias, 13º, multa de 40% do FGTS e seguro-desemprego.</div>
+    </div></div>
+    <div class="kin media" id="k-maria" style="top:150px">A Maria <em>sabe.</em></div>
+    <div class="kin media" id="k-voce" style="top:270px">Você também<br><em>pode saber.</em></div>
+    <div id="qr"><img src="qrcode-site.svg" alt=""></div>
+    <div class="kin" id="k-url" style="top:1210px;font-size:40px;font-weight:700;letter-spacing:0;color:var(--marinho)">oraculo-direitos-trabalhistas-8na.vercel.app</div>
+  </div>
+
+  <!-- 8 · Final -->
+  <div class="cena" id="c8">
+    <div class="logo-v" style="top:520px">
+      <svg viewBox="0 0 40 40" style="width:170px;height:170px"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="9" r="5.5" fill="#e8b20f" stroke="#030c2c" stroke-width="2.5"/></svg>
+      <span class="nome" style="font-size:120px">Oráculo</span><span class="complemento" style="font-size:34px">DIREITOS TRABALHISTAS</span>
+    </div>
+    <div class="final-txt" id="f2" style="top:1080px;font-size:34px;color:rgba(255,255,255,.8)"><b style="color:#fff">Kaleido Void Studios</b> · Pedro e Gerson<br>Ciência da Computação · 8NA</div>
+    <div class="final-txt" id="f3" style="top:1260px;font-size:38px;font-weight:700;color:#ffd34d">@pryscillabgoncalves &nbsp; @antenorparnaiba</div>
+  </div>
+
+  <div id="legenda"></div>
+  <div id="grao"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="edicao-vertical-v5.js"></script>
+<script src="../gravacoes/demo/marcas.js"></script>
+<script>
+  window.TAMANHO = [1080, 1920];
+  const A = window.noVideo, DURACAO = window.DURACAO_EDITADA, M = window.MARCAS;
+  const $ = (s) => document.querySelector(s);
+  const PV = (x) => 703.933 + x, GV = (x) => 721.571 + x, G6 = (x) => 190.76 + x;
+  window.SONS = [];
+  const som = (tipo, t) => window.SONS.push([tipo, Math.round(t * 1000) / 1000]);
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const de = { opacity: 0, y: 40, filter: 'blur(16px)' }, para = { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6 };
+  const entra = (sel, t) => tl.fromTo(sel, de, para, t);
+  const pancada = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.5, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'power3.out' }, t);
+  function camera(saiSel, entraSel, t) {
+    som('whoosh', t - 0.15);
+    if (saiSel) tl.to(saiSel, { scale: 1.25, opacity: 0, filter: 'blur(18px)', duration: 0.4, ease: 'power2.in' }, t - 0.25);
+    if (entraSel) tl.fromTo(entraSel, { scale: 0.82, opacity: 0, filter: 'blur(18px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.55 }, t);
+  }
+  const TEXTOS = {};
+  function texto(sel, t, valor) { (TEXTOS[sel] ||= []).push([t, valor]); }
+  function atualizarTextos(t) {
+    for (const [sel, lista] of Object.entries(TEXTOS)) {
+      let atual = '', melhor = -Infinity; for (const [ini, valor] of lista) if (ini <= t && ini >= melhor) { atual = valor; melhor = ini; }
+      const el = $(sel); if (el.textContent !== atual) el.textContent = atual;
+    }
+  }
+  const CLIPES = {};
+  function clipe(id, outIni, outFim, clipIni, vel = 1) { (CLIPES[id] ||= { el: $('#v-' + id), segs: [] }).segs.push([outIni, outFim, clipIni, vel]); }
+  function tempoDoClipe(c, t) {
+    let alvo = c.segs[0][2];
+    for (const [a, b, ci, v] of c.segs) { if (t >= a) alvo = ci + (Math.min(t, b) - a) * v; }
+    return Math.max(0, Math.min(alvo, (c.el.duration || 999) - 0.04));
+  }
+  function sincronizarVideos(t, esperar) {
+    return Promise.all(Object.values(CLIPES).map((c) => {
+      const alvo = tempoDoClipe(c, t);
+      if (Math.abs(c.el.currentTime - alvo) < 0.002) return null;
+      if (!esperar) { c.el.currentTime = alvo; return null; }
+      // espera o salto e também o quadro decodificado (sem isso, o primeiro quadro pode sair preto)
+      return new Promise((ok) => {
+        const pronto = () => (c.el.readyState >= 2 ? ok() : (c.el.addEventListener('canplay', ok, { once: true }), setTimeout(ok, 3000)));
+        c.el.addEventListener('seeked', pronto, { once: true }); c.el.currentTime = alvo; setTimeout(ok, 5000);
+      });
+    }));
+  }
+
+  ['#m1', '#m2', '#m3', '#m4'].forEach((m, i) => tl.to(m, { x: [200, -260, -200, 260][i], y: [260, 200, -260, -200][i], duration: DURACAO, ease: 'sine.inOut' }, 0));
+  window.LEGENDAS.forEach(([a, b, frase]) => {
+    const ini = A(a), fim = A(b);
+    texto('#legenda', ini - 0.01, frase);
+    tl.fromTo('#legenda', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, ini).to('#legenda', { opacity: 0, duration: 0.15 }, Math.max(ini + 0.4, fim - 0.05));
+  });
+
+  // ===== 1 · A mensagem =====
+  gsap.set('#cel-maria', { rotationX: 52, rotationZ: -14, y: 160, scale: 0.86, transformOrigin: '50% 60%' });
+  gsap.set('#tela-maria', { filter: 'brightness(.25)' });
+  tl.fromTo('#mesa1', { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.0 }, 0).to('#cel-maria', { opacity: 1, duration: 0.5 }, 0.1);
+  const tVib = A(2.9);
+  som('vibra', tVib - 0.4); som('ding', tVib);
+  tl.to('#cel-maria', { x: 8, duration: 0.05, repeat: 7, yoyo: true, ease: 'none' }, tVib - 0.4)
+    .to('#tela-maria', { filter: 'brightness(1)', duration: 0.25 }, tVib - 0.1)
+    .fromTo('#notif', { opacity: 0, y: -40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, tVib)
+    .to('#cel-maria', { rotationX: 0, rotationZ: 0, y: 40, scale: 1, duration: 1.3, ease: 'power3.inOut' }, A(4.06))
+    .to('#notif', { scale: 1.06, background: 'rgba(255,255,255,.26)', duration: 0.4 }, A(5.94))
+    .to('#cel-maria', { scale: 1.08, duration: 3.5, ease: 'sine.inOut' }, A(5.4));
+  tl.to('#cel-maria', { opacity: 0.35, filter: 'blur(6px)', duration: 0.4 }, A(8.84));
+  pancada('#k-agora', A(8.84)); som('pop', A(8.84));
+
+  // ===== 2 · "Foi pensando nisso que criamos o Oráculo" =====
+  const t2 = A(56.8);
+  camera('#c1', '#c2', t2);
+  tl.fromTo('#logo-v', { opacity: 0, scale: 0.85, filter: 'blur(20px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.6 }, t2 + 0.1).to('#logo-v', { scale: 1.06, duration: 1.6, ease: 'none' }, t2 + 0.7);
+
+  // ===== 3 · Vocês dois =====
+  const tP0 = A(PV(0.5)), tP1 = A(PV(2.15)), tG0 = A(GV(0.6)), tG1 = A(GV(2.2));
+  camera('#c2', '#c3', tP0 - 0.05);
+  clipe('pedro_eq', tP0, tP1, 0.5, 1); clipe('gerson_eq', tG0, tG1, 0.6, 1);
+  tl.set('#v-pedro_eq', { opacity: 1 }, tP0 - 0.05).set('#v-pedro_eq', { opacity: 0 }, tG0).set('#v-gerson_eq', { opacity: 1 }, tG0)
+    .fromTo('#nome-pedro', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, tP0 + 0.2).to('#nome-pedro', { opacity: 0, duration: 0.1 }, tG0)
+    .fromTo('#nome-gerson', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, tG0 + 0.1);
+  som('whoosh', tG0 - 0.1);
+
+  // ===== 4 · A pergunta da Maria, gravada no sistema publicado =====
+  const c = M.consulta, t4 = A(79.55);
+  camera('#c3', '#c4', t4);
+  pancada('#k-pergunta', A(79.72));
+  const tDig = A(82.66), tW = A(86.05) + 0.05;
+  const velDig = (c.perguntou - c.digita) / (tW - tDig);
+  clipe('consulta', t4, tDig, c.digita - (tDig - t4) * 0.5, 0.5);
+  clipe('consulta', tDig, tW, c.digita, velDig);
+  clipe('consulta', tW, tW + 0.8, c.perguntou, (c.resposta - 0.5 - c.perguntou) / 0.8);
+  clipe('consulta', tW + 0.8, A(90.3) + 1, c.resposta - 0.5, 1);
+  tl.fromTo('#acelerado', { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, tW).to('#acelerado', { opacity: 0, duration: 0.15 }, tW + 0.8);
+  for (let x = tDig; x < tW - 0.3; x += 0.09) som('tecla', x);
+  som('clique', tW - 0.1);
+  tl.to('#v-consulta', { x: -810, duration: 0.9, ease: 'power3.inOut' }, A(87.22))
+    .to('#cel .tela-cel', { backgroundColor: '#020b2a', duration: 0.5 }, A(87.4))
+    .to('#k-pergunta', { opacity: 0, duration: 0.2 }, A(88.9));
+  pancada('#k-resposta', A(89.0));
+  tl.to('#v-consulta', { y: -330, duration: 0.7, ease: 'power3.inOut' }, A(89.3))
+    .to('#anel-fonte', { opacity: 1, duration: 0.3 }, A(89.9))
+    .fromTo('#selo-fonte', { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, xPercent: -50, duration: 0.4, ease: 'back.out(1.8)' }, A(90.0));
+  som('check', A(90.0));
+  tl.to('#cel', { scale: 1.04, duration: 12, ease: 'sine.inOut' }, t4);
+
+  // ===== 5 · Por dentro: as camadas do sistema (voz do Gerson) =====
+  const t5 = A(G6(0.4));
+  camera('#c4', '#c5', t5);
+  pancada('#k-dentro', A(G6(0.6)));
+  const camada = (s, t, z) => { tl.fromTo(s, { opacity: 0, z: z + 260 }, { opacity: 1, z, duration: 0.8, ease: 'power3.out' }, t); som('pop', t); };
+  camada('#ly1', A(G6(1.6)), 0); camada('#ly2', A(G6(12.6)), 150); camada('#ly3', A(G6(15.2)), 300); camada('#ly4', A(G6(19.0)), 450);
+  const yCam = (z) => 1100 - z * 0.75;
+  tl.set('#pacote', { left: 540, top: yCam(0), opacity: 0 }, A(G6(12.9)))
+    .to('#pacote', { opacity: 1, duration: 0.2 }, A(G6(12.9)))
+    .to('#pacote', { top: yCam(150), duration: 0.8, ease: 'power1.inOut' }, A(G6(13.0)))
+    .to('#pacote', { top: yCam(300), duration: 0.8, ease: 'power1.inOut' }, A(G6(15.5)))
+    .to('#pacote', { top: yCam(450), duration: 0.8, ease: 'power1.inOut' }, A(G6(19.3)))
+    .to('#pacote', { top: yCam(0), duration: 1.2, ease: 'power1.inOut' }, A(G6(21.4)))
+    .to('#pacote', { opacity: 0, scale: 2.4, duration: 0.3 }, A(G6(22.35)));
+  tl.to('#pilha', { rotationZ: -28, duration: 11, ease: 'sine.inOut' }, t5);
+
+  // ===== 6 · Diferenciais (voz do Pedro) =====
+  const t6 = A(171.95);
+  camera('#c5', '#c6', t6);
+  pancada('#k-dif', A(172.43));
+  [['#ch1', 173.1], ['#ch2', 173.8], ['#ch3', 174.5], ['#ch4', 175.2]].forEach(([s, t]) => {
+    tl.fromTo(s, { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: 'back.out(1.8)' }, A(t)); som('pop', A(t));
+  });
+  pancada('#k-simples', A(176.17)); pancada('#k-oficial', A(177.55)); som('check', A(177.6));
+
+  // ===== 7 · QR Code =====
+  // fala do Gerson: a Maria recebe a resposta do Oráculo
+  const t7 = A(306.2) - 0.15;
+  camera('#c6', '#c7', t7);
+  tl.fromTo('#cel-final', { opacity: 0, y: 120, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6 }, t7 + 0.05)
+    .fromTo('#notif-oraculo', { opacity: 0, y: -40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, A(306.6));
+  som('ding', A(306.6));
+  pancada('#k-maria', A(307.4));
+  tl.to(['#cel-final', '#k-maria'], { opacity: 0, scale: 0.9, filter: 'blur(14px)', duration: 0.35, ease: 'power2.in' }, A(308.75));
+  pancada('#k-voce', A(308.9));
+  tl.fromTo('#qr', { opacity: 0, scale: 0.7, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(1.6)' }, A(182.72));
+  entra('#k-url', A(183.5)); som('check', A(182.72));
+
+  // ===== 8 · Final =====
+  const t8 = A(184.95) + 0.1;
+  camera('#c7', '#c8', t8);
+  entra('#f2', t8 + 0.3); entra('#f3', t8 + 0.7);
+  tl.to('#c8', { opacity: 0, duration: 0.4 }, DURACAO - 0.4);
+  tl.set({}, {}, DURACAO);
+
+  // espera todos os vídeos terem o quadro decodificado antes da captura (evita quadro preto)
+  const quadrosProntos = () => new Promise((ok) => {
+    const inicio = performance.now();
+    const ver = () => ([...document.querySelectorAll('video')].every((v) => v.readyState >= 2) || performance.now() - inicio > 3000
+      ? requestAnimationFrame(() => requestAnimationFrame(ok)) : requestAnimationFrame(ver));
+    ver();
+  });
+  window.irPara = async (t) => { tl.seek(t, false); atualizarTextos(t); await sincronizarVideos(t, true); await quadrosProntos(); };
+  tl.eventCallback('onUpdate', () => { atualizarTextos(tl.time()); sincronizarVideos(tl.time(), false); });
+  window.duracao = DURACAO;
+  const render = new URLSearchParams(location.search).has('render');
+  function ajustar() { const k = Math.min(innerWidth / 1080, innerHeight / 1920); $('#palco').style.transform = `translate(${(innerWidth - 1080 * k) / 2}px, ${(innerHeight - 1920 * k) / 2}px) scale(${k})`; }
+  const videosProntos = [...document.querySelectorAll('video')].map((v) => new Promise((ok) => { if (v.readyState >= 2) ok(); else { v.addEventListener('loadeddata', ok, { once: true }); v.addEventListener('error', ok, { once: true }); } }));
+  Promise.all([document.fonts.ready, ...videosProntos, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => {
+    window.pronto = true;
+    if (!render) { ajustar(); addEventListener('resize', ajustar); tl.play(0); }
+  });
+</script>
+</body>
+</html>

@@ -13,19 +13,19 @@ A gravação vertical real do sistema é gerada pelo roteiro [`gravar_videos.py`
 | 5 | 28–35 s | Tela de aviso "a cartilha não trata desse ponto" | **"Não sabe? Ele avisa. Não inventa."** | "E quando não sabe, ele avisa em vez de inventar." |
 | 6 | 35–40 s | Logo do Oráculo e o endereço | **"Oráculo dos Direitos Trabalhistas"** · **oraculo-direitos-trabalhistas-8na.vercel.app** · **"Grátis, sem cadastro"** | "Oráculo dos Direitos Trabalhistas. Grátis e sem cadastro." |
 
-## Legenda sugerida para a publicação
+## Legenda da publicação (versão final)
 
-> Você sabe quais são os seus direitos no trabalho? 🤔⚖️
+> Foi demitido e não sabe o que tem para receber? 🤔
 >
-> O **Oráculo dos Direitos Trabalhistas** responde suas dúvidas em linguagem simples, com base na Cartilha de Direitos e Obrigações no Trabalho do TRT4, e sempre mostra a fonte. Quer saber mais? Ele manda sites e vídeos sobre o assunto no seu e-mail. E quando a cartilha não trata do assunto, ele avisa em vez de inventar.
+> O **Oráculo dos Direitos Trabalhistas** responde suas dúvidas sobre trabalho em linguagem simples, usando só a Cartilha de Direitos e Obrigações no Trabalho do TRT4, e sempre mostra a fonte. Quando a cartilha não trata do assunto, ele avisa em vez de inventar. Grátis e sem cadastro.
 >
-> 👉 Grátis e sem cadastro: oraculo-direitos-trabalhistas-8na.vercel.app
+> Projeto integrador de Fábrica de Software e Tópicos Avançados (IA com RAG), Ciência da Computação, turma 8NA · Kaleido Void Studios: Pedro Henrique Tenório Leal e Gerson Martinho Mesquita Neto.
 >
-> Projeto de Fábrica de Software e Tópicos Avançados, Ciência da Computação, turma 8NA · Kaleido Void Studios (Pedro Henrique Tenório Leal e Gerson Martinho Mesquita Neto)
+> 👉 oraculo-direitos-trabalhistas-8na.vercel.app
 >
-> @pryscillabgoncalves @antenorparnaiba
+> Obrigado aos professores @pryscillabgoncalves e @antenorparnaiba pela orientação!
 >
-> #DireitosTrabalhistas #InteligenciaArtificial #FabricaDeSoftware #CienciaDaComputacao #TRT4 #Tecnologia
+> #DireitosTrabalhistas #InteligenciaArtificial #FabricaDeSoftware #CienciaDaComputacao #TRT4
 
 ## Dicas
 
