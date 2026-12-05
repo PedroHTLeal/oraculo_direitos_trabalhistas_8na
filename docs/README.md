@@ -38,7 +38,7 @@ Esta pasta reúne tudo o que foi pedido e entregue em cada Sprint das disciplina
 | --- | --- |
 | [Entrega Final](entrega-final.md) | Documento da entrega final da Fábrica de Software: identificação, links do GitHub, da documentação e dos vídeos, acesso e observações técnicas (também em PDF em [entrega/](entrega/)) |
 | [Guia de instalação](guia-de-instalacao.md) | Passo a passo para instalar e executar o sistema do zero |
-| [Vídeos de apresentação](apresentacao/) | YouTube: https://youtu.be/K-E71Mf6IAs · roteiros, narração dividida entre Pedro e Gerson e as animações dos vídeos (`apresentacao/video/`) |
+| [Vídeos de apresentação](apresentacao/) | YouTube: https://youtu.be/K-E71Mf6IAs · Instagram: https://www.instagram.com/reel/DgkkbLJI_EDI56MTap4OV-GYvyANKc9nLwjIK80/ · roteiros, narração dividida entre Pedro e Gerson e as animações dos vídeos (`apresentacao/video/`) |
 | [Guia de configuração](configuracao.md) | Como configurar o Supabase, o Google Gemini e o envio de e-mails pelo Gmail (passo a passo) |
 | [Guia de publicação](publicacao.md) | Como publicar o Oráculo na internet de graça pela Vercel (passo a passo) |
 | [Avaliação das respostas da IA](avaliacao-ia.md) | Perguntas de referência feitas à IA real e se cada resposta atendeu aos critérios (PB12) |

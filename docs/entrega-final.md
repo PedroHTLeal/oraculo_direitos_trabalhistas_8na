@@ -22,7 +22,7 @@ O **Oráculo dos Direitos Trabalhistas** é uma plataforma web que recebe dúvid
 
 ## 3. Repositório no GitHub
 
-**https://github.com/PedroHTLeal/oraculo_direitos_trabalhistas_8na**
+**<https://github.com/PedroHTLeal/oraculo_direitos_trabalhistas_8na>**
 
 O [README](../README.md) traz a descrição, o objetivo, as tecnologias, os requisitos, a instalação, a configuração, o banco de dados, a execução, a estrutura de pastas e a equipe.
 
@@ -35,7 +35,7 @@ O [README](../README.md) traz a descrição, o objetivo, as tecnologias, os requ
 | Guia de instalação e execução | [docs/guia-de-instalacao.md](guia-de-instalacao.md) |
 | Modelo do banco de dados (tabelas, chaves, regras) | [docs/banco-de-dados.md](banco-de-dados.md) |
 | Diagramas: MER, modelo relacional, casos de uso, arquitetura | [docs/sprints/sprint-02/diagramas.md](sprints/sprint-02/diagramas.md) |
-| Documentação da API | [docs/api.md](api.md) e Swagger em https://oraculo-direitos-trabalhistas-8na.vercel.app/api/docs |
+| Documentação da API | [docs/api.md](api.md) e Swagger em <https://oraculo-direitos-trabalhistas-8na.vercel.app/api/docs> |
 | Componente avançado: avaliação da IA e paralelismo | [docs/avaliacao-ia.md](avaliacao-ia.md) e [docs/paralelismo.md](paralelismo.md) |
 | Evidências dos testes (113 testes automatizados, roteiro no navegador, 42 capturas e a gravação da demonstração no sistema real) | [docs/evidencias/](evidencias/) e [Sprint 09](sprints/sprint-09/README.md) |
 | Registro de decisões | [docs/decisoes.md](decisoes.md) |
@@ -46,20 +46,20 @@ O [README](../README.md) traz a descrição, o objetivo, as tecnologias, os requ
 
 | Vídeo | Link |
 | --- | --- |
-| YouTube (horizontal, 6 min 12 s, com demonstração real do sistema publicado) | **https://youtu.be/K-E71Mf6IAs** |
-| Instagram (vertical, marcando @pryscillabgoncalves e @antenorparnaiba) | **[preencher com o link do Instagram]** |
+| YouTube (horizontal, 6 min 12 s, com demonstração real do sistema publicado) | **<https://youtu.be/K-E71Mf6IAs>** |
+| Instagram (vertical, 58 s, marcando @pryscillabgoncalves e @antenorparnaiba) | **<https://www.instagram.com/reel/DgkkbLJI_EDI56MTap4OV-GYvyANKc9nLwjIK80/>** |
 
 Os roteiros estão em [docs/apresentacao/](apresentacao/).
 
 ## 6. Como acessar ou executar o sistema
 
-**Sistema publicado (não precisa instalar nada):** https://oraculo-direitos-trabalhistas-8na.vercel.app
+**Sistema publicado (não precisa instalar nada):** <https://oraculo-direitos-trabalhistas-8na.vercel.app>
 
 - **Consulta pública:** abra o endereço, digite a dúvida (por exemplo, "Quantos dias de férias eu tenho direito?") e clique em **Perguntar**.
-- **Painel da equipe:** https://oraculo-direitos-trabalhistas-8na.vercel.app/entrar. As credenciais de avaliação são enviadas aos professores à parte, para não ficarem públicas no GitHub.
-- **Documentação interativa da API:** https://oraculo-direitos-trabalhistas-8na.vercel.app/api/docs
+- **Painel da equipe:** <https://oraculo-direitos-trabalhistas-8na.vercel.app/entrar>. As credenciais de avaliação são enviadas aos professores à parte, para não ficarem públicas no GitHub.
+- **Documentação interativa da API:** <https://oraculo-direitos-trabalhistas-8na.vercel.app/api/docs>
 
-**Executar no computador:** siga o [guia de instalação](guia-de-instalacao.md). Em resumo: clonar o repositório, copiar `backend/.env.example` para `backend/.env` e preencher as chaves, executar os scripts `001` a `008` da pasta `supabase/`, carregar a cartilha e rodar `iniciar.bat` (Windows) ou `./iniciar.sh` (Linux e macOS). O sistema abre em http://localhost:8000.
+**Executar no computador:** siga o [guia de instalação](guia-de-instalacao.md). Em resumo: clonar o repositório, copiar `backend/.env.example` para `backend/.env` e preencher as chaves, executar os scripts `001` a `008` da pasta `supabase/`, carregar a cartilha e rodar `iniciar.bat` (Windows) ou `./iniciar.sh` (Linux e macOS). O sistema abre em <http://localhost:8000>.
 
 ## 7. Observações técnicas
 

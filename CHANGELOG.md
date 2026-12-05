@@ -4,6 +4,21 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Links dos vídeos na Entrega Final
+
+**Data:** 05/12/2026 · **Branch:** `main`
+
+**Objetivo:** completar o documento de entrega com os dois vídeos publicados.
+
+**O que foi feito:**
+- Link do Instagram (vídeo vertical, 58 s, com a marcação dos professores) no documento de entrega, no README e no índice da documentação, ao lado do YouTube.
+- Todos os endereços do documento de entrega viraram links clicáveis no PDF (GitHub, sistema publicado, painel, API, YouTube e Instagram).
+- PDF da Entrega Final gerado de novo.
+
+**Como agrega:** a entrega fica completa, com acesso direto a tudo o que a disciplina pede.
+
+---
+
 ## Vídeos de apresentação e link do YouTube na entrega
 
 **Data:** 05/12/2026 · **Branch:** `main`
