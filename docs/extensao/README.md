@@ -11,7 +11,7 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 | Autorização de uso de imagem | Autoriza o uso da imagem e da voz na divulgação da ação | [Pedro](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Pedro.docx) · [Gerson](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson.docx) · [Gerson, assinada (PDF)](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson%20(assinada).pdf) |
 | Declaração de presença | Comprova, depois da ação, a participação dos alunos e o público atendido | [Word](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.docx) · [PDF para impressão](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.pdf) |
 | Relatório discente | Relata o projeto, os indicadores, o cronograma, os resultados e os registros da ação (modelo PEX-MDL-56) | [Relatório discente](5%20-%20Relat%C3%B3rio%20discente.docx) |
-| Ata de presença | Lista de participação (modelo CCG-FOR-52) assinada na ação e depois pela coordenação, anexada ao relatório | [Ata de presença](6%20-%20Ata%20de%20presen%C3%A7a%20(lista%20de%20participa%C3%A7%C3%A3o).pdf) |
+| Ata de presença | Lista de participação (modelo CCG-FOR-52) com o cabeçalho da ação de 09/12/2026. A página 1 é para os participantes da empresa; a página 2 já traz Pedro e Gerson. As duas são assinadas na ação e depois pela coordenação, e vão em anexo ao relatório | [Ata de presença](6%20-%20Ata%20de%20presen%C3%A7a%20(lista%20de%20participa%C3%A7%C3%A3o).pdf) |
 
 ## Já preenchido
 
@@ -28,6 +28,7 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 
 | Pendência | Documentos |
 | --- | --- |
+| Carga horária da ação | Ata de presença (à mão) |
 | Data e horário da ação | Declarações para trabalho, relatório (na de presença, à mão) |
 | Endereço e telefone da UNINASSAU Graças | Rodapé das declarações para trabalho |
 | Quantidade de pessoas beneficiadas e atendidas | Declaração de presença (à mão) |
