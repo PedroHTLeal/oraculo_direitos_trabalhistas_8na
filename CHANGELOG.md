@@ -13,6 +13,7 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 **O que foi feito:**
 - Anexo "Registros das atividades" do relatório discente preenchido com 2 fotos da ação na Casa dos Confeitos, as 2 folhas da ata de presença assinada e a declaração de presença assinada.
 - Descrição da empresa no relatório: loja de artigos para confeitaria, festas e descartáveis na Av. Presidente Kennedy, em Jardim Brasil, Olinda.
+- Execução e envolvimento dos beneficiados reescritos com o relato da ação: demonstração da pesquisa, uso da ferramenta pelo gerente da loja, perguntas fora do tema (como sobre Olinda) respondidas com o aviso de que a cartilha não trata do assunto, e envio do e-mail com materiais.
 - README da extensão sem a pendência das fotos.
 
 **Como agrega:** o relatório discente fica completo, com as evidências da ação que a disciplina pede.
