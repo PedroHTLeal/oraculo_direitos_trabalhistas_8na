@@ -4,7 +4,7 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
-## Declaração de presença assinada
+## Declaração e ata de presença da ação
 
 **Data:** 09/12/2026 · **Branch:** `main`
 
@@ -12,6 +12,7 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 **O que foi feito:**
 - Declaração de presença assinada pelo gerente Igo Gonçalves de Andrade, digitalizada em PDF a partir da foto (perspectiva corrigida e fundo limpo).
+- Ata de presença preenchida na ação, digitalizada em PDF de 2 páginas: a da empresa (Igo Gonçalves de Andrade) e a da equipe (Pedro e Gerson). Falta a assinatura da coordenadora.
 - Relatório discente com a data e o horário da ação (09/12/2026, das 08:00 às 09:00) e com 4 pessoas no público e nos atendimentos, como consta na declaração.
 - README da extensão com o novo arquivo e as pendências que restam.
 
