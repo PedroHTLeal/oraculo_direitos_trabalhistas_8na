@@ -9,7 +9,7 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 | Ofício de solicitação | Pede à coordenação a autorização para realizar a atividade de extensão | [Ofício nº 11/2026](1%20-%20Of%C3%ADcio%20de%20solicita%C3%A7%C3%A3o.docx) |
 | Declaração para trabalho | Declara que cada aluno participará da ação, como requisito da disciplina | [Pedro](2%20-%20Declara%C3%A7%C3%A3o%20para%20trabalho%20-%20Pedro.docx) · [Gerson](2%20-%20Declara%C3%A7%C3%A3o%20para%20trabalho%20-%20Gerson.docx) |
 | Autorização de uso de imagem | Autoriza o uso da imagem e da voz na divulgação da ação | [Pedro](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Pedro.docx) · [Gerson](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson.docx) · [Gerson, assinada (PDF)](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson%20(assinada).pdf) |
-| Declaração de presença | Comprova, depois da ação, a participação dos alunos e o público atendido | [Word](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.docx) · [PDF para impressão](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.pdf) |
+| Declaração de presença | Comprova, depois da ação, a participação dos alunos e o público atendido | [Word](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.docx) · [PDF para impressão](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.pdf) · [assinada (PDF)](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a%20(assinada).pdf) |
 | Relatório discente | Relata o projeto, os indicadores, o cronograma, os resultados e os registros da ação (modelo PEX-MDL-56) | [Relatório discente](5%20-%20Relat%C3%B3rio%20discente.docx) |
 | Ata de presença | Lista de participação (modelo CCG-FOR-52) com o cabeçalho da ação de 09/12/2026. São duas cópias iguais: a página 1 para os participantes da empresa e a página 2 para Pedro e Gerson, com as linhas preenchidas à mão. As duas são assinadas na ação e depois pela coordenação, e vão em anexo ao relatório | [Ata de presença](6%20-%20Ata%20de%20presen%C3%A7a%20(lista%20de%20participa%C3%A7%C3%A3o).pdf) |
 
@@ -23,15 +23,15 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 - Local da ação: Casa dos Confeitos (CNPJ 12.884.495/0001-48), Av. Pres. Kennedy, nº 2072, Jardim Brasil, Olinda – PE, CEP 53260-640.
 - Quem assina a declaração de presença: Igo Gonçalves de Andrade, gerente da Casa dos Confeitos.
 - Autorização de uso de imagem do Gerson assinada digitalmente (gov.br) em 07/12/2026.
+- Ação realizada em 09/12/2026, das 08:00 às 09:00, com 4 pessoas beneficiadas e atendidas. A declaração de presença foi assinada pelo gerente nesse dia.
 
 ## Pendências
 
 | Pendência | Documentos |
 | --- | --- |
 | Linhas dos participantes e carga horária | Ata de presença (à mão) |
-| Data e horário da ação | Declarações para trabalho, relatório (na de presença, à mão) |
+| Data e horário da ação | Declarações para trabalho |
 | Endereço e telefone da UNINASSAU Graças | Rodapé das declarações para trabalho |
-| Quantidade de pessoas beneficiadas e atendidas | Declaração de presença (à mão) |
 | Fotos e ata de presença assinada | Anexo do relatório (depois da ação; a ata é assinada pelos participantes, pela equipe e pela coordenação) |
 | Data de assinatura de cada documento | Todos, exceto a autorização do Gerson (pode ser preenchida à mão) |
 | Autorização de uso de imagem do Pedro assinada | Autorização de uso de imagem |

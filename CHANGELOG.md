@@ -4,6 +4,21 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Declaração de presença assinada
+
+**Data:** 09/12/2026 · **Branch:** `main`
+
+**Objetivo:** registrar a ação de extensão realizada na Casa dos Confeitos.
+
+**O que foi feito:**
+- Declaração de presença assinada pelo gerente Igo Gonçalves de Andrade, digitalizada em PDF a partir da foto (perspectiva corrigida e fundo limpo).
+- Relatório discente com a data e o horário da ação (09/12/2026, das 08:00 às 09:00) e com 4 pessoas no público e nos atendimentos, como consta na declaração.
+- README da extensão com o novo arquivo e as pendências que restam.
+
+**Como agrega:** a ação fica comprovada no repositório, e o relatório passa a bater com o documento assinado pela empresa.
+
+---
+
 ## Local da extensão e documentos assinados
 
 **Data:** 08/12/2026 · **Branch:** `main`
