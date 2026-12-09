@@ -4,6 +4,23 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Local da extensão e documentos assinados
+
+**Data:** 08/12/2026 · **Branch:** `main`
+
+**Objetivo:** atualizar os documentos da extensão com o novo local da ação e guardar os documentos já assinados.
+
+**O que foi feito:**
+- O local da ação passou a ser a Casa dos Confeitos (Av. Pres. Kennedy, nº 2072, Jardim Brasil, Olinda – PE), no lugar da Up Jetcell, nas declarações para trabalho, na declaração de presença e no relatório discente.
+- Declaração de presença com o CNPJ da empresa e o nome e o cargo de quem assina (Igo Gonçalves de Andrade, gerente), mais a versão em PDF para impressão.
+- Contexto do relatório discente ajustado para Olinda (349.976 habitantes, IBGE, Censo 2022).
+- Autorização de uso de imagem do Gerson, assinada pelo gov.br, e modelo da ata de presença (lista de participação CCG-FOR-52) adicionados à pasta.
+- README da extensão com os novos arquivos e as pendências que restam.
+
+**Como agrega:** os documentos da extensão ficam coerentes entre si e prontos para a ação, com a ata que o relatório pede como anexo.
+
+---
+
 ## Links dos vídeos na Entrega Final
 
 **Data:** 05/12/2026 · **Branch:** `main`

@@ -8,9 +8,10 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 | --- | --- | --- |
 | Ofício de solicitação | Pede à coordenação a autorização para realizar a atividade de extensão | [Ofício nº 11/2026](1%20-%20Of%C3%ADcio%20de%20solicita%C3%A7%C3%A3o.docx) |
 | Declaração para trabalho | Declara que cada aluno participará da ação, como requisito da disciplina | [Pedro](2%20-%20Declara%C3%A7%C3%A3o%20para%20trabalho%20-%20Pedro.docx) · [Gerson](2%20-%20Declara%C3%A7%C3%A3o%20para%20trabalho%20-%20Gerson.docx) |
-| Autorização de uso de imagem | Autoriza o uso da imagem e da voz na divulgação da ação | [Pedro](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Pedro.docx) · [Gerson](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson.docx) |
-| Declaração de presença | Comprova, depois da ação, a participação dos alunos e o público atendido | [Declaração de presença](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.docx) |
+| Autorização de uso de imagem | Autoriza o uso da imagem e da voz na divulgação da ação | [Pedro](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Pedro.docx) · [Gerson](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson.docx) · [Gerson, assinada (PDF)](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson%20(assinada).pdf) |
+| Declaração de presença | Comprova, depois da ação, a participação dos alunos e o público atendido | [Word](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.docx) · [PDF para impressão](4%20-%20Declara%C3%A7%C3%A3o%20de%20presen%C3%A7a.pdf) |
 | Relatório discente | Relata o projeto, os indicadores, o cronograma, os resultados e os registros da ação (modelo PEX-MDL-56) | [Relatório discente](5%20-%20Relat%C3%B3rio%20discente.docx) |
+| Ata de presença | Lista de participação (modelo CCG-FOR-52) assinada na ação e depois pela coordenação, anexada ao relatório | [Ata de presença](6%20-%20Ata%20de%20presen%C3%A7a%20(lista%20de%20participa%C3%A7%C3%A3o).pdf) |
 
 ## Já preenchido
 
@@ -19,16 +20,17 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 - Projeto: Oráculo dos Direitos Trabalhistas.
 - Coordenadora do curso: Prof.ª Andreia Philipp, que também é a destinatária do ofício, telefone (81) 99966-7263.
 - Professor orientador e responsável pela disciplina: Prof. Marlon Silva Ferreira, telefone (81) 98583-0280.
-- Local da ação: Up Jetcell, Estrada de Belém, nº 1349, Campo Grande, Recife – PE, CEP 52040-000.
+- Local da ação: Casa dos Confeitos (CNPJ 12.884.495/0001-48), Av. Pres. Kennedy, nº 2072, Jardim Brasil, Olinda – PE, CEP 53260-640.
+- Quem assina a declaração de presença: Igo Gonçalves de Andrade, gerente da Casa dos Confeitos.
+- Autorização de uso de imagem do Gerson assinada digitalmente (gov.br) em 07/12/2026.
 
 ## Pendências
 
 | Pendência | Documentos |
 | --- | --- |
 | Data e horário da ação | Declarações para trabalho, relatório (na de presença, à mão) |
-| CNPJ da empresa (Up Jetcell) | Declaração de presença |
 | Endereço e telefone da UNINASSAU Graças | Rodapé das declarações para trabalho |
 | Quantidade de pessoas beneficiadas e atendidas | Declaração de presença (à mão) |
-| Fotos e atas | Anexo do relatório (depois da ação) |
-| Nome, cargo e instituição de quem assina a presença | Declaração de presença |
-| Data de assinatura de cada documento | Todos (pode ser preenchida à mão) |
+| Fotos e ata de presença assinada | Anexo do relatório (depois da ação; a ata é assinada pelos participantes, pela equipe e pela coordenação) |
+| Data de assinatura de cada documento | Todos, exceto a autorização do Gerson (pode ser preenchida à mão) |
+| Autorização de uso de imagem do Pedro assinada | Autorização de uso de imagem |
