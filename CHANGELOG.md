@@ -4,6 +4,20 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Ata de presença assinada pela coordenação
+
+**Data:** 09/12/2026 · **Branch:** `main`
+
+**Objetivo:** guardar a versão final da ata de presença da ação de extensão.
+
+**O que foi feito:**
+- Ata de presença assinada eletronicamente pela coordenadora do curso, Prof.ª Andreia Philipp Cavalheiro, pelo Autentique, com o link de validação e o relatório de auditoria. Ela substitui a versão digitalizada que ainda não tinha a assinatura da coordenação.
+- README da extensão com o novo arquivo e as pendências que restam.
+
+**Como agrega:** o anexo exigido pelo relatório discente fica completo e com assinatura verificável.
+
+---
+
 ## Declaração e ata de presença da ação
 
 **Data:** 09/12/2026 · **Branch:** `main`
