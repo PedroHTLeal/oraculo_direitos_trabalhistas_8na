@@ -4,6 +4,21 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Anexo do relatório discente com fotos e documentos
+
+**Data:** 09/12/2026 · **Branch:** `main`
+
+**Objetivo:** completar os registros da ação no relatório discente.
+
+**O que foi feito:**
+- Anexo "Registros das atividades" do relatório discente preenchido com 2 fotos da ação na Casa dos Confeitos, as 2 folhas da ata de presença assinada e a declaração de presença assinada.
+- Descrição da empresa no relatório: loja de artigos para confeitaria, festas e descartáveis na Av. Presidente Kennedy, em Jardim Brasil, Olinda.
+- README da extensão sem a pendência das fotos.
+
+**Como agrega:** o relatório discente fica completo, com as evidências da ação que a disciplina pede.
+
+---
+
 ## Ata e ofício assinados pela coordenação
 
 **Data:** 09/12/2026 · **Branch:** `main`

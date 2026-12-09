@@ -20,11 +20,12 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 - Projeto: Oráculo dos Direitos Trabalhistas.
 - Coordenadora do curso: Prof.ª Andreia Philipp, que também é a destinatária do ofício, telefone (81) 99966-7263.
 - Professor orientador e responsável pela disciplina: Prof. Marlon Silva Ferreira, telefone (81) 98583-0280.
-- Local da ação: Casa dos Confeitos (CNPJ 12.884.495/0001-48), Av. Pres. Kennedy, nº 2072, Jardim Brasil, Olinda – PE, CEP 53260-640.
+- Local da ação: Casa dos Confeitos, loja de artigos para confeitaria, festas e descartáveis (CNPJ 12.884.495/0001-48), Av. Pres. Kennedy, nº 2072, Jardim Brasil, Olinda – PE, CEP 53260-640.
 - Quem assina a declaração de presença: Igo Gonçalves de Andrade, gerente da Casa dos Confeitos.
 - Autorização de uso de imagem do Gerson assinada digitalmente (gov.br) em 07/12/2026.
 - Ofício nº 11/2026 assinado eletronicamente pela coordenadora em 09/12/2026, com o período da atividade de 27/08/2026 a 09/12/2026.
 - Ata de presença assinada eletronicamente pela coordenadora, Prof.ª Andreia Philipp Cavalheiro, em 09/12/2026, pelo Autentique; o PDF traz o link de validação e o relatório de auditoria.
+- Anexo do relatório discente preenchido com 2 fotos da ação, as 2 folhas da ata assinada e a declaração de presença assinada.
 - Ação realizada em 09/12/2026, das 08:00 às 09:00, com 4 pessoas beneficiadas e atendidas. A declaração de presença foi assinada pelo gerente nesse dia.
 
 ## Pendências
@@ -34,6 +35,5 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 | Carga horária (ficou em branco na ata assinada) | Ata de presença |
 | Data e horário da ação | Declarações para trabalho |
 | Endereço e telefone da UNINASSAU Graças | Rodapé das declarações para trabalho |
-| Fotos da ação | Anexo do relatório |
 | Data de assinatura de cada documento | Todos, exceto a autorização do Gerson (pode ser preenchida à mão) |
 | Autorização de uso de imagem do Pedro assinada | Autorização de uso de imagem |
