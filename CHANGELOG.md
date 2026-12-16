@@ -4,6 +4,21 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 
 ---
 
+## Projeto discente da extensão
+
+**Data:** 16/12/2026 · **Branch:** `main`
+
+**Objetivo:** entregar o projeto de intervenção (projeto discente) da atividade de extensão, pedido no guia da documentação da disciplina.
+
+**O que foi feito:**
+- Modelo PEX-MDL-54 preenchido: capa, dados do projeto (Extensão IV, Ciência da Computação, área temática Tecnologia, Gerson e Pedro com matrícula), introdução, objetivos geral e específicos, caracterização de Olinda com dados do IBGE (população, área, densidade, IDHM e PIB per capita) e 2 fotos da Casa dos Confeitos, local e público-alvo, materiais e métodos com o tempo de cada etapa, resultados esperados, cronograma de agosto a dezembro de 2026 e referências ABNT.
+- Textos de instrução em vermelho do modelo removidos, como no vídeo-guia.
+- Versão em PDF e linha nova no README da extensão.
+
+**Como agrega:** completa a documentação da extensão com o projeto que apresenta a ação, coerente com o relatório discente e os documentos assinados.
+
+---
+
 ## Anexo do relatório discente com fotos e documentos
 
 **Data:** 09/12/2026 · **Branch:** `main`
