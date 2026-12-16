@@ -11,8 +11,9 @@ Registro de cada versão enviada ao GitHub: quando foi feita, qual o objetivo, o
 **Objetivo:** entregar o projeto de intervenção (projeto discente) da atividade de extensão, pedido no guia da documentação da disciplina.
 
 **O que foi feito:**
-- Modelo PEX-MDL-54 preenchido: capa, dados do projeto (Extensão IV, Ciência da Computação, área temática Tecnologia, Gerson e Pedro com matrícula), introdução, objetivos geral e específicos, caracterização de Olinda com dados do IBGE (população, área, densidade, IDHM e PIB per capita) e 2 fotos da Casa dos Confeitos, local e público-alvo, materiais e métodos com o tempo de cada etapa, resultados esperados, cronograma de agosto a dezembro de 2026 com a data de cada atividade na coluna do mês (e não um X, como pede o vídeo-guia) e referências ABNT.
+- Modelo PEX-MDL-54 preenchido: capa, dados do projeto (Extensão IV, Ciência da Computação, área temática Tecnologia, Gerson e Pedro com matrícula), introdução, objetivos geral e específicos, caracterização de Olinda com dados do IBGE (população, área, densidade, IDHM e PIB per capita), local e público-alvo, materiais e métodos com o tempo de cada etapa, resultados esperados, cronograma de agosto a dezembro de 2026 com a data de cada atividade na coluna do mês (e não um X, como pede o vídeo-guia) e referências ABNT.
 - Textos de instrução em vermelho do modelo removidos, como no vídeo-guia.
+- Anexos no final: ofício de solicitação assinado (2 páginas) e autorização de uso de imagem do Gerson. As fotos da ação ficam só no relatório discente.
 - Versão em PDF e linha nova no README da extensão.
 - Cronograma do relatório discente também com a data de cada atividade no lugar dos X.
 

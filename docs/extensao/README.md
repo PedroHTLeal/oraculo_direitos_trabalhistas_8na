@@ -6,7 +6,7 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 
 | Documento | Para que serve | Arquivo |
 | --- | --- | --- |
-| Projeto discente | Apresenta o projeto de intervenção: introdução, objetivos, caracterização da área com 2 fotos, local e público-alvo, materiais e métodos, resultados esperados, cronograma e referências (modelo PEX-MDL-54) | [Word](0%20-%20Projeto%20discente.docx) · [PDF](0%20-%20Projeto%20discente.pdf) |
+| Projeto discente | Apresenta o projeto de intervenção: introdução, objetivos, caracterização da área, local e público-alvo, materiais e métodos, resultados esperados, cronograma e referências (modelo PEX-MDL-54), com o ofício assinado e a autorização de uso de imagem do Gerson em anexo | [Word](0%20-%20Projeto%20discente.docx) · [PDF](0%20-%20Projeto%20discente.pdf) |
 | Ofício de solicitação | Pede à coordenação a autorização para realizar a atividade de extensão | [Ofício nº 11/2026](1%20-%20Of%C3%ADcio%20de%20solicita%C3%A7%C3%A3o.docx) · [assinado (PDF)](1%20-%20Of%C3%ADcio%20de%20solicita%C3%A7%C3%A3o%20(assinado).pdf) |
 | Declaração para trabalho | Declara que cada aluno participará da ação, como requisito da disciplina | [Pedro](2%20-%20Declara%C3%A7%C3%A3o%20para%20trabalho%20-%20Pedro.docx) · [Gerson](2%20-%20Declara%C3%A7%C3%A3o%20para%20trabalho%20-%20Gerson.docx) |
 | Autorização de uso de imagem | Autoriza o uso da imagem e da voz na divulgação da ação | [Pedro](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Pedro.docx) · [Gerson](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson.docx) · [Gerson, assinada (PDF)](3%20-%20Autoriza%C3%A7%C3%A3o%20de%20uso%20de%20imagem%20-%20Gerson%20(assinada).pdf) |
@@ -26,7 +26,7 @@ Os documentos foram preenchidos a partir dos modelos fornecidos pela disciplina.
 - Autorização de uso de imagem do Gerson assinada digitalmente (gov.br) em 07/12/2026.
 - Ofício nº 11/2026 assinado eletronicamente pela coordenadora em 09/12/2026, com o período da atividade de 27/08/2026 a 09/12/2026.
 - Ata de presença assinada eletronicamente pela coordenadora, Prof.ª Andreia Philipp Cavalheiro, em 09/12/2026, pelo Autentique; o PDF traz o link de validação e o relatório de auditoria.
-- Projeto discente (modelo PEX-MDL-54) preenchido conforme o vídeo-guia da disciplina, com as fotos da Casa dos Confeitos na caracterização da área e dados de Olinda do IBGE.
+- Projeto discente (modelo PEX-MDL-54) preenchido conforme o vídeo-guia da disciplina, com dados de Olinda do IBGE; as fotos da ação ficam só no relatório discente.
 - Anexo do relatório discente preenchido com 2 fotos da ação, as 2 folhas da ata assinada e a declaração de presença assinada.
 - Ação realizada em 09/12/2026, das 08:00 às 09:00, com 4 pessoas beneficiadas e atendidas. A declaração de presença foi assinada pelo gerente nesse dia.
 
